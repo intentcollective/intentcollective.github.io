@@ -818,7 +818,7 @@ function syncDebateCalendar() {
         discourse: String(r[c["discourse"]] || "").trim()
       };
       var end = new Date(start.getTime() + 60 * 60 * 1000);
-      var title = "Intent Collective: " + subject;
+      var title = "Intent Collective \u00b7 " + subject;
       var desc = calendarDescription(data);
 
       var ev = null;
@@ -866,10 +866,10 @@ function debateStart(v) {
 /* ================= changes and cancellations ================= */
 
 var EMAIL_SUBJECT_PREFIX = {
-  notice: "Upcoming debate: ",
-  reminder: "Reminder: ",
-  change: "New date: ",
-  cancel: "Cancelled: "
+  notice: "Upcoming debate \u00b7 ",
+  reminder: "Reminder \u00b7 ",
+  change: "New date \u00b7 ",
+  cancel: "Cancelled \u00b7 "
 };
 
 function isCancelledStatus(v) {
@@ -1268,7 +1268,7 @@ function googleCalendarUrl(data) {
   var t = calendarTimes(data);
   if (!t) return "";
   return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    "&text=" + encodeURIComponent("Intent Collective: " + data.subject) +
+    "&text=" + encodeURIComponent("Intent Collective \u00b7 " + data.subject) +
     "&dates=" + icsStamp(t.start) + "/" + icsStamp(t.end) +
     "&details=" + encodeURIComponent(calendarDescription(data));
 }
@@ -1306,7 +1306,7 @@ function buildIcsBlob(data, cancel) {
     "DTSTART:" + icsStamp(t.start),
     "DTEND:" + icsStamp(t.end)
   ].concat(cancel ? ["STATUS:CANCELLED"] : []).concat([
-    "SUMMARY:" + icsEscape((cancel ? "Cancelled: " : "") + "Intent Collective: " + data.subject),
+    "SUMMARY:" + icsEscape((cancel ? "Cancelled \u00b7 " : "") + "Intent Collective \u00b7 " + data.subject),
     "DESCRIPTION:" + icsEscape((cancel ? "This debate is cancelled.\n" : "") + calendarDescription(data)),
     "URL:" + debatePageUrl(),
     "END:VEVENT",

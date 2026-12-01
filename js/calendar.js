@@ -31,7 +31,7 @@ function icDescription(d) {
 function icGoogleUrl(d) {
   const end = new Date(d.start.getTime() + 60 * 60 * 1000);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    "&text=" + encodeURIComponent("Intent Collective: " + d.subject) +
+    "&text=" + encodeURIComponent("Intent Collective \u00b7 " + d.subject) +
     "&dates=" + icStamp(d.start) + "/" + icStamp(end) +
     "&details=" + encodeURIComponent(icDescription(d));
 }
@@ -64,7 +64,7 @@ function icIcsDataUrl(d) {
     "DTSTAMP:" + icStamp(new Date()),
     "DTSTART:" + icStamp(d.start),
     "DTEND:" + icStamp(end),
-    "SUMMARY:" + icIcsEscape("Intent Collective: " + d.subject),
+    "SUMMARY:" + icIcsEscape("Intent Collective \u00b7 " + d.subject),
     "DESCRIPTION:" + icIcsEscape(icDescription(d)),
     "URL:" + IC_DEBATE_PAGE,
     "END:VEVENT",
