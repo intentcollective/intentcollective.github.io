@@ -61,7 +61,7 @@ Principals follow `/guide/`. The sheet is the master record. The site, the publi
 - Sent from the account that deploys the script, intentcollectivedesign@gmail.com.
 - Order: Principal Design Fellows, Design Fellows, Subscribers. A notice when a debate is scheduled, a reminder 24 hours before, an email for a new date or a cancellation.
 - Gmail allows about 100 recipients a day. Up to 40 go at once and the rest wait in the Outbox, up to 90 per hourly run, with 10 a day kept for confirmations. Run `installNoticeTrigger` once to switch on the hourly run.
-- Outbox status: `queued`, `sent`, `skipped`, `expired`, `failed`, `replaced`, `cancelled`.
+- Outbox status: `queued`, `sent`, `skipped`, `expired`, `failed`, `replaced`, `cancelled`, `removed` (its debate row was deleted).
 - Bounces: `flagBouncedFellows` reads Gmail failure notices and marks people `bounced`. Give it a daily trigger.
 
 ## Deploying a script

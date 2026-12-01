@@ -35,7 +35,8 @@
  *   right away (Fellows first), and the rest go out automatically in the
  *   following hours and days. Run installNoticeTrigger() once to switch the
  *   automatic part on. A notice is never sent after its debate has started,
- *   and anyone who unsubscribes while waiting is skipped.
+ *   or once its row is deleted from the sheet (status "removed"), and anyone
+ *   who unsubscribes while waiting is skipped.
  *
  * REMINDERS AND CALENDAR:
  *   When a debate is scheduled more than a day ahead, a reminder for each
@@ -572,6 +573,7 @@ function runOutbox(limit) {
   });
 
   var budget = Math.min(MailApp.getRemainingDailyQuota() - MAIL_RESERVE, limit || MAX_PER_RUN);
+  var listed = listedDebates();
   var fellowStatus = fellowStatusMap();
   var subscriberStatus = subscriberStatusMap();
   var logo = null;
@@ -591,6 +593,10 @@ function runOutbox(limit) {
     // Never announce or remind about a debate that has already started.
     var start = new Date(data.startUtc);
     if (!isNaN(start.getTime()) && start.getTime() <= nowMs) { mark(p.i, "expired"); return; }
+
+    // Never announce or remind about a debate whose row was deleted from the
+    // sheet. (A cancellation still goes out: the debate is off either way.)
+    if (p.type !== "cancel" && listed && !isListed(data, listed)) { mark(p.i, "removed"); return; }
 
     // Skip anyone who has unsubscribed, bounced or been removed meanwhile.
     var email = String(row[c["email"]]).trim().toLowerCase();
@@ -628,6 +634,25 @@ function runOutbox(limit) {
   });
 
   return sent;
+}
+
+// The debates in the Debate Schedule tab, or null if the tab cannot be read
+// (then nothing is dropped).
+function listedDebates() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(DEBATE_TAB);
+  if (!sheet) return null;
+  if (sheet.getLastRow() < 2) return [];
+  var t = readTable(sheet);
+  return t.rows.map(function (r) { return debateFromRow(r, t.col); }).filter(function (d) { return d; });
+}
+
+// Is the debate of an Outbox payload still a row in the sheet? By key when
+// it has one, otherwise by subject and date.
+function isListed(p, debates) {
+  return debates.some(function (d) {
+    if (p.key && d.key) return p.key === d.key;
+    return String(p.subject).trim() === d.subject && normalizeAnnounced(p.date) === d.date;
+  });
 }
 
 // Number of emails still waiting. With dueOnly, reminders that are not due
