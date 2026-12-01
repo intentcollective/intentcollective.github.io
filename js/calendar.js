@@ -4,7 +4,7 @@
  * .ics file built in the page. The event matches the one in the notice email
  * (same UID, so importing both does not duplicate it in Apple Calendar), has
  * no location (calendar apps offer map directions for one), and never holds
- * the meeting link: it points to the debate page, where the Join link appears
+ * the meeting link: it points to the debates on the homepage, where Join appears
  * one hour before the start.
  *
  * Used by index.js and structure.js. Load this file before them.
@@ -25,7 +25,7 @@ function icStamp(d) {
 function icDescription(d) {
   return (d.host ? "Live debate hosted by " + String(d.host).replace(/\.+$/, "") + ".\n" : "Live debate.\n") +
     (d.discourse ? "Read the proposition: " + d.discourse + "\n" : "") +
-    "The Join link appears on the debate page one hour before the start: " + IC_DEBATE_PAGE;
+    "The Join link appears on intentcollective.design one hour before the start: " + IC_DEBATE_PAGE;
 }
 
 function icGoogleUrl(d) {

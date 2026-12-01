@@ -1237,7 +1237,7 @@ function calendarTimes(data) {
 function calendarDescription(data) {
   return "Live debate hosted by " + String(data.host).replace(/\.+$/, "") + ".\n" +
     "Read the proposition: " + data.discourse + "\n" +
-    "The Join link appears on the debate page one hour before the start: " + debatePageUrl();
+    "The Join link appears on intentcollective.design one hour before the start: " + debatePageUrl();
 }
 
 function googleCalendarUrl(data) {
@@ -1291,25 +1291,26 @@ function buildIcsBlob(data, cancel) {
   return Utilities.newBlob(lines.join("\r\n") + "\r\n", "text/calendar", "intent-collective-debate.ics");
 }
 
-// One block in the email box with both calendar choices. They are
-// alternatives (doing both shows the debate twice), so they are two groups
-// set apart by space: this debate first (semibold ink, the call to action),
-// then the whole calendar (soft ink). Apple and Outlook take this debate from
-// the attached file, because email apps do not open calendar data from a link.
+// The email box's calendar line for this debate: semibold ink (the call to
+// action), then Google, and Apple or Outlook from the attached file, because
+// email apps do not open calendar data from a link.
 function calendarBlockHtml(gcal, font, link) {
   var soft = 'color:' + C_SOFT + ';';
-  var pair = function (a, b) { return '<span style="white-space:nowrap;">' + a + '<span style="' + soft + '"> &middot; </span>' + b + '</span>'; };
-  var thisLine = gcal
+  var line = gcal
     ? '<a href="' + esc(gcal) + '" style="' + link + '">Google &gt;</a><span style="' + soft + '"> &middot; Apple or Outlook, open the attached file</span>'
     : '<span style="' + soft + '">Open the attached file</span>';
-  var allLine = CAL_SUBSCRIBE_GOOGLE
-    ? '<div style="margin:12px 0 0 0;' + soft + '">Subscribe your calendar to all upcoming debates in ' +
-      pair('<a href="' + esc(CAL_SUBSCRIBE_GOOGLE) + '" style="' + link + '">Google &gt;</a>',
-           '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple or Outlook &gt;</a>') + '</div>'
-    : '';
   return '<div style="border-top:1px dashed ' + C_LINE + ';margin:14px 0 0 0;padding:12px 0 0 0;font-family:' + font + ';font-size:15px;line-height:1.8;">' +
     '<div style="font-weight:600;color:' + C_INK + ';">Add this debate to your calendar</div>' +
-    '<div>' + thisLine + '</div>' + allLine + '</div>';
+    '<div>' + line + '</div></div>';
+}
+
+// Under the box: the whole calendar, every upcoming debate. The two links
+// stay together on one line.
+function subscribeLineHtml(link) {
+  if (!CAL_SUBSCRIBE_GOOGLE) return '';
+  return '<div style="margin:12px 0 0 0;">Subscribe your calendar to all upcoming debates in <span style="white-space:nowrap;">' +
+    '<a href="' + esc(CAL_SUBSCRIBE_GOOGLE) + '" style="' + link + '">Google &gt;</a> &middot; ' +
+    '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple or Outlook &gt;</a></span></div>';
 }
 
 // The Eastern line for a "YYYY-MM-DD HH:mm" Eastern wall time.
@@ -1372,7 +1373,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
     (data.discourse ? '<a href="' + esc(data.discourse) + '" style="' + link + '">Read the proposition &gt;</a><br>' : '') +
     (isCancel
       ? '<a href="' + esc(SITE_STRUCTURE_URL) + '" style="' + link + '">All debates &gt;</a>'
-      : '<a href="' + esc(page) + '" style="' + link + '">Join on the debate page &gt;</a>') +
+      : '<a href="' + esc(page) + '" style="' + link + '">Join at intentcollective.design &gt;</a>') +
     '</div>' +
     calHtml;
 
@@ -1383,9 +1384,9 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
     below = (type === "change"
       ? 'If the earlier date is in your calendar, open the attached file to move it, or change it by hand. '
       : '') +
-      'The Join link appears on the debate page one hour before the start. ' +
-      'Debates are one hour, online, and open to everyone. ' +
-      '<a href="' + esc(SITE_STRUCTURE_URL) + '" style="' + link + '">All debates &gt;</a>';
+      'The Join link appears one hour before the start. ' +
+      'Debates are one hour, online, and open to everyone.' +
+      subscribeLineHtml(link);
   }
 
   var footerHtml;
@@ -1417,17 +1418,17 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
     text += timeLines.join("\n") + "\n" +
       (previous ? "Previously: " + previous + "\n" : "") + "\n" +
       (data.discourse ? "Read the proposition: " + data.discourse + "\n" : "") +
-      "Join on the debate page: " + page + "\n" +
+      "Join at intentcollective.design: " + page + "\n" +
       "\nAdd this debate to your calendar\n" +
       (gcal ? "Google " + gcal + " \u00b7 Apple or Outlook, open the attached file\n" : "Open the attached file\n") +
+      "\n" +
+      (type === "change" ? "If the earlier date is in your calendar, open the attached file to move it, or change it by hand.\n" : "") +
+      "The Join link appears one hour before the start. " +
+      "Debates are one hour, online, and open to everyone.\n" +
       (CAL_SUBSCRIBE_GOOGLE
         ? "\nSubscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple or Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
         : "") +
-      "\n" +
-      (type === "change" ? "If the earlier date is in your calendar, open the attached file to move it, or change it by hand.\n" : "") +
-      "The Join link appears on the debate page one hour before the start. " +
-      "Debates are one hour, online, and open to everyone.\n" +
-      "All debates: " + SITE_STRUCTURE_URL + "\n\n";
+      "\n";
   }
   text += footerText;
 
