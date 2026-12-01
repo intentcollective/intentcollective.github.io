@@ -350,7 +350,16 @@ function handleSubscribe(data) {
           send = true;
         }
       }
-      // confirmed, bounced and skip: nothing to send.
+      // Already confirmed: tell the inbox (never the page), at most once an
+      // hour per address. Bounced and skip: nothing to send.
+      else if (status === "confirmed") {
+        var cache = CacheService.getScriptCache();
+        var cacheKey = "already:" + email;
+        if (!cache.get(cacheKey)) {
+          cache.put(cacheKey, "1", CONFIRM_RESEND_MS / 1000);
+          sendAlreadySubscribedEmail(first, email);
+        }
+      }
     }
 
     if (send) sendConfirmationEmail(first, email, token);
@@ -1462,6 +1471,39 @@ function sendConfirmationEmail(first, email, token) {
     subject: "Confirm your email for Intent Collective debate notices",
     body: text,
     htmlBody: emailShell("Confirm your email", box, below, footerHtml, !!logo),
+    name: SENDER_NAME
+  };
+  if (logo) options.inlineImages = { wordmark: logo };
+  MailApp.sendEmail(options);
+}
+
+// Sent when someone signs up with an address that is already confirmed. The
+// page shows the same reply in every case, so only the inbox learns this.
+function sendAlreadySubscribedEmail(first, email) {
+  var logo = getWordmarkBlob();
+  var font = "'DM Sans',Helvetica,Arial,sans-serif";
+  var link = 'color:' + C_MARK + ';font-weight:700;text-decoration:none;';
+
+  var box =
+    '<div style="font-family:' + font + ';font-size:22px;line-height:1.2;font-weight:700;color:' + C_INK + ';margin:0 0 12px 0;">You already get debate notices</div>' +
+    '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_SOFT + ';">Hi ' + esc(first) + ', this address is already on the list. Nothing more to do. Every notice has an unsubscribe link.</div>';
+
+  var below = subscribeLineHtml(link).replace('margin:12px 0 0 0;', 'margin:0;');
+  var footerHtml = 'You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.';
+
+  var text =
+    "Hi " + first + ",\n\n" +
+    "This address is already on the list for Intent Collective debate notices. Nothing more to do. Every notice has an unsubscribe link.\n\n" +
+    (CAL_SUBSCRIBE_GOOGLE
+      ? "Subscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple or Outlook " + CAL_SUBSCRIBE_ICAL + "\n\n"
+      : "") +
+    "You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.";
+
+  var options = {
+    to: email,
+    subject: "You already get Intent Collective debate notices",
+    body: text,
+    htmlBody: emailShell("Debate notices", box, below, footerHtml, !!logo),
     name: SENDER_NAME
   };
   if (logo) options.inlineImages = { wordmark: logo };
