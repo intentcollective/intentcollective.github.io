@@ -378,9 +378,9 @@ function handleConfirm(token) {
   return {
     title: "Debate notices confirmed",
     message: "You will get an email when Intent Collective schedules a live debate. Every notice has an unsubscribe link.",
-    note: CAL_SUBSCRIBE_GOOGLE ? "You can also put every debate on your calendar, automatically:" : "",
+    note: CAL_SUBSCRIBE_GOOGLE ? "Subscribe your calendar to all upcoming debates in" : "",
     links: CAL_SUBSCRIBE_GOOGLE ? [
-      { label: "Google Calendar", url: CAL_SUBSCRIBE_GOOGLE },
+      { label: "Google", url: CAL_SUBSCRIBE_GOOGLE },
       { label: "Apple or Outlook", url: CAL_SUBSCRIBE_ICAL }
     ] : []
   };
@@ -1662,10 +1662,12 @@ function messagePage(o) {
     '<div style="background:' + C_RAISED + ';border:1px solid ' + C_LINE + ';padding:28px;">' +
     '<div style="font-size:24px;line-height:1.2;font-weight:700;margin:0 0 12px 0;">' + esc(o.title) + '</div>' +
     '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';">' + esc(o.message) + '</div>' +
-    (o.note ? '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';margin-top:12px;">' + esc(o.note) + '</div>' : '') +
-    (o.links || []).map(function (l) {
-      return '<div style="margin-top:8px;"><a href="' + esc(l.url) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">' + esc(l.label) + ' &gt;</a></div>';
-    }).join('') +
+    // The note and its links read as one line, as on the site:
+    // "Subscribe your calendar to all upcoming debates in Google > · Apple or Outlook >".
+    (o.note ? '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';margin-top:12px;">' + esc(o.note) + ' <span style="white-space:nowrap;">' +
+      (o.links || []).map(function (l) {
+        return '<a href="' + esc(l.url) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">' + esc(l.label) + ' &gt;</a>';
+      }).join(' &middot; ') + '</span></div>' : '') +
     '<div style="margin-top:20px;"><a href="' + esc(SITE_URL) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">intentcollective.design &gt;</a></div>' +
     '</div></div></div>';
   return HtmlService.createHtmlOutput(html).setTitle(o.title);
