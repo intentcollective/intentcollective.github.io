@@ -24,7 +24,7 @@ function icStamp(d) {
 
 function icDescription(d) {
   return (d.host ? "Live debate hosted by " + String(d.host).replace(/\.+$/, "") + ".\n" : "Live debate.\n") +
-    (d.discourse ? "Read the discourse post: " + d.discourse + "\n" : "") +
+    (d.discourse ? "Read the proposition: " + d.discourse + "\n" : "") +
     "The Join link appears on the debate page one hour before the start: " + IC_DEBATE_PAGE;
 }
 

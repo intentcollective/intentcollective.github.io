@@ -649,14 +649,21 @@ function countQueued(dueOnly) {
   return n;
 }
 
+// The same form as the site's cards: the date once, then the three times on
+// one line ("Sat, Mar 6" / "9 AM EST · 2 PM London · 11 PM Seoul"). A city on
+// another date gets its weekday ("Sun 12 AM Seoul").
 function noticeTimeLines(data) {
   var when = new Date(data.startUtc);
   if (isNaN(when.getTime())) return [data.date + " (US Eastern)"];
-  return [
-    "Eastern: " + fmtWhen(when, "America/New_York"),
-    "London: " + fmtWhen(when, "Europe/London"),
-    "Seoul: " + fmtWhen(when, "Asia/Seoul")
-  ];
+  var f = function (tz, p) { return Utilities.formatDate(when, tz, p); };
+  var time = function (tz) { return (f(tz, "mm") === "00" ? f(tz, "h") : f(tz, "h:mm")) + "\u00a0" + f(tz, "a"); };
+  var day = f("America/New_York", "EEE, MMM d");
+  var line = time("America/New_York") + "\u00a0" + f("America/New_York", "z");
+  [["Europe/London", "London"], ["Asia/Seoul", "Seoul"]].forEach(function (c) {
+    var other = f(c[0], "EEE, MMM d") !== day ? f(c[0], "EEE") + "\u00a0" : "";
+    line += "\u00a0\u00b7 " + other + time(c[0]) + "\u00a0" + c[1];
+  });
+  return [day, line];
 }
 
 // "Sat, Mar 6, 9 AM EST", the same form as the site: minutes only when not
@@ -1204,7 +1211,7 @@ function calendarTimes(data) {
 
 function calendarDescription(data) {
   return "Live debate hosted by " + String(data.host).replace(/\.+$/, "") + ".\n" +
-    "Read the discourse post: " + data.discourse + "\n" +
+    "Read the proposition: " + data.discourse + "\n" +
     "The Join link appears on the debate page one hour before the start: " + debatePageUrl();
 }
 
@@ -1317,7 +1324,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
   // A cancellation shows only the Eastern time, under "Was scheduled for".
   var whenHtml = isCancel
     ? '<div style="' + softStyle + '">Was scheduled for</div>' +
-      '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_INK + ';">' + esc(timeLines[0]) + '</div>'
+      '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_INK + ';">' + esc(easternLine(data.date)) + '</div>'
     : '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_INK + ';">' + timeLines.map(esc).join('<br>') + '</div>' +
       (previous ? '<div style="' + softStyle + 'margin:6px 0 0 0;">Previously: ' + esc(previous) + '</div>' : '');
 
@@ -1333,7 +1340,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
     '<div style="' + softStyle + 'margin:0 0 6px 0;">Hosted by ' + esc(data.host) + '</div>' +
     whenHtml +
     '<div style="border-top:1px dashed ' + C_LINE + ';margin:16px 0 0 0;padding:12px 0 0 0;font-family:' + font + ';font-size:15px;line-height:1.8;">' +
-    (data.discourse ? '<a href="' + esc(data.discourse) + '" style="' + link + '">Read the discourse post &gt;</a><br>' : '') +
+    (data.discourse ? '<a href="' + esc(data.discourse) + '" style="' + link + '">Read the proposition &gt;</a><br>' : '') +
     (isCancel
       ? '<a href="' + esc(SITE_STRUCTURE_URL) + '" style="' + link + '">All debates &gt;</a>'
       : '<a href="' + esc(page) + '" style="' + link + '">Open the debate page &gt;</a>') +
@@ -1372,15 +1379,15 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
     "Subject: " + data.subject + "\n" +
     "Host: " + data.host + "\n\n";
   if (isCancel) {
-    text += "Was scheduled for: " + timeLines[0] + "\n\n" +
-      (data.discourse ? "Read the discourse post: " + data.discourse + "\n" : "") +
+    text += "Was scheduled for: " + easternLine(data.date) + "\n\n" +
+      (data.discourse ? "Read the proposition: " + data.discourse + "\n" : "") +
       "All debates: " + SITE_STRUCTURE_URL + "\n\n" +
       "Already in your calendar? Open the attached file to remove it, or delete it by hand.\n\n" +
       "Upcoming debates are listed on the site, and every new one is announced by email.\n\n";
   } else {
     text += timeLines.join("\n") + "\n" +
       (previous ? "Previously: " + previous + "\n" : "") + "\n" +
-      (data.discourse ? "Read the discourse post: " + data.discourse + "\n" : "") +
+      (data.discourse ? "Read the proposition: " + data.discourse + "\n" : "") +
       "Debate page: " + page + "\n" +
       "\nAdd to calendar\n" +
       (gcal ? "This debate: Google Calendar " + gcal + ", or open the attached file\n" : "This debate: open the attached file\n") +

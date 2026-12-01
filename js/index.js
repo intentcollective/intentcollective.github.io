@@ -255,7 +255,7 @@ function debateCardHTML(d, label, isPast, isNext) {
   const live = !isPast && !d.cancelled;
   if (d.cancelled) label = "Cancelled";
   const links = [];
-  if (d.discourse) links.push(`<a href="${escapeHTML(d.discourse)}">Read the discourse post &gt;</a>`);
+  if (d.discourse) links.push(`<a href="${escapeHTML(d.discourse)}">Read the proposition &gt;</a>`);
   if (live && typeof calendarLinksHTML === "function") links.push(`<div class="card-action">${calendarLinksHTML(d)}</div>`);
   if (d.meeting && live) links.push(joinSlotHTML(d, "note"));
 
