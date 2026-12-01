@@ -472,7 +472,8 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .card-link-row { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: var(--s3) 0 0; }
 
 /* Structure: "Subscribe in Google Calendar > · Apple or Outlook >" (lead-in in soft ink) */
-.cal-subscribe { margin: var(--s3) 0 0; color: var(--ink-soft); }
+.cal-subscribe { margin: var(--s2) 0 0; color: var(--ink-soft); }
+.cal-subscribe + .card-link-row { margin-top: var(--s5); }
 
 
 /* ---------- 7. lists ---------- */
