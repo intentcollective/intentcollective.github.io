@@ -92,7 +92,7 @@
         setStatus(data.message || "Something went wrong. Try again.", "error");
       } else {
         ["sub-first", "sub-last", "sub-email"].forEach(id => { el(id).value = ""; });
-        setStatus(data.message || "Check your email to confirm.", "ok");
+        setStatus("Almost done. Check your inbox for an email from Intent Collective and click Confirm. If you don\u2019t see it, look in your Spam folder.", "ok");
       }
     } catch (err) {
       setStatus("Couldn\u2019t reach the sign-up service. Please try again later.", "error");

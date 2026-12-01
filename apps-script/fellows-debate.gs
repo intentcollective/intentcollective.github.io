@@ -157,7 +157,7 @@ var SKIP_STATUSES = ["bounced", "skip", "unsubscribed"];
 // second confirmation email.
 var CONFIRM_RESEND_MS = 60 * 60 * 1000;
 
-var SUBSCRIBE_REPLY = "Thank you. If this address can receive our notices, a confirmation email is on its way. Please click the link in it to finish. Check your spam folder if it does not arrive.";
+var SUBSCRIBE_REPLY = "Almost done. Check your inbox for an email from Intent Collective and click Confirm. If you don\u2019t see it, look in your Spam folder.";
 
 // Site colors, used in emails.
 var C_PAPER = "#E4E1D6";
