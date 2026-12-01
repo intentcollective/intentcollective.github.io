@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261201c">
+<link rel="stylesheet" href="/css/style.css?v=20261201d">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -35,7 +35,7 @@
     font-size: var(--fs-display); line-height: 1.15; font-weight: 700;
     margin: 0 0 16px; max-width: 22ch; text-wrap: balance;
   }
-  .lede { font-size: var(--fs-large); max-width: var(--measure); margin: 0 0 8px; text-wrap: pretty; }
+  .lede { font-size: var(--fs-large); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
   .meta { font-size: var(--fs-label); color: var(--sage); margin: 0; }
   section { border-top: 2px solid var(--ink); margin-top: 48px; padding-top: 24px; }
   h2 {
@@ -62,7 +62,7 @@
   /* The three parts read as one hour, so the rows sit at body leading. */
   .agenda .row { display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); align-items: baseline; padding: 4px 0; }
   .agenda .tag { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
-  .agenda p { margin: 0; max-width: none; }
+  .agenda p { margin: 0; max-width: var(--measure); }
   .link { color: var(--mark); font-weight: 700; white-space: nowrap; text-decoration: none; }
   a.link:hover { text-decoration: underline; }
   @media (max-width: 640px) { .agenda .row { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0 0; } }
@@ -73,8 +73,9 @@
   .article #debate-toggle { display: block; margin: 16px 0 0; }
   .article .composer { margin: 16px 0 0; max-width: var(--measure-wide); }
   .article .composer p { max-width: none; }
-  .steps > li { max-width: var(--measure-wide); }
-  .steps li li { max-width: none; }   /* bullets share their step's width */
+  /* Step text reads at the 6-column measure; a form inside a step keeps
+     the 8-column form width. */
+  .steps .composer { width: var(--measure-wide); }
 
   .article footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--fs-label); color: var(--ink-soft); }
   .article footer .online { margin: 0 0 16px; }

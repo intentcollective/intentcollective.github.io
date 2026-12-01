@@ -102,13 +102,18 @@
   --max-w: calc(var(--text-w) + 2 * var(--margin));
   --cols: 12;
   --gutter: 12px;
-  /* One column, as a share of the parent's width (the text column). */
+  /* One column, as a share of the parent's width (used for layouts that
+     span their parent, such as card rows). */
   --col: calc((100% - (var(--cols) - 1) * var(--gutter)) / var(--cols));
-  /* Running text spans 6 of 12 columns, lead text 8. */
+  /* One column of the page grid, wherever it is used: a share of the text
+     column (the nearest .wrap or .article), not of the element's own box.
+     So a 6-column measure is 6 page columns even inside a list or card. */
+  --page-col: calc((100cqw - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+  /* Running text spans 6 of 12 columns, lead text and forms 8. */
   --measure-cols: 6;
   --wide-cols: 8;
-  --measure: calc(var(--measure-cols) * var(--col) + (var(--measure-cols) - 1) * var(--gutter));
-  --measure-wide: calc(var(--wide-cols) * var(--col) + (var(--wide-cols) - 1) * var(--gutter));
+  --measure: calc(var(--measure-cols) * var(--page-col) + (var(--measure-cols) - 1) * var(--gutter));
+  --measure-wide: calc(var(--wide-cols) * var(--page-col) + (var(--wide-cols) - 1) * var(--gutter));
   --header-h: 64px;
 }
 
@@ -253,6 +258,8 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 /* ---------- 4. shell ---------- */
 
 .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--margin); }
+/* The text column is what the measures are taken from (see --page-col). */
+.wrap, .article { container-type: inline-size; }
 
 .site-header {
   border-bottom: 1px solid var(--rule);
