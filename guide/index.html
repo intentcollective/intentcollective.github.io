@@ -336,5 +336,21 @@ Posts cannot be edited on the site, so make corrections in the sheet.<br><a clas
 <script src="/js/discourse.js?v=20261117b"></script>
 <script src="/js/zeitgeist.js?v=20261117b"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+// A link to a section with a folded form (#post, #schedule, #zeitgeist,
+// #register) also opens that form, so one click is enough.
+(function () {
+  function openForm(id) {
+    var target = id && document.getElementById(id);
+    var toggle = target && target.querySelector(':scope > button[id$="-toggle"]');
+    if (toggle && !toggle.hidden && toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) openForm(decodeURIComponent(a.getAttribute("href").slice(1)));
+  });
+  openForm(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
 </body>
 </html>
