@@ -1291,21 +1291,25 @@ function buildIcsBlob(data, cancel) {
   return Utilities.newBlob(lines.join("\r\n") + "\r\n", "text/calendar", "intent-collective-debate.ics");
 }
 
-// One block in the email box with both calendar choices: add this debate, or
-// subscribe to every debate. They are alternatives (doing both shows the
-// debate twice), so they sit on two labelled lines, not side by side.
+// One block in the email box with both calendar choices. They are
+// alternatives (doing both shows the debate twice), so they are two groups
+// set apart by space: this debate first (semibold ink, the call to action),
+// then the whole calendar (soft ink). Apple and Outlook take this debate from
+// the attached file, because email apps do not open calendar data from a link.
 function calendarBlockHtml(gcal, font, link) {
   var soft = 'color:' + C_SOFT + ';';
-  link = link + 'white-space:nowrap;';   // a link name never breaks across lines
+  var pair = function (a, b) { return '<span style="white-space:nowrap;">' + a + '<span style="' + soft + '"> &middot; </span>' + b + '</span>'; };
   var thisLine = gcal
-    ? '<span style="' + soft + '">This debate:</span> <a href="' + esc(gcal) + '" style="' + link + '">Google Calendar &gt;</a><span style="' + soft + '">, or open the attached file</span>'
-    : '<span style="' + soft + '">This debate: open the attached file</span>';
+    ? '<a href="' + esc(gcal) + '" style="' + link + '">Google &gt;</a><span style="' + soft + '"> &middot; Apple or Outlook, open the attached file</span>'
+    : '<span style="' + soft + '">Open the attached file</span>';
   var allLine = CAL_SUBSCRIBE_GOOGLE
-    ? '<br><span style="' + soft + '">Subscribe your calendar to all upcoming debates in</span> <a href="' + esc(CAL_SUBSCRIBE_GOOGLE) + '" style="' + link + '">Google &gt;</a><span style="' + soft + '"> &middot; </span><a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple or Outlook &gt;</a>'
+    ? '<div style="margin:12px 0 0 0;' + soft + '">Subscribe your calendar to all upcoming debates in ' +
+      pair('<a href="' + esc(CAL_SUBSCRIBE_GOOGLE) + '" style="' + link + '">Google &gt;</a>',
+           '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple or Outlook &gt;</a>') + '</div>'
     : '';
   return '<div style="border-top:1px dashed ' + C_LINE + ';margin:14px 0 0 0;padding:12px 0 0 0;font-family:' + font + ';font-size:15px;line-height:1.8;">' +
-    '<div style="font-family:' + font + ';font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;' + soft + '">Add to calendar</div>' +
-    thisLine + allLine + '</div>';
+    '<div style="font-weight:600;color:' + C_INK + ';">Add this debate to your calendar</div>' +
+    '<div>' + thisLine + '</div>' + allLine + '</div>';
 }
 
 // The Eastern line for a "YYYY-MM-DD HH:mm" Eastern wall time.
@@ -1368,7 +1372,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
     (data.discourse ? '<a href="' + esc(data.discourse) + '" style="' + link + '">Read the proposition &gt;</a><br>' : '') +
     (isCancel
       ? '<a href="' + esc(SITE_STRUCTURE_URL) + '" style="' + link + '">All debates &gt;</a>'
-      : '<a href="' + esc(page) + '" style="' + link + '">Open the debate page &gt;</a>') +
+      : '<a href="' + esc(page) + '" style="' + link + '">Join on the debate page &gt;</a>') +
     '</div>' +
     calHtml;
 
@@ -1413,11 +1417,11 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
     text += timeLines.join("\n") + "\n" +
       (previous ? "Previously: " + previous + "\n" : "") + "\n" +
       (data.discourse ? "Read the proposition: " + data.discourse + "\n" : "") +
-      "Debate page: " + page + "\n" +
-      "\nAdd to calendar\n" +
-      (gcal ? "This debate: Google Calendar " + gcal + ", or open the attached file\n" : "This debate: open the attached file\n") +
+      "Join on the debate page: " + page + "\n" +
+      "\nAdd this debate to your calendar\n" +
+      (gcal ? "Google " + gcal + " \u00b7 Apple or Outlook, open the attached file\n" : "Open the attached file\n") +
       (CAL_SUBSCRIBE_GOOGLE
-        ? "Subscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple or Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
+        ? "\nSubscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple or Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
         : "") +
       "\n" +
       (type === "change" ? "If the earlier date is in your calendar, open the attached file to move it, or change it by hand.\n" : "") +
