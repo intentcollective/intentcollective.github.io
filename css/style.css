@@ -750,6 +750,8 @@ details[open] > summary::before { transform: rotate(90deg); }
 
 .notice-signup { margin-top: var(--s4); }
 .notice-signup .composer { margin-bottom: 0; }
+.sub-done { font-size: var(--fs-large); line-height: 1.5; color: var(--ink); }
+.sub-done strong { display: block; }
 
 /* A form that opens inside a role card sits on the card itself, not in a
    second card, and its fields stack. */
