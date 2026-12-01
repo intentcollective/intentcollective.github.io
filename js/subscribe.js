@@ -92,10 +92,19 @@
         setStatus(data.message || "Something went wrong. Try again.", "error");
       } else {
         // Replace the form with the next step, so it can't be missed.
-        const done = document.createElement("p");
+        // A reply to this person, not page copy: a status label, their name,
+        // then the one step left.
+        const done = document.createElement("div");
         done.className = "sub-done";
         done.setAttribute("role", "status");
-        done.innerHTML = "<strong>Almost done.</strong> Check your inbox for an email from Intent Collective and click Confirm. If you don\u2019t see it, look in your Spam folder.";
+        const label = document.createElement("div");
+        label.className = "entry-meta";
+        label.textContent = "Sign-up received";
+        const msg = document.createElement("p");
+        const lead = document.createElement("strong");
+        lead.textContent = "Thank you, " + firstName + ". Almost done.";
+        msg.append(lead, " Check your inbox for an email from Intent Collective and click Confirm. If you don\u2019t see it, look in your Spam folder.");
+        done.append(label, msg);
         panel.replaceChildren(done);
         return;
       }

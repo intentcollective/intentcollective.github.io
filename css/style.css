@@ -751,7 +751,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 
 .notice-signup { margin-top: var(--s4); }
 .notice-signup .composer { margin-bottom: 0; }
-.notice-signup .sub-done { max-width: none; margin: 0; font-size: var(--fs-large); line-height: 1.5; color: var(--ink); }
+.notice-signup .sub-done p { max-width: none; margin: var(--s1) 0 0; font-size: var(--fs-large); line-height: 1.5; color: var(--ink); }
 .sub-done strong { display: block; }
 
 /* A form that opens inside a role card sits on the card itself, not in a
