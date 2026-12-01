@@ -189,7 +189,7 @@ function updateJoinSlots() {
       slot.hidden = !open;
     } else {
       slot.classList.add("join-note");
-      slot.textContent = open ? "" : "Join link opens one hour before the debate.";
+      slot.textContent = open ? "" : "The Join link appears one hour before\u00a0the\u00a0start.";
       slot.hidden = open;
     }
   });
@@ -219,10 +219,11 @@ setInterval(updateJoinSlots, 30000);
 
 /* ---------------- next debate ---------------- */
 
-// The card's date once, then the times on one line: "Sat, Mar 6" /
-// "9 AM EST · 2 PM London · 11 PM Seoul". A city whose date differs gets its
-// weekday ("Sun 12 AM Seoul"). Each time stays unbroken; a narrow card
-// wraps between cities. Cancelled and past debates show Eastern only.
+// The card's times in two lines: "Sat, Mar 6, 9 AM EST" /
+// "2 PM London · 11 PM Seoul". A city whose date differs gets its weekday
+// ("Sun 12 AM Seoul"). The second line fits a card at every width, so no
+// midpoint is left at a line end. Cancelled and past debates show Eastern
+// only.
 function whenParts(date, tz) {
   const p = {};
   new Intl.DateTimeFormat("en-US", {
@@ -232,7 +233,7 @@ function whenParts(date, tz) {
   return {
     day: `${p.weekday}, ${p.month} ${p.day}`,
     weekday: p.weekday,
-    time: p.hour + (p.minute === "00" ? "" : ":" + p.minute) + " " + p.dayPeriod,
+    time: p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod,
     zone: p.timeZoneName,
   };
 }
@@ -241,12 +242,11 @@ function debateWhenHTML(d, live) {
   const et = whenParts(d.start, TZ_ET);
   const others = [[TZ_LONDON, "London"], [TZ_SEOUL, "Seoul"]].map(([tz, city]) => {
     const w = whenParts(d.start, tz);
-    return (w.day !== et.day ? w.weekday + " " : "") + w.time + " " + city;
+    return (w.day !== et.day ? w.weekday + "\u00a0" : "") + w.time + "\u00a0" + city;
   });
-  return `<div class="debate-when"><div>${escapeHTML(et.day)}</div>` +
-    `<div>${escapeHTML(et.time + " " + et.zone)}` +
-    (live ? `<span class="tz-extra">${others.map(t => " · " + escapeHTML(t)).join("")}</span>` : "") +
-    `</div></div>`;
+  return `<div class="debate-when"><div>${escapeHTML(et.day + ", " + et.time + "\u00a0" + et.zone)}</div>` +
+    (live ? `<div class="tz-extra">${escapeHTML(others.join(" \u00b7 "))}</div>` : "") +
+    `</div>`;
 }
 
 // A cancelled debate keeps its card, labelled Cancelled, with no Join or

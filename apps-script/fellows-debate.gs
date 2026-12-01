@@ -683,21 +683,20 @@ function countQueued(dueOnly) {
   return n;
 }
 
-// The same form as the site's cards: the date once, then the three times on
-// one line ("Sat, Mar 6" / "9 AM EST · 2 PM London · 11 PM Seoul"). A city on
-// another date gets its weekday ("Sun 12 AM Seoul").
+// The same form as the site's cards: "Sat, Mar 6, 9 AM EST" /
+// "2 PM London · 11 PM Seoul". A city on another date gets its weekday
+// ("Sun 12 AM Seoul").
 function noticeTimeLines(data) {
   var when = new Date(data.startUtc);
   if (isNaN(when.getTime())) return [data.date + " (US Eastern)"];
   var f = function (tz, p) { return Utilities.formatDate(when, tz, p); };
   var time = function (tz) { return (f(tz, "mm") === "00" ? f(tz, "h") : f(tz, "h:mm")) + "\u00a0" + f(tz, "a"); };
   var day = f("America/New_York", "EEE, MMM d");
-  var line = time("America/New_York") + "\u00a0" + f("America/New_York", "z");
-  [["Europe/London", "London"], ["Asia/Seoul", "Seoul"]].forEach(function (c) {
+  var others = [["Europe/London", "London"], ["Asia/Seoul", "Seoul"]].map(function (c) {
     var other = f(c[0], "EEE, MMM d") !== day ? f(c[0], "EEE") + "\u00a0" : "";
-    line += "\u00a0\u00b7 " + other + time(c[0]) + "\u00a0" + c[1];
+    return other + time(c[0]) + "\u00a0" + c[1];
   });
-  return [day, line];
+  return [day + ", " + time("America/New_York") + "\u00a0" + f("America/New_York", "z"), others.join(" \u00b7 ")];
 }
 
 // "Sat, Mar 6, 9 AM EST", the same form as the site: minutes only when not
