@@ -297,19 +297,45 @@ function rowsToDebates(rows) {
   }).filter(d => d.subject && d.start && !isNaN(d.start.getTime()));
 }
 
+// The card's date once, then the times on one line: "Sat, Mar 6" /
+// "9 AM EST · 2 PM London · 11 PM Seoul". A city whose date differs gets its
+// weekday ("Sun 12 AM Seoul"). Each time stays unbroken; a narrow card
+// wraps between cities. Cancelled and past debates show Eastern only.
+function whenParts(date, tz) {
+  const p = {};
+  new Intl.DateTimeFormat("en-US", {
+    timeZone: tz, weekday: "short", month: "short", day: "numeric",
+    hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short",
+  }).formatToParts(date).forEach(x => { p[x.type] = x.value; });
+  return {
+    day: `${p.weekday}, ${p.month} ${p.day}`,
+    weekday: p.weekday,
+    time: p.hour + (p.minute === "00" ? "" : ":" + p.minute) + " " + p.dayPeriod,
+    zone: p.timeZoneName,
+  };
+}
+
+function debateWhenHTML(d, live) {
+  const et = whenParts(d.start, TZ_ET);
+  const others = [[TZ_LONDON, "London"], [TZ_SEOUL, "Seoul"]].map(([tz, city]) => {
+    const w = whenParts(d.start, tz);
+    return (w.day !== et.day ? w.weekday + " " : "") + w.time + " " + city;
+  });
+  return `<div class="debate-when"><div>${escapeHTML(et.day)}</div>` +
+    `<div>${escapeHTML(et.time + " " + et.zone)}` +
+    (live ? `<span class="tz-extra">${others.map(t => " · " + escapeHTML(t)).join("")}</span>` : "") +
+    `</div></div>`;
+}
+
 // A cancelled debate keeps its card, labelled Cancelled, with no Join or
 // calendar links and only the Eastern time.
 function debateRowHTML(d, isPast, isNext) {
   const live = !isPast && !d.cancelled;
   const links = [];
   if (d.discourse) links.push(`<a href="${escapeHTML(d.discourse)}">Read the discourse post &gt;</a>`);
+  if (live && typeof calendarLinksHTML === "function") links.push(`<div class="card-action">${calendarLinksHTML(d)}</div>`);
   if (d.meeting && live) links.push(joinSlotHTML(d, "note"));
 
-  const times = [fmtZone(d.start, TZ_ET, true)];
-  if (live) {
-    times.push(fmtZone(d.start, TZ_LONDON, false) + ", London");
-    times.push(fmtZone(d.start, TZ_SEOUL, false) + ", Seoul");
-  }
 
   return `
     <article class="entry-card debate-card${isNext ? " is-next" : ""}${d.cancelled ? " is-cancelled" : ""}" data-start="${d.start.toISOString()}">
@@ -317,10 +343,7 @@ function debateRowHTML(d, isPast, isNext) {
       <div class="debate-head">
         <h3>${escapeHTML(d.subject)}</h3>
         ${d.host ? `<div class="debate-host">Hosted by ${escapeHTML(d.host)}</div>` : ""}
-      </div>
-      ${live && typeof calendarLinksHTML === "function" ? `<div class="card-action">${calendarLinksHTML(d)}</div>` : ""}
-      <div class="debate-info">
-        ${times.map((t, i) => `<div${i ? ' class="tz-extra"' : ""}>${escapeHTML(t)}</div>`).join("")}
+        ${debateWhenHTML(d, live)}
       </div>
       ${d.meeting && live ? joinSlotHTML(d, "top") : ""}
       ${links.length ? `<div class="debate-links">${links.join("")}</div>` : ""}

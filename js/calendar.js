@@ -73,12 +73,12 @@ function icIcsDataUrl(d) {
   return "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n") + "\r\n");
 }
 
-// For a debate card: an "Add to calendar" label, then
-// "Google > · Apple or Outlook >" on the line below (the card is narrow).
+// For a debate card: "Add to calendar" in soft ink, then
+// "Google > · Apple or Outlook >", kept together on one line.
 function calendarLinksHTML(d) {
   if (!d || !d.start || isNaN(d.start.getTime())) return "";
-  return `<span class="cal-links"><span class="cal-label">Add to calendar</span><br>` +
+  return `<span class="cal-links"><span class="cal-label">Add to calendar</span> <span class="cal-pair">` +
     `<a href="${icCalEsc(icGoogleUrl(d))}" target="_blank" rel="noopener">Google&nbsp;&gt;</a>` +
     `<span class="cal-sep" aria-hidden="true"> &middot; </span>` +
-    `<a href="${icCalEsc(icIcsDataUrl(d))}" download="intent-collective-debate.ics">Apple or Outlook&nbsp;&gt;</a></span>`;
+    `<a href="${icCalEsc(icIcsDataUrl(d))}" download="intent-collective-debate.ics">Apple or Outlook&nbsp;&gt;</a></span></span>`;
 }

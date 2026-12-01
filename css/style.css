@@ -917,17 +917,15 @@ details[open] > summary::before { transform: rotate(90deg); }
 .debate-card { cursor: default; }
 /* A cancelled debate stays as a record: label and title in soft ink. */
 .debate-card.is-cancelled h3,
-.debate-card.is-cancelled .debate-info { color: var(--ink-soft); }
+.debate-card.is-cancelled .debate-when { color: var(--ink-soft); }
 
-.debate-card .debate-info { display: flex; flex-direction: column; gap: var(--s0); flex-grow: 1; color: var(--ink); }
+.debate-card .debate-when { margin-top: var(--s2); color: var(--ink); }
 .debate-card .debate-host { color: var(--ink-soft); margin-top: var(--s1); }
 
 .debate-card .debate-links {
   display: flex;
   flex-direction: column;
   gap: var(--s0);
-  border-top: 1px solid var(--ink);
-  padding-top: var(--s2);
 }
 
 .join-slot a {
@@ -946,15 +944,16 @@ details[open] > summary::before { transform: rotate(90deg); }
 /* The Join note is a utility, so it uses the note size. */
 .join-slot.join-note { color: var(--ink-soft); font-size: var(--fs-label); line-height: 1.5; }
 
-/* The card's action sits under the title. Before the debate it is
-   "Add to calendar"; while Join is open, the Join button takes its place. */
-.card-action { margin: 0 0 var(--s2); }
+/* Actions close the card: the discourse post, "Add to calendar", then the
+   Join note. While Join is open, the Join button leads and the calendar
+   line hides. */
+.card-action { margin: 0; }
 .card-action .cal-links { display: block; line-height: 1.6; }
 .cal-links .cal-sep { color: var(--ink-soft); }
-.card-action .cal-label { font-weight: 600; }
-.card-action .cal-links a { white-space: nowrap; }
-/* While Join is open the card keeps only what joining needs: the title
-   and host, the Eastern time, Join, and the discourse post. */
+.card-action .cal-label { font-weight: 600; }   /* the card's call to action */
+.card-action .cal-pair { white-space: nowrap; }
+/* While Join is open the card keeps only what joining needs: the title,
+   host and Eastern time, Join, and the discourse post. */
 .debate-card.is-live .card-action,
 .debate-card.is-live .tz-extra { display: none; }
 
