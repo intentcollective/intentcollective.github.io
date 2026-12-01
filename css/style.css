@@ -997,6 +997,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 .manifesto .signoff { font-weight: 700; margin-top: 1.6em; }
 
 .manifesto-more { margin-top: var(--s1); }
+.manifesto p:has(+ .manifesto-more) { margin-bottom: 0; }   /* the toggle belongs to the text above it */
 .manifesto-more summary { padding: var(--s1) 0; }
 .manifesto-more[open] summary { margin-bottom: var(--s2); }
 .manifesto-more:not([open]) .when-open { display: none; }
