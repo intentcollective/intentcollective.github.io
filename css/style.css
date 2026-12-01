@@ -955,6 +955,7 @@ details[open] > summary::before { transform: rotate(90deg); }
    Join note. While Join is open, the Join button leads and the calendar
    line hides. */
 .card-action { margin: 0; }
+.debate-links .card-action:not(:first-child) { margin-top: var(--s2); }   /* its own group, apart from the proposition */
 .card-action .cal-links { display: block; line-height: 1.6; }
 .cal-links .cal-sep { color: var(--ink-soft); }
 .card-action .cal-label { font-weight: 600; }   /* the card's call to action */
