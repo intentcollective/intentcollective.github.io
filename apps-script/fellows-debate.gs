@@ -1221,7 +1221,23 @@ function emailShell(label, boxHtml, belowHtml, footerHtml, hasLogo) {
     '<tr><td style="background:' + C_RAISED + ';border:1px solid ' + C_LINE + ';padding:24px;font-family:' + font + ';">' + boxHtml + '</td></tr>' +
     '<tr><td style="padding:20px 0 0 0;font-family:' + font + ';font-size:14px;line-height:1.6;color:' + C_SOFT + ';">' + belowHtml + '</td></tr>' +
     '<tr><td style="padding:24px 0 0 0;font-family:' + font + ';font-size:12px;line-height:1.6;font-style:italic;color:' + C_SOFT + ';">' + footerHtml + '</td></tr>' +
+    '<tr><td style="padding:16px 0 0 0;font-family:' + font + ';">' + signOffHtml() + '</td></tr>' +
     '</table></td></tr></table></body></html>';
+}
+
+// The sign-off, last in every email and message page, in the site footer's
+// style: "© 2026 INTENT COLLECTIVE™" over "INTENTCOLLECTIVE.DESIGN >". Two
+// lines, so a narrow screen never strands the midpoint. The year is the send
+// date's.
+function signOffHtml() {
+  var year = Utilities.formatDate(new Date(), "America/New_York", "yyyy");
+  return '<span style="font-size:12px;line-height:1.6;font-weight:600;text-transform:uppercase;color:' + C_SOFT + ';">' +
+    '&copy; ' + year + ' intent collective&trade;<br>' +
+    '<a href="' + esc(SITE_URL) + '" style="color:' + C_MARK + ';text-decoration:none;">intentcollective.design &gt;</a></span>';
+}
+
+function signOffText() {
+  return "\u00a9 " + Utilities.formatDate(new Date(), "America/New_York", "yyyy") + " intent collective\u2122\n" + SITE_URL;
 }
 
 function debatePageUrl() {
@@ -1439,7 +1455,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
         : "") +
       "\n";
   }
-  text += footerText;
+  text += footerText + "\n\n" + signOffText();
 
   return {
     text: text,
@@ -1464,7 +1480,8 @@ function sendConfirmationEmail(first, email, token) {
     "Hi " + first + ",\n\n" +
     "Confirm to get an email whenever Intent Collective schedules a live debate:\n" +
     url + "\n\n" +
-    "If you did not ask for this, ignore this email. You will not get any notices.";
+    "If you did not ask for this, ignore this email. You will not get any notices.\n\n" +
+    signOffText();
 
   var options = {
     to: email,
@@ -1497,7 +1514,8 @@ function sendAlreadySubscribedEmail(first, email) {
     (CAL_SUBSCRIBE_GOOGLE
       ? "Subscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple or Outlook " + CAL_SUBSCRIBE_ICAL + "\n\n"
       : "") +
-    "You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.";
+    "You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.\n\n" +
+    signOffText();
 
   var options = {
     to: email,
@@ -1740,8 +1758,9 @@ function messagePage(o) {
       (o.links || []).map(function (l) {
         return '<a href="' + esc(l.url) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">' + esc(l.label) + ' &gt;</a>';
       }).join(' &middot; ') + '</span></div>' : '') +
-    '<div style="margin-top:20px;"><a href="' + esc(SITE_URL) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">intentcollective.design &gt;</a></div>' +
-    '</div></div></div>';
+    '</div>' +
+    '<div style="margin-top:16px;">' + signOffHtml() + '</div>' +
+    '</div></div>';
   return HtmlService.createHtmlOutput(html).setTitle(o.title);
 }
 
