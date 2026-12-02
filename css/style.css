@@ -493,6 +493,7 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
   padding: 0;
   max-width: var(--measure);
 }
+.wrap > .bullet-list:last-child { margin-bottom: 0; }
 
 .bullets li,
 .bullet-list li {
