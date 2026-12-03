@@ -895,9 +895,9 @@ details[open] > summary::before { transform: rotate(90deg); }
 .rte-body ul, .rte-body ol { margin: 0 0 0.8em 1.2em; }
 .post-body ul, .post-body ol { margin: 0 0 1.1em; padding: 0; list-style: none; counter-reset: item; }
 .post-body li { position: relative; padding-left: 0.3em; }
-.post-body ul > li::before { content: "\00B7"; position: absolute; left: -0.45em; width: 0.3em; text-align: center; }
+.post-body ul > li::before { content: "\00B7"; position: absolute; left: -0.45em; width: 0.3em; text-align: center; color: var(--ink-soft); }
 .post-body ol > li { counter-increment: item; }
-.post-body ol > li::before { content: counter(item); position: absolute; left: -1.15em; width: 1.2em; text-align: right; }
+.post-body ol > li::before { content: counter(item); position: absolute; left: -1.15em; width: 1.2em; text-align: right; color: var(--ink-soft); }
 
 .rte-body blockquote,
 .post-body blockquote {
