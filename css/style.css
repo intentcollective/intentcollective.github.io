@@ -1161,10 +1161,10 @@ details[open] > summary::before { transform: rotate(90deg); }
     float: left;
     width: calc(var(--hang) - var(--gutter));
     margin-left: 0;
-    padding-top: 7.6px;
+    padding-top: 4px;
   }
   .page-head > .wrap > .mark-label { padding-top: 20px; }   /* on the h1's first baseline */
-  .manifesto > .wrap > .mark-label { padding-top: 23px; }   /* on the quote's first baseline */
+  .manifesto > .wrap > .mark-label { padding-top: 18.6px; }   /* on the quote's first baseline */
   /* The logo stands on the headline's last baseline, its top at the first cap height. */
   .hero > .wrap > .logo-link { float: left; margin: calc(0.193 * var(--fs-hero)) 0 0; width: auto; }
   .hero .logo-link .logo-mark { width: auto; height: calc(2.943 * var(--fs-hero)); }
