@@ -226,6 +226,7 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .btn-primary,
 .jump-links,
 .back-link,
+.cal-line a,
 .debate-past summary,
 .manifesto-more summary {
   font-size: var(--fs-label);
@@ -633,12 +634,10 @@ em em, .footnote em { font-style: normal; }
    inside a sentence are underlined. */
 .text-link,
 .debate-links a,
-.card-action a,
 .card-link a { color: var(--mark); font-weight: 600; }
 
 .text-link:hover,
 .debate-links a:hover,
-.card-action a:hover,
 .card-link a:hover { text-decoration: underline; }
 
 .apply-note a,
@@ -962,7 +961,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 .debate-card.is-next > .entry-meta { position: absolute; bottom: 100%; left: -3px; margin-bottom: var(--s0); }
 .debate-list:has(.is-next) { margin-top: var(--s5); }
 .debate-card .debate-when { margin-top: var(--s2); color: var(--ink); }
-.debate-card .debate-host { color: var(--ink-soft); margin-top: var(--s1); }
+.debate-card .debate-host { color: var(--ink-soft); margin-top: var(--s0); }
 
 .debate-card .debate-links {
   display: flex;
@@ -985,18 +984,13 @@ details[open] > summary::before { transform: rotate(90deg); }
 .join-slot a:hover { opacity: 0.9; text-decoration: none; }
 /* The Join note is a utility, so it uses the note size. */
 
-/* Actions close the card: the discourse post, "Add to calendar", then the
-   Join note. While Join is open, the Join button leads and the calendar
-   line hides. */
-.card-action { margin: 0; }
-.debate-links .card-action:not(:first-child) { margin-top: var(--s2); }   /* its own group, apart from the proposition */
-.card-action .cal-links { display: block; line-height: 1.6; }
-.cal-links .cal-sep { color: var(--ink-soft); }
-.card-action .cal-label { font-weight: 600; }   /* the card's call to action */
-.card-action .cal-pair { white-space: nowrap; }
-/* While Join is open the card keeps only what joining needs: the title,
-   host and Eastern time, Join, and the discourse post. */
-.debate-card.is-live .card-action,
+/* Actions close the card: the proposition, then the two calendar links.
+   While Join is open the card keeps only what joining needs: the title,
+   host and Eastern time, Join, and the proposition. */
+/* The calendar line is secondary to the proposition: a soft-ink note over two label-style links. */
+.debate-card .cal-line { margin: var(--s1) 0 0; font-size: var(--fs-label); line-height: 1.6; color: var(--ink-soft); }
+.debate-card .cal-line span { white-space: nowrap; }
+.debate-card.is-live .cal-line,
 .debate-card.is-live .tz-extra { display: none; }
 
 /* Highlight: the one place a red outline is used */

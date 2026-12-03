@@ -77,8 +77,8 @@ function icIcsDataUrl(d) {
 // "Google > · Apple or Outlook >", kept together on one line.
 function calendarLinksHTML(d) {
   if (!d || !d.start || isNaN(d.start.getTime())) return "";
-  return `<span class="cal-links"><span class="cal-label">Add to calendar</span> <span class="cal-pair">` +
+  return `<p class="cal-line">Add to calendar<br>` +
     `<a href="${icCalEsc(icGoogleUrl(d))}" target="_blank" rel="noopener">Google&nbsp;&gt;</a>` +
-    `<span class="cal-sep" aria-hidden="true"> &middot; </span>` +
-    `<a href="${icCalEsc(icIcsDataUrl(d))}" download="intent-collective-debate.ics">Apple or Outlook&nbsp;&gt;</a></span></span>`;
+    `<span aria-hidden="true"> &middot; </span>` +
+    `<a href="${icCalEsc(icIcsDataUrl(d))}" download="intent-collective-debate.ics">Apple or Outlook&nbsp;&gt;</a></p>`;
 }

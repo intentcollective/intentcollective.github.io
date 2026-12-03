@@ -247,7 +247,7 @@ function debateCardHTML(d, label, isPast, isNext) {
   if (d.cancelled) label = "Cancelled";
   const links = [];
   if (d.discourse) links.push(`<a href="${escapeHTML(d.discourse)}">Read the proposition &gt;</a>`);
-  if (live && typeof calendarLinksHTML === "function") links.push(`<div class="card-action">${calendarLinksHTML(d)}</div>`);
+  if (live && typeof calendarLinksHTML === "function") links.push(calendarLinksHTML(d));
 
   return `
     <article class="entry-card debate-card${isNext ? " is-next" : ""}${d.cancelled ? " is-cancelled" : ""}" data-start="${d.start.toISOString()}">
