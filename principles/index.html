@@ -24,7 +24,7 @@
     font-family: "DM Sans", Helvetica, Arial, sans-serif;
     font-size: var(--fs-body); line-height: 1.6;
   }
-  .article { max-width: var(--max-w); margin: 0 auto; padding: 48px var(--margin) 96px; }
+  .article { max-width: var(--max-w); margin: 0 auto; padding: 48px var(--margin); }
   @media (max-width: 374px) { :root { --margin: 16px; } }
   .eyebrow {
     font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
@@ -36,7 +36,7 @@
   }
   .lede { font-size: var(--fs-large); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
   .meta { font-size: var(--fs-label); color: var(--sage); margin: 0; }
-  section { border-top: 2px solid var(--ink); margin-top: 48px; padding-top: 24px; }
+  section { border-top: 2px solid var(--rule-strong); margin-top: 48px; padding-top: 24px; }
   /* Stones becoming people, sitting just above the first rule as on the ground
      (4px, so the big stone does not press on the rule):
      the last three columns on a wide screen, two on a tablet, and the
@@ -132,8 +132,8 @@
   .sources li { max-width: var(--measure); }
   .sources em { font-style: normal; }          /* titles of works turn roman inside italic */
   .sources .link { font-weight: inherit; }
-  .article footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--fs-label); color: var(--ink-soft); }
-  .article footer .online { margin: 0 0 16px; }
+  .article footer { margin-top: 48px; font-size: var(--fs-label); color: var(--ink-soft); }
+  .article footer .online { margin: 0; }
 
   @media (max-width: 640px) {
     .spec, .mark-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -399,7 +399,7 @@
   </section>
 
   <footer>
-    <p class="online">This article lives at <a class="link" href="https://intentcollective.design/principles/">intentcollective.design/principles&nbsp;&gt;</a></p>
+    <p class="online">These principles live at <a class="link" href="https://intentcollective.design/principles/">intentcollective.design/principles&nbsp;&gt;</a></p>
   </footer>
 
 </div>
