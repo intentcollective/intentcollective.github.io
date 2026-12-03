@@ -41,7 +41,7 @@ function icIcsEscape(s) {
     .replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 }
 
-// Same UID as the emails (icsUid in fellows-debate.gs): from the sheet's
+// Same UID as the emails (icsUid in debate-schedule.gs): from the sheet's
 // Debate ID, which never changes, so a new date or a cancellation updates
 // the event instead of adding a second one. Falls back to the Event ID, then
 // the start time. SEQUENCE grows with time, so the newest file always wins.

@@ -14,8 +14,7 @@
       receive mail, so a typo can't create endless bounce notices.
 
    Both forms post to the same Apps Script Web App
-   (apps-script/fellows-debate.gs). See README.md, "Fellows and
-   Debate Schedule".
+   (apps-script/debate-schedule.gs). See README.md, "Spreadsheets".
 
    Debate Schedule sheet header row (any order, case-insensitive):
      Host, Date, Subject, Discourse, Meeting, Added
@@ -28,8 +27,8 @@ const DEBATE_CSV_URL = (window.IC_CONFIG && window.IC_CONFIG.DEBATE_CSV_URL) || 
 // The Discourse sheet, used only to offer a searchable list of posts.
 const DISCOURSE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQBQ1XXs9ML_5Bmydn824YJlm7xg-_ueJDw7YxhB4RuVVEfRi495R2E5zOLZ16QCoZQ5n8JXN-Gxo54/pub?output=csv";
 
-// Web app URL of the Fellows + Debate Apps Script.
-const POST_ENDPOINT_URL = (window.IC_CONFIG && typeof window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT === "string") ? window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT : "https://script.google.com/macros/s/AKfycbwJsylXmVramfW8iNDgVPFtfQ-wBvzfQ9FiJ66OU-4Aejd1-JAqr0lCmQVSOWXc-fiBUw/exec";
+// Web app URL of the Debate Schedule Apps Script.
+const POST_ENDPOINT_URL = (window.IC_CONFIG && typeof window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT === "string") ? window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT : "https://script.google.com/macros/s/AKfycbwJsylXmVramfW8iNDgVPFtfQ-wBvzfQ9FiJ66OU-4Aejd1-JAqr0lCmQVSOWXc-fiBUw/exec";
 
 // The password is never stored in this file. The Apps Script checks it,
 // reading it from its private Script Properties.

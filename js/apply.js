@@ -1,17 +1,17 @@
 /* ==========================================================================
    Intent Collective: Design Fellow application
    A public form on structure.html (Roles, Design Fellows card). It asks the
-   Fellows + Debate Apps Script to email the application to
+   Debate Schedule Apps Script to email the application to
    intentcollectivedesign@gmail.com, with Reply-To set to the applicant.
    Nothing is stored in a sheet. No password.
 
    The endpoint address is set in js/config.js. The script must have the
-   "apply" handler (apps-script/fellows-debate.gs) and be deployed as a new
+   "apply" handler (apps-script/debate-schedule.gs) and be deployed as a new
    version, or the form answers "Unknown request type."
    ========================================================================== */
 
 (function () {
-  const ENDPOINT = (window.IC_CONFIG && typeof window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT === "string") ? window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT : "";
+  const ENDPOINT = (window.IC_CONFIG && typeof window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT === "string") ? window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT : "";
 
   const el = (id) => document.getElementById(id);
   const toggle = el("apply-toggle");

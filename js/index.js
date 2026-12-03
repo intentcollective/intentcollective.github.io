@@ -5,7 +5,7 @@
       is highlighted with a red outline. If nothing is scheduled, it shows
       the most recent past debate instead, without the highlight.
    B) Take a side: under the next debate, Agree or Disagree. Votes go to the
-      Fellows + Debate script (FELLOWS_DEBATE_ENDPOINT in js/config.js). The
+      Debate Schedule script (DEBATE_SCHEDULE_ENDPOINT in js/config.js). The
       split shows only after you vote, and only from five votes.
    C) Opens the full manifesto when the page is reached through the
       Manifesto link in the navigation (index.html#manifesto). Scrolling
@@ -323,7 +323,7 @@ async function loadNextDebate() {
 // One anonymous vote per browser and debate, changeable. The token is random
 // and kept only in this browser. Until the script answers vote requests the
 // row stays away, so nothing half-working shows.
-const VOTE_ENDPOINT = window.IC_CONFIG && window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT;
+const VOTE_ENDPOINT = window.IC_CONFIG && window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT;
 const VOTE_SIDES = { agree: "Agree", disagree: "Disagree" };
 
 function store(key, value) {

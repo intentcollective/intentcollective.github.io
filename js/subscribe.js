@@ -1,7 +1,7 @@
 /* ==========================================================================
    Intent Collective: debate notice sign-up
    A small public form (first name, last name, email) that asks the
-   Fellows + Debate Apps Script to add the person to the Subscribers tab and
+   Debate Schedule Apps Script to add the person to the Subscribers tab and
    email a confirmation link. No password: this is open to everyone.
 
    Used on index.html and structure.html. Both pages have the same element
@@ -12,7 +12,7 @@
    ========================================================================== */
 
 (function () {
-  const ENDPOINT = (window.IC_CONFIG && typeof window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT === "string") ? window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT : "https://script.google.com/macros/s/AKfycbwJsylXmVramfW8iNDgVPFtfQ-wBvzfQ9FiJ66OU-4Aejd1-JAqr0lCmQVSOWXc-fiBUw/exec";
+  const ENDPOINT = (window.IC_CONFIG && typeof window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT === "string") ? window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT : "https://script.google.com/macros/s/AKfycbwJsylXmVramfW8iNDgVPFtfQ-wBvzfQ9FiJ66OU-4Aejd1-JAqr0lCmQVSOWXc-fiBUw/exec";
 
   const el = (id) => document.getElementById(id);
   const toggle = el("sub-toggle");

@@ -23,7 +23,7 @@
  * and one request from the Index:
  *   ?action=votes&debate=ID      the debate's split, from five votes
  *
- * Setup: see README.md, "Fellows and Debate Schedule".
+ * Setup: see README.md, "Spreadsheets".
  *
  * The password check below is the real gate for Fellows and debates. The
  * copy in js/structure.js only gives instant feedback in the page.

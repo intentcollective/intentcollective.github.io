@@ -9,9 +9,9 @@ Static site on GitHub Pages, no build step. Push to the default branch to publis
 | `index.html`, `structure.html`, `discourse.html`, `zeitgeist.html` | The four pages, each with its script in `js/` |
 | `principles/` | Visual Identity Principles, linked from every footer |
 | `guide/` | Principal Design Fellow Guide, shared by URL only, `noindex`. Holds all four password forms (Discourse post, Zeitgeist link, schedule a debate, register a Fellow), folded in their sections. The public pages have none |
-| `js/config.js` | The Debate Schedule CSV and the Fellows + Debate endpoint |
+| `js/config.js` | The Debate Schedule CSV and the Debate Schedule endpoint |
 | `js/anchors.js`, `js/calendar.js`, `js/subscribe.js`, `js/typography.js` | Shared helpers |
-| `js/apply.js` | Design Fellow application on Structure (Roles). Emailed to the Gmail by the Fellows + Debate script (type `apply`), nothing stored |
+| `js/apply.js` | Design Fellow application on Structure (Roles). Emailed to the Gmail by the Debate Schedule script (type `apply`), nothing stored |
 | `js/stone.js`, `assets/logo-base.png`, `assets/stone-in-hand.png`, `assets/stone.png` | Easter egg: the Index logo throws its stone, which lands as the principles title's period |
 | `css/style.css`, `assets/` | Styles, fonts, logo, wordmark |
 | `apps-script/` | Copies of the deployed Apps Scripts. The site never loads them |
@@ -23,11 +23,11 @@ New page: copy the header `<nav class="site-nav">` from an existing page and mov
 
 ## Password
 
-One posting password covers every form. It lives in the `PASSWORD` Script Property of the three Apps Script projects (Discourse, Zeitgeist, Fellows + Debate) and in the protected Password tab of the Debate Schedule sheet, where Principals read it. Change all four together. A missing property rejects every post. No redeploy is needed.
+One posting password covers every form. It lives in the `PASSWORD` Script Property of the three Apps Script projects (Discourse, Zeitgeist, Debate Schedule) and in the protected Password tab of the Debate Schedule sheet, where Principals read it. Change all four together. A missing property rejects every post. No redeploy is needed.
 
 ## Spreadsheets
 
-**Debate Schedule** (the Fellows + Debate script is bound to it). Shared with Principals as Editors.
+**Debate Schedule** (its script, `apps-script/debate-schedule.gs`, is bound to it). Shared with Principals as Editors.
 
 - Tab `Debate Schedule`: `Host | Date | Subject | Status | Discourse | Meeting | Added | Event ID | Announced | Debate ID`. Date is US Eastern as plain text, `2027-04-03 10:00`. Status is a dropdown, `scheduled` or `cancelled`. The script keeps the last four columns, which are protected. The form and the script allow one debate per US Eastern day. A cancelled row frees its day.
 - Tab `Password`, protected, editable by the owner only.
