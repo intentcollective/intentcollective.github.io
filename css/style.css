@@ -474,7 +474,8 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .apply-note { margin-top: var(--s4); color: var(--ink-soft); }
 .principle { color: var(--ink); }
 
-.sub-head { margin: var(--s5) 0 var(--s2); }
+/* A heading inside a section that only introduces a list: set as a note, so the list carries the weight. */
+.sub-head { margin: var(--s5) 0 0; font-size: var(--fs-body); font-weight: 400; line-height: 1.6; letter-spacing: 0; color: var(--ink-soft); }
 .card-link-row { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: var(--s3) 0 0; }
 
 /* Structure: "Subscribe in Google Calendar > · Apple or Outlook >" (lead-in in soft ink) */
