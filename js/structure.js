@@ -246,6 +246,7 @@ function updateJoinSlots() {
   document.querySelectorAll(".debate-card.is-next[data-start]").forEach(card => {
     const label = card.querySelector(".entry-meta span");
     const toStart = new Date(card.dataset.start).getTime() - now;
+    card.classList.toggle("is-started", toStart <= 0 && card.classList.contains("is-live"));
     if (!label) return;
     label.textContent = toStart > JOIN_OPENS_MS ? "Next debate" : toStart > 0 ? `Starts in ${Math.ceil(toStart / 60000)} min` : "Live now";
   });

@@ -1021,6 +1021,17 @@ details[open] > summary::before { transform: rotate(90deg); }
 /* While Join is open: the outline gets heavier (padding shrinks by the same
    amount, so the content does not move) and the Join button leads the card. */
 .debate-card.is-next.is-live { border-width: 6px; padding: calc(var(--s2) - 6px); }
+
+/* Once the debate starts, the card turns solid red, the last step after the
+   3px and 6px outlines. Everything on it is set in raised paper (4.9 to 1
+   on red, never the soft ink), and Join reverses to paper with red text. */
+.debate-card.is-next.is-started { background: var(--mark); }
+.debate-card.is-started > :not(.entry-meta),
+.debate-card.is-started > :not(.entry-meta) * { color: var(--paper-raised); }
+.debate-card.is-started .debate-head { border-bottom-color: var(--paper-raised); }
+.debate-card.is-started .join-slot a { background: var(--paper-raised); color: var(--mark); }
+.debate-card.is-started :focus-visible { outline-color: var(--paper-raised); }
+.debate-card.is-started > .entry-meta { color: var(--mark); font-weight: 700; }
 .join-slot.join-top { display: block; }
 .join-slot.join-top a { display: block; margin-top: 0; padding: var(--s2); text-align: center; font-size: var(--fs-body); }
 .join-slot[hidden] { display: none; }
