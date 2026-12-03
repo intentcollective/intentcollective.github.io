@@ -163,6 +163,7 @@ function renderEntries(entries) {
 
   stateEl.hidden = true;
   gridEl.hidden = false;
+  typeset(gridEl);
 }
 
 /* ---------------- detail view + hash routing ---------------- */
@@ -188,6 +189,7 @@ function showDetail(entry) {
     <div class="post-body"><p>${escapeHTML(entry.preview)}</p></div>
     <a class="btn-primary" href="${escapeHTML(entry.link)}" target="_blank" rel="noopener">Visit link &gt;</a>
   `;
+  typeset(detailEl);
   document.getElementById("back-link").addEventListener("click", (ev) => {
     ev.preventDefault();
     history.pushState("", document.title, window.location.pathname + window.location.search);

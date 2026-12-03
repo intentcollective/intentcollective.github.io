@@ -282,6 +282,7 @@ function showNextDebate(debates) {
       .join("");
     cardEl.hidden = false;
     stateEl.hidden = true;
+    typeset(cardEl);
     updateJoinSlots();
     return;
   }
@@ -293,6 +294,7 @@ function showNextDebate(debates) {
     stateEl.textContent = "No debate is scheduled right now. Here is the most recent one.";
     cardEl.innerHTML = debateCardHTML(past.find(d => !d.cancelled) || past[0], "Most recent debate", true, false);
     cardEl.hidden = false;
+    typeset(cardEl);
   } else {
     stateEl.textContent = "No debates are scheduled right now. The next one will appear here.";
   }

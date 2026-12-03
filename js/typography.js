@@ -8,25 +8,26 @@
    2. "a" and "an" stay with the word that follows, so no line ends on them.
    3. The last words of a paragraph stay together (three in a wide paragraph,
       two in a narrow column), so a paragraph never ends on a single word.
+   Text added later, such as posts and debate cards, is set with typeset(el)
+   once it is visible, since the column width decides rule 3.
 
    Quotes, applied when a post, link, or debate is published (see the end).
    Straight quotes become typographer's quotes, and three periods become one
    ellipsis. Web addresses and [img:] / [video:] tags are left as they are.
    ========================================================================== */
 
-(function () {
-  var NBSP = "\u00A0";
+var NBSP = "\u00A0";
+var NAMES = /\b(Principal Design Fellows?|Design Fellows?|Intent Collective|INTENT COLLECTIVE|US Eastern)\b/g;
+var ARTICLES = /\b(a|an)\s+(?=\S)/gi;
 
-  var NAMES = /\b(Principal Design Fellows?|Design Fellows?|Intent Collective|INTENT COLLECTIVE|US Eastern)\b/g;
-  var ARTICLES = /\b(a|an)\s+(?=\S)/gi;
+function bind(str) {
+  return str
+    .replace(NAMES, function (m) { return m.replace(/\s+/g, NBSP); })
+    .replace(ARTICLES, function (m, w) { return w + NBSP; });
+}
 
-  function bind(str) {
-    return str
-      .replace(NAMES, function (m) { return m.replace(/\s+/g, NBSP); })
-      .replace(ARTICLES, function (m, w) { return w + NBSP; });
-  }
-
-  document.querySelectorAll("p, li").forEach(function (el) {
+function typeset(root) {
+  root.querySelectorAll("p, li").forEach(function (el) {
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
     var nodes = [], node;
     while ((node = walker.nextNode())) nodes.push(node);
@@ -52,7 +53,9 @@
     if (bound === body) bound = body.replace(/\s+(\S+)$/, NBSP + "$1");
     last.nodeValue = bound + tail;
   });
-})();
+}
+
+typeset(document);
 
 /* Quotes. An opening quote follows the start of the text, a space, an opening
    bracket, a dash, or another opening quote. Every other quote closes, which

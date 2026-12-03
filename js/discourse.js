@@ -405,6 +405,7 @@ function renderEntries(entries) {
 
   stateEl.hidden = true;
   gridEl.hidden = false;
+  typeset(gridEl);
 }
 
 /* ---------------- detail view + hash routing ---------------- */
@@ -429,6 +430,7 @@ function showDetail(entry) {
     <div class="post-meta">${escapeHTML([entry.date ? formatDate(entry.date) : "", entry.name || "Anonymous"].join(" \u00b7 ").replace(/^ \u00b7 /, ""))}</div>
     <div class="post-body">${expandMediaTags(sanitizeHTML(entry.content))}</div>
   `;
+  typeset(detailEl);
   document.getElementById("back-link").addEventListener("click", (ev) => {
     ev.preventDefault();
     history.pushState("", document.title, window.location.pathname + window.location.search);

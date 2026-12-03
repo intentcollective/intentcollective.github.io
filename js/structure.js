@@ -359,6 +359,7 @@ function renderDebates() {
     upEl.innerHTML = upcoming.map(d => debateRowHTML(d, false, d === next)).join("");
     upEl.hidden = false;
     stateEl.hidden = true;
+    typeset(upEl);
   } else {
     upEl.hidden = true;
     stateEl.hidden = false;
@@ -383,6 +384,7 @@ function renderDebates() {
           </details>`).join("")}
       </details>`;
     pastEl.hidden = false;
+    typeset(pastEl);
   } else {
     pastEl.hidden = true;
     pastEl.innerHTML = "";
