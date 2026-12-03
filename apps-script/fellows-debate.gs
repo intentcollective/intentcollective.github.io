@@ -388,7 +388,7 @@ function handleConfirm(token) {
   return {
     title: "Debate notices confirmed",
     message: "You will get an email when Intent Collective schedules a live debate. Every notice has an unsubscribe link.",
-    note: CAL_SUBSCRIBE_GOOGLE ? "Subscribe your calendar to all upcoming debates in" : "",
+    note: CAL_SUBSCRIBE_GOOGLE ? "Subscribe to the debate calendar in" : "",
     links: CAL_SUBSCRIBE_GOOGLE ? [
       { label: "Google", url: CAL_SUBSCRIBE_GOOGLE },
       { label: "Apple", url: CAL_SUBSCRIBE_ICAL },
@@ -1333,7 +1333,7 @@ function calendarBlockHtml(gcal, font, link) {
 // stay together on one line.
 function subscribeLineHtml(link) {
   if (!CAL_SUBSCRIBE_GOOGLE) return '';
-  return '<div style="margin:12px 0 0 0;">Subscribe your calendar to all upcoming debates in <span style="white-space:nowrap;">' +
+  return '<div style="margin:12px 0 0 0;">Subscribe to the debate calendar in <span style="white-space:nowrap;">' +
     '<a href="' + esc(CAL_SUBSCRIBE_GOOGLE) + '" style="' + link + '">Google &gt;</a> &middot; ' +
     '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple &gt;</a> &middot; ' +
     '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Outlook &gt;</a></span></div>';
@@ -1452,7 +1452,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
       "The Join link appears one hour before the start. " +
       "Debates are one hour, online, and open to everyone.\n" +
       (CAL_SUBSCRIBE_GOOGLE
-        ? "\nSubscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
+        ? "\nSubscribe to the debate calendar in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
         : "") +
       "\n";
   }
@@ -1513,7 +1513,7 @@ function sendAlreadySubscribedEmail(first, email) {
     "Hi " + first + ",\n\n" +
     "This address is already on the list for Intent Collective debate notices. Nothing more to do. Every notice has an unsubscribe link.\n\n" +
     (CAL_SUBSCRIBE_GOOGLE
-      ? "Subscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n\n"
+      ? "Subscribe to the debate calendar in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n\n"
       : "") +
     "You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.\n\n" +
     signOffText();
@@ -1754,7 +1754,7 @@ function messagePage(o) {
     '<div style="font-size:24px;line-height:1.2;font-weight:700;margin:0 0 12px 0;">' + esc(o.title) + '</div>' +
     '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';">' + esc(o.message) + '</div>' +
     // The note and its links read as one line, as on the site:
-    // "Subscribe your calendar to all upcoming debates in Google > · Apple > · Outlook >".
+    // "Subscribe to the debate calendar in Google > · Apple > · Outlook >".
     (o.note ? '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';margin-top:12px;">' + esc(o.note) + ' <span style="white-space:nowrap;">' +
       (o.links || []).map(function (l) {
         return '<a href="' + esc(l.url) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">' + esc(l.label) + ' &gt;</a>';
