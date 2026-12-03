@@ -4,12 +4,14 @@
       published Debate Schedule sheet the Structure page uses. The next one
       is highlighted with a red outline. If nothing is scheduled, it shows
       the most recent past debate instead, without the highlight.
-   B) Opens the full manifesto when the page is reached through the
+   B) Take a side: under the next debate, Agree or Disagree. Votes go to the
+      Fellows + Debate script (FELLOWS_DEBATE_ENDPOINT in js/config.js). The
+      split shows only after you vote, and only from five votes.
+   C) Opens the full manifesto when the page is reached through the
       Manifesto link in the navigation (index.html#manifesto). Scrolling
       to the section is handled by js/anchors.js.
 
-   Nothing here writes data. Debates are scheduled on the Structure page.
-   The schedule address is set in js/config.js.
+   Debates are scheduled in the guide. The addresses are set in js/config.js.
    ========================================================================== */
 
 const DEBATE_CSV_URL = (window.IC_CONFIG && window.IC_CONFIG.DEBATE_CSV_URL) || "https://docs.google.com/spreadsheets/d/e/2PACX-1vR9ZJLaJ6cAp46DwDBtRw2M4VN6iZzUb3M94T71lmpiCi7niP7Qsxlnn8wIyrEJj2rxEtlhlKh49afy/pub?gid=335122004&single=true&output=csv";
@@ -284,6 +286,7 @@ function showNextDebate(debates) {
     stateEl.hidden = true;
     typeset(cardEl);
     updateJoinSlots();
+    if (next) setupVote(cardEl.querySelector(".debate-card.is-next"), next.debateId);
     return;
   }
 
@@ -313,6 +316,63 @@ async function loadNextDebate() {
     stateEl.textContent = "Couldn\u2019t load the next debate. See all debates on the Structure page.";
     console.error(err);
   }
+}
+
+/* ---------------- take a side ---------------- */
+
+// One anonymous vote per browser and debate, changeable. The token is random
+// and kept only in this browser. Until the script answers vote requests the
+// row stays away, so nothing half-working shows.
+const VOTE_ENDPOINT = window.IC_CONFIG && window.IC_CONFIG.FELLOWS_DEBATE_ENDPOINT;
+const VOTE_SIDES = { agree: "Agree", disagree: "Disagree" };
+
+function store(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key) || "";
+    localStorage.setItem(key, value);
+  } catch (e) { return ""; }
+}
+
+async function setupVote(card, debate) {
+  if (!card || !debate || !VOTE_ENDPOINT) return;
+  let split;
+  try {
+    split = await (await fetch(VOTE_ENDPOINT + "?action=votes&debate=" + encodeURIComponent(debate))).json();
+  } catch (e) { return; }
+  if (split.status !== "ok") return;
+
+  const key = "ic-vote-" + debate;
+  let mine = store(key);
+  const row = document.createElement("div");
+  row.className = "vote-row";
+  card.appendChild(row);
+
+  const render = () => {
+    row.innerHTML = Object.keys(VOTE_SIDES).map(s =>
+      `<button type="button" data-side="${s}" aria-pressed="${s === mine}"${s === mine ? ' class="is-picked"' : ""}>` +
+      VOTE_SIDES[s] + (mine && split[s] != null ? ` ${split[s]}%` : "") + "</button>"
+    ).join("");
+  };
+  render();
+
+  row.addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-side]");
+    if (!b || b.dataset.side === mine) return;
+    mine = b.dataset.side;
+    store(key, mine);
+    let voter = store("ic-voter");
+    if (!voter) store("ic-voter", voter = crypto.randomUUID());
+    render();
+    try {
+      const res = await fetch(VOTE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids CORS preflight
+        body: JSON.stringify({ type: "vote", debate, side: mine, voter }),
+      });
+      const j = await res.json();
+      if (j.status === "ok") { split = j; render(); }
+    } catch (err) { console.error(err); }
+  });
 }
 
 /* ---------------- manifesto link ---------------- */

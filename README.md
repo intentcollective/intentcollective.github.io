@@ -31,6 +31,7 @@ One posting password covers every form. It lives in the `PASSWORD` Script Proper
 
 - Tab `Debate Schedule`: `Host | Date | Subject | Status | Discourse | Meeting | Added | Event ID | Announced | Debate ID`. Date is US Eastern as plain text, `2027-04-03 10:00`. Status is a dropdown, `scheduled` or `cancelled`. The script keeps the last four columns, which are protected. The form and the script allow one debate per US Eastern day. A cancelled row frees its day.
 - Tab `Password`, protected, editable by the owner only.
+- Tab `Votes`: `Time | Debate ID | Side | Voter`, made by the script on the first vote from Take a side on the Index. Anonymous, one row per browser and debate (Voter is a random token kept in that browser). Never publish it. The site only receives percentages, from five votes.
 - Publish to web covers the Debate Schedule tab only, as CSV. Never the entire document.
 
 **Fellows and Subscribers** (private, set in `FELLOWS_SPREADSHEET_ID`). Shared with nobody, never published.

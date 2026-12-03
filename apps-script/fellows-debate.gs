@@ -13,10 +13,15 @@
  *   type "apply":     a public Design Fellow application (no password).
  *                     Emails it to CONTACT_EMAIL, Reply-To the applicant.
  *                     Nothing is stored.
+ *   type "vote":      Take a side on the Index (no password). Agree or
+ *                     Disagree on an upcoming debate, kept in the "Votes"
+ *                     tab, which is made on the first vote.
  *
  * The same web app also answers two links from emails (doGet):
  *   ?action=confirm&t=TOKEN      confirms a subscription
  *   ?action=unsubscribe&t=TOKEN  unsubscribes
+ * and one request from the Index:
+ *   ?action=votes&debate=ID      the debate's split, from five votes
  *
  * Setup: see README.md, "Fellows and Debate Schedule".
  *
@@ -177,6 +182,7 @@ function doPost(e) {
     // Public sign-up: no password.
     if (data.type === "subscribe") return handleSubscribe(data);
     if (data.type === "apply") return handleApply(data);
+    if (data.type === "vote") return handleVote(data);
 
     if (!PASSWORD || data.password !== PASSWORD) {
       return respond({ status: "error", message: "Incorrect password." });
@@ -198,10 +204,81 @@ function doGet(e) {
   try {
     if (p.action === "confirm" && token) return messagePage(handleConfirm(token));
     if (p.action === "unsubscribe" && token) return messagePage(handleUnsubscribe(token));
+    if (p.action === "votes") return respond(voteSplit(String(p.debate || "").trim()));
   } catch (err) {
     return messagePage({ title: "Something went wrong", message: "Please try the link again, or write to " + CONTACT_EMAIL + "." });
   }
   return messagePage({ title: "Intent Collective", message: "A global collective for live debate among designers." });
+}
+
+/* ================= take a side ================= */
+
+// One row per browser and debate in the "Votes" tab of this spreadsheet:
+// Time, Debate ID, Side, Voter. Voter is a random token kept only in that
+// browser, so a vote can be changed but not traced to anyone. Keep the tab
+// unpublished. Only percentages leave the sheet, and only from MIN_VOTES
+// votes, so a few votes never show who voted what.
+var VOTES_TAB = "Votes";
+var MIN_VOTES = 5;
+var VOTE_SIDES = ["agree", "disagree"];
+
+function votesSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(VOTES_TAB);
+  if (!sheet) {
+    sheet = ss.insertSheet(VOTES_TAB);
+    sheet.appendRow(["Time", "Debate ID", "Side", "Voter"]);
+  }
+  return sheet;
+}
+
+function voteRows(sheet) {
+  var n = sheet.getLastRow() - 1;
+  return n > 0 ? sheet.getRange(2, 1, n, 4).getValues() : [];
+}
+
+function voteSplit(debate, rows) {
+  if (!debate) return { status: "error", message: "No debate." };
+  rows = rows || voteRows(votesSheet());
+  var n = { agree: 0, disagree: 0 };
+  rows.forEach(function (r) { if (String(r[1]) === debate && n[r[2]] !== undefined) n[r[2]]++; });
+  var total = n.agree + n.disagree;
+  if (total < MIN_VOTES) return { status: "ok" };
+  var agree = Math.round(n.agree / total * 100);
+  return { status: "ok", agree: agree, disagree: 100 - agree };
+}
+
+function isListedDebate(debate) {
+  var t = readTable(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(DEBATE_TAB));
+  var c = t.col["debate id"];
+  return c !== undefined && t.rows.some(function (r) { return String(r[c]).trim() === debate; });
+}
+
+function handleVote(data) {
+  var debate = String(data.debate || "").trim();
+  var voter = String(data.voter || "").trim();
+  var side = String(data.side || "");
+  if (!/^[\w-]{1,64}$/.test(debate) || !/^[\w-]{8,64}$/.test(voter) || VOTE_SIDES.indexOf(side) === -1 || !isListedDebate(debate)) {
+    return respond({ status: "error", message: "Invalid vote." });
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var sheet = votesSheet();
+    var rows = voteRows(sheet);
+    var now = new Date();
+    var i = rows.findIndex(function (r) { return String(r[1]) === debate && String(r[3]) === voter; });
+    if (i > -1) {
+      sheet.getRange(i + 2, 1, 1, 3).setValues([[now, debate, side]]);
+      rows[i][2] = side;
+    } else {
+      sheet.appendRow([now, debate, side, voter]);
+      rows.push([now, debate, side, voter]);
+    }
+    return respond(voteSplit(debate, rows));
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /* ================= fellow registration ================= */
