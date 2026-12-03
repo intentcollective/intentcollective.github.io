@@ -493,7 +493,6 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
   padding: 0;
   max-width: var(--measure);
 }
-.wrap > .bullet-list:last-child { margin-bottom: 0; }
 
 .bullets li,
 .bullet-list li {
@@ -996,7 +995,7 @@ details[open] > summary::before { transform: rotate(90deg); }
   font-weight: 400;
   font-size: var(--fs-display);
   line-height: 1.3;
-  margin: 0 0 var(--s5);
+  margin: 0 0 var(--s4);
   max-width: 34ch;
   text-wrap: balance;
 }
@@ -1111,3 +1110,94 @@ details[open] > summary::before { transform: rotate(90deg); }
 
 /* Quiet links: look like the surrounding mark, no link styling. */
 .quiet-link { color: inherit; text-decoration: none; cursor: default; }
+
+/* ---------- 15. hanging margin ---------- */
+
+/* A section ends 48px above the next rule, whatever its last element. */
+.section-block > .wrap > :last-child { margin-bottom: 0; }
+.section-block > .wrap > ul:last-child > li:last-child { margin-bottom: 0; }
+
+/* From 1280px, labels and the Index logo hang in columns 1 to 3 and
+   everything else starts on column 4, as in a printed document. Block
+   flow is kept, so vertical margins collapse as they do below 1280px. */
+@media (min-width: 1280px) {
+  .hero > .wrap, .page-head > .wrap, .section-block > .wrap {
+    --hang: calc(3 * var(--page-col) + 3 * var(--gutter));
+  }
+  .hero > .wrap > *, .page-head > .wrap > *, .section-block > .wrap > * {
+    margin-left: var(--hang);
+    --cols: 9;
+  }
+  /* The label's baseline sits on the first baseline of the text beside it. */
+  .page-head > .wrap > .mark-label, .section-block > .wrap > .mark-label {
+    float: left;
+    width: calc(var(--hang) - var(--gutter));
+    margin-left: 0;
+    padding-top: 7.6px;
+  }
+  .page-head > .wrap > .mark-label { padding-top: 20px; }   /* on the h1's first baseline */
+  .manifesto > .wrap > .mark-label { padding-top: 23px; }   /* on the quote's first baseline */
+  /* The logo stands on the headline's last baseline, its top at the first cap height. */
+  .hero > .wrap > .logo-link { float: left; margin: calc(0.193 * var(--fs-hero)) 0 0; width: auto; }
+  .hero .logo-link .logo-mark { width: auto; height: calc(2.943 * var(--fs-hero)); }
+
+  /* Grids inside take the nine columns, aligned to the page's. */
+  .triad > *, .tier-grid > *, .debate-list > *, .entry-grid > *,
+  .triad > :first-child:nth-last-child(3), .triad > :first-child:nth-last-child(3) ~ *,
+  .tier-grid > :first-child:nth-last-child(3), .tier-grid > :first-child:nth-last-child(3) ~ * { --span: 3; }
+  .credential-list > * { --span: 2; }
+  .pillar-name { grid-column: 1 / span 6; }
+  .pillar-people { grid-column: 7 / span 3; }
+  .jump-links a { grid-column: span 3; }
+}
+
+/* Discourse is a list, not cards: each post a row under a 1px ink rule.
+   Below 1280px the date and initials sit above the title. */
+#entry-grid { display: block; }
+#entry-grid .entry-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--measure);
+  padding: var(--s3) 0;
+  gap: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--ink);
+}
+#entry-grid .entry-card:hover h3 { color: var(--mark); }
+#entry-grid .byline { order: -1; margin: 0 0 var(--s1); padding: 0; border: 0; }
+#entry-grid .excerpt {
+  margin: var(--s1) 0 0;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+#entry-grid .excerpt:empty { display: none; }
+
+/* From 1280px the date and initials hang in the margin. */
+@media (min-width: 1280px) {
+  main > .wrap { --hang: calc(3 * var(--page-col) + 3 * var(--gutter)); }
+  main > .wrap > * { margin-left: var(--hang); --cols: 9; }
+  .post-detail > .mark-label {
+    float: left;
+    width: calc(var(--hang) - var(--gutter));
+    margin-left: calc(-1 * var(--hang));
+    padding-top: 80.4px;   /* on the post title's first baseline */
+  }
+  #entry-grid .byline {
+    position: absolute;
+    top: var(--s3);
+    left: calc(-1 * var(--hang));
+    display: grid;
+    grid-template-columns: repeat(2, var(--page-col));
+    column-gap: var(--gutter);
+    margin: 0;
+    padding: 4px 0 0;   /* on the title's first baseline */
+  }
+  #entry-grid .by-sep { display: none; }
+}

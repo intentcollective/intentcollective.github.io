@@ -143,7 +143,7 @@ function renderEntries(entries) {
   });
 
   if (!currentEntries.length) {
-    setState("No links shared yet — the first one added will show up here.");
+    setState("No links yet. The first link added will show up here.");
     return;
   }
 
@@ -155,7 +155,7 @@ function renderEntries(entries) {
     card.innerHTML = `
       <h3>${escapeHTML(e.title)}</h3>
       <p class="excerpt">${escapeHTML(excerpt(e.preview, 220))}</p>
-      <div class="byline">${escapeHTML([e.name, e.date ? formatDate(e.date) : ""].filter(Boolean).join(" \u00b7 "))}</div>
+      <div class="byline">${[e.date ? `<span class="by-date">${escapeHTML(formatDate(e.date))}</span>` : "", e.name ? `<span class="by-name">${escapeHTML(e.name)}</span>` : ""].filter(Boolean).join('<span class="by-sep"> \u00b7 </span>')}</div>
     `;
     card.addEventListener("click", () => { location.hash = "link-" + e.slug; });
     gridEl.appendChild(card);
@@ -184,7 +184,7 @@ function showDetail(entry) {
     <a href="#" class="back-link" id="back-link">← All links</a>
     <div class="mark-label">${escapeHTML(hostFromURL(entry.link) || "Link")}</div>
     <h1>${escapeHTML(entry.title)}</h1>
-    <div class="post-meta">${entry.name ? escapeHTML(entry.name) : ""}${entry.date ? " · " + formatDate(entry.date) : ""}</div>
+    <div class="post-meta">${escapeHTML([entry.date ? formatDate(entry.date) : "", entry.name].filter(Boolean).join(" \u00b7 "))}</div>
     <div class="post-body"><p>${escapeHTML(entry.preview)}</p></div>
     <a class="btn-primary" href="${escapeHTML(entry.link)}" target="_blank" rel="noopener">Visit link &gt;</a>
   `;

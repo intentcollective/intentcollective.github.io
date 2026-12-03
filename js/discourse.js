@@ -396,7 +396,7 @@ function renderEntries(entries) {
     card.innerHTML = `
       <h3>${escapeHTML(e.title)}</h3>
       <p class="excerpt">${escapeHTML(excerpt(stripTags(stripMediaTags(e.content)), 220))}</p>
-      <div class="byline">${escapeHTML([e.name, e.date ? formatDate(e.date) : ""].filter(Boolean).join(" \u00b7 "))}</div>
+      <div class="byline">${[e.date ? `<span class="by-date">${escapeHTML(formatDate(e.date))}</span>` : "", e.name ? `<span class="by-name">${escapeHTML(e.name)}</span>` : ""].filter(Boolean).join('<span class="by-sep"> \u00b7 </span>')}</div>
     `;
     card.addEventListener("click", () => { location.hash = "post-" + e.slug; });
     gridEl.appendChild(card);
@@ -425,7 +425,7 @@ function showDetail(entry) {
     <a href="#" class="back-link" id="back-link">← All posts</a>
     <div class="mark-label">${entry.tag ? escapeHTML(entry.tag) : "Discourse"}</div>
     <h1>${escapeHTML(entry.title)}</h1>
-    <div class="post-meta">${entry.name ? escapeHTML(entry.name) : "Anonymous"}${entry.date ? " · " + formatDate(entry.date) : ""}</div>
+    <div class="post-meta">${escapeHTML([entry.date ? formatDate(entry.date) : "", entry.name || "Anonymous"].join(" \u00b7 ").replace(/^ \u00b7 /, ""))}</div>
     <div class="post-body">${expandMediaTags(sanitizeHTML(entry.content))}</div>
   `;
   document.getElementById("back-link").addEventListener("click", (ev) => {
