@@ -1151,6 +1151,31 @@ details[open] > summary::before { transform: rotate(90deg); }
   .jump-links a { grid-column: span 3; }
 }
 
+/* The principles page and the guide from 1280px: the same hanging margin.
+   Section titles hang in columns 1 to 3, everything else from column 4. */
+@media (min-width: 1280px) {
+  .article { --hang: calc(3 * var(--page-col) + 3 * var(--gutter)); }
+  .article > section > *, .article > .page-top > *, .article > h1, .article > .lede {
+    margin-left: var(--hang);
+    --cols: 9;
+  }
+  .article > footer { padding-left: var(--hang); }
+  .article > section > .composer { margin-left: var(--hang); }
+  .article > section > h2 {
+    float: left;
+    width: calc(var(--hang) - var(--gutter));
+    margin-left: 0;
+    padding-top: 0;
+  }
+  .article > section > h2 { margin-top: -1px; }   /* on the first baseline beside it */
+  .article > section > h2:has(+ .sources) { margin-top: -5px; }
+  .article > .page-top > .id-babies { margin-left: 0; }
+  .article > .page-top > .lede { max-width: var(--measure); }   /* clear of the figures in columns 10 to 12 */
+  /* Label columns inside the text area stay on the page's columns. */
+  .article .spec, .article .agenda .row { grid-template-columns: calc(2 * var(--page-col) + var(--gutter)) minmax(0, 1fr); }
+  .article .mark-row { grid-template-columns: calc(3 * var(--page-col) + 2 * var(--gutter)) minmax(0, 1fr); }
+}
+
 /* Discourse is a list, not cards: each post a row under a 1px ink rule.
    Below 1280px the date and initials sit above the title. */
 #entry-grid { display: block; }
