@@ -1,7 +1,7 @@
 /* Add one debate to a calendar, from a debate card.
  *
- * Google Calendar opens a prefilled event. "Apple or Outlook" downloads an
- * .ics file built in the page. The event matches the one in the notice email
+ * Google Calendar opens a prefilled event. Apple and Outlook each download
+ * the same .ics file, built in the page. The event matches the one in the notice email
  * (same UID, so importing both does not duplicate it in Apple Calendar), has
  * no location (calendar apps offer map directions for one), and never holds
  * the meeting link: it points to the debates on the homepage, where Join appears
@@ -74,11 +74,14 @@ function icIcsDataUrl(d) {
 }
 
 // For a debate card: "Add to calendar" in soft ink, then
-// "Google > · Apple or Outlook >", kept together on one line.
+// "Google > · Apple > · Outlook >", kept together on one line.
 function calendarLinksHTML(d) {
   if (!d || !d.start || isNaN(d.start.getTime())) return "";
+  const ics = icIcsDataUrl(d);
   return `<p class="cal-line">Add to calendar<br>` +
     `<a href="${icCalEsc(icGoogleUrl(d))}" target="_blank" rel="noopener">Google&nbsp;&gt;</a>` +
     `<span aria-hidden="true"> &middot; </span>` +
-    `<a href="${icCalEsc(icIcsDataUrl(d))}" download="intent-collective-debate.ics">Apple or Outlook&nbsp;&gt;</a></p>`;
+    `<a href="${icCalEsc(ics)}" download="intent-collective-debate.ics">Apple&nbsp;&gt;</a>` +
+    `<span aria-hidden="true"> &middot; </span>` +
+    `<a href="${icCalEsc(ics)}" download="intent-collective-debate.ics">Outlook&nbsp;&gt;</a></p>`;
 }

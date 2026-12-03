@@ -488,6 +488,7 @@ em em, .footnote em { font-style: normal; }
 
 /* Structure: "Subscribe in Google Calendar > · Apple or Outlook >" (lead-in in soft ink) */
 .cal-subscribe { margin: var(--s2) 0 0; color: var(--ink-soft); }
+.link-set { white-space: nowrap; }   /* links and their midpoints stay together */
 .cal-subscribe + .card-link-row { margin-top: var(--s5); }
 
 

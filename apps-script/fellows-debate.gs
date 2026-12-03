@@ -391,7 +391,8 @@ function handleConfirm(token) {
     note: CAL_SUBSCRIBE_GOOGLE ? "Subscribe your calendar to all upcoming debates in" : "",
     links: CAL_SUBSCRIBE_GOOGLE ? [
       { label: "Google", url: CAL_SUBSCRIBE_GOOGLE },
-      { label: "Apple or Outlook", url: CAL_SUBSCRIBE_ICAL }
+      { label: "Apple", url: CAL_SUBSCRIBE_ICAL },
+      { label: "Outlook", url: CAL_SUBSCRIBE_ICAL }
     ] : []
   };
 }
@@ -1316,12 +1317,12 @@ function buildIcsBlob(data, cancel) {
 }
 
 // The email box's calendar line for this debate: semibold ink (the call to
-// action), then Google, and Apple or Outlook from the attached file, because
+// action), then Google, and Apple and Outlook from the attached file, because
 // email apps do not open calendar data from a link.
 function calendarBlockHtml(gcal, font, link) {
   var soft = 'color:' + C_SOFT + ';';
   var line = gcal
-    ? '<a href="' + esc(gcal) + '" style="' + link + '">Google &gt;</a><span style="' + soft + '"> &middot; Apple or Outlook, open the attached file</span>'
+    ? '<a href="' + esc(gcal) + '" style="' + link + '">Google &gt;</a><span style="' + soft + '"> &middot; Apple and Outlook, open the attached file</span>'
     : '<span style="' + soft + '">Open the attached file</span>';
   return '<div style="border-top:1px dashed ' + C_LINE + ';margin:14px 0 0 0;padding:12px 0 0 0;font-family:' + font + ';font-size:15px;line-height:1.8;">' +
     '<div style="font-weight:600;color:' + C_INK + ';">Add this debate to your calendar</div>' +
@@ -1334,7 +1335,8 @@ function subscribeLineHtml(link) {
   if (!CAL_SUBSCRIBE_GOOGLE) return '';
   return '<div style="margin:12px 0 0 0;">Subscribe your calendar to all upcoming debates in <span style="white-space:nowrap;">' +
     '<a href="' + esc(CAL_SUBSCRIBE_GOOGLE) + '" style="' + link + '">Google &gt;</a> &middot; ' +
-    '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple or Outlook &gt;</a></span></div>';
+    '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple &gt;</a> &middot; ' +
+    '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Outlook &gt;</a></span></div>';
 }
 
 // The Eastern line for a "YYYY-MM-DD HH:mm" Eastern wall time.
@@ -1444,13 +1446,13 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
       (data.discourse ? "Read the proposition: " + data.discourse + "\n" : "") +
       "Join at intentcollective.design: " + page + "\n" +
       "\nAdd this debate to your calendar\n" +
-      (gcal ? "Google " + gcal + " \u00b7 Apple or Outlook, open the attached file\n" : "Open the attached file\n") +
+      (gcal ? "Google " + gcal + " \u00b7 Apple and Outlook, open the attached file\n" : "Open the attached file\n") +
       "\n" +
       (type === "change" ? "If the earlier date is in your calendar, open the attached file to move it, or change it by hand.\n" : "") +
       "The Join link appears one hour before the start. " +
       "Debates are one hour, online, and open to everyone.\n" +
       (CAL_SUBSCRIBE_GOOGLE
-        ? "\nSubscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple or Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
+        ? "\nSubscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
         : "") +
       "\n";
   }
@@ -1511,7 +1513,7 @@ function sendAlreadySubscribedEmail(first, email) {
     "Hi " + first + ",\n\n" +
     "This address is already on the list for Intent Collective debate notices. Nothing more to do. Every notice has an unsubscribe link.\n\n" +
     (CAL_SUBSCRIBE_GOOGLE
-      ? "Subscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple or Outlook " + CAL_SUBSCRIBE_ICAL + "\n\n"
+      ? "Subscribe your calendar to all upcoming debates in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n\n"
       : "") +
     "You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.\n\n" +
     signOffText();
@@ -1752,7 +1754,7 @@ function messagePage(o) {
     '<div style="font-size:24px;line-height:1.2;font-weight:700;margin:0 0 12px 0;">' + esc(o.title) + '</div>' +
     '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';">' + esc(o.message) + '</div>' +
     // The note and its links read as one line, as on the site:
-    // "Subscribe your calendar to all upcoming debates in Google > · Apple or Outlook >".
+    // "Subscribe your calendar to all upcoming debates in Google > · Apple > · Outlook >".
     (o.note ? '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';margin-top:12px;">' + esc(o.note) + ' <span style="white-space:nowrap;">' +
       (o.links || []).map(function (l) {
         return '<a href="' + esc(l.url) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">' + esc(l.label) + ' &gt;</a>';
