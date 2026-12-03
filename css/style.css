@@ -474,7 +474,6 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .apply-note { margin-top: var(--s4); color: var(--ink-soft); }
 .principle { color: var(--ink); }
 
-.debate-help { margin: var(--s3) 0 0; }
 .sub-head { margin: var(--s5) 0 var(--s2); }
 .card-link-row { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: var(--s3) 0 0; }
 
@@ -547,6 +546,9 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
   font-style: italic;
   color: var(--ink-soft);
 }
+
+/* A footnote's mark hangs in the margin, so every line starts on the column. */
+.fn-mark { display: inline-block; width: 0.8em; margin-left: -0.8em; }
 
 .manifesto .footnote {
   max-width: var(--measure);
@@ -763,32 +765,32 @@ details[open] > summary::before { transform: rotate(90deg); }
 
 /* A form that opens in a role column takes the column's width; its fields stack. */
 .tier .notice-signup,
-.tier .apply-block { margin-top: var(--s3); }
+.tier .apply-block { margin-top: 0; }
+.role-body > button { margin-top: var(--s3); }   /* each action right under its role's text */
 .tier .compose-toggle { padding-bottom: 0; text-align: left; }
 .tier .composer { max-width: none; margin: var(--s3) 0 0; }
 .tier .field-row { grid-template-columns: 1fr; }
 .tier .composer .section-note { max-width: none; }
 
-/* From 1024px the three roles share rows, so their toggles line up, and a
-   form opens below them, six columns wide, starting under its own role.
+/* From 1024px each action sits right under its role's text, and a form
+   opens below the three roles, six columns wide under its own role.
    One form is open at a time (structure.html). */
 @media (min-width: 1024px) {
   .tier-grid { row-gap: 0; }
   .tier, .tier .notice-signup, .tier .apply-block { display: contents; }
   .tier > h3 { grid-row: 1; }
-  .tier > p { grid-row: 2; }
-  #sub-toggle, #apply-toggle { grid-row: 3; justify-self: start; align-self: start; margin-top: var(--s3); }
-  .tier .composer { grid-row: 4; }
-  .tier:nth-child(1) > *, #sub-toggle { grid-column: 1 / span 4; }
-  .tier:nth-child(2) > *, #apply-toggle { grid-column: 5 / span 4; }
+  .tier > p, .tier .role-body { grid-row: 2; align-self: start; }
+  .tier .composer { grid-row: 3; }
+  .tier:nth-child(1) > *, .tier:nth-child(1) .role-body { grid-column: 1 / span 4; }
+  .tier:nth-child(2) > *, .tier:nth-child(2) .role-body { grid-column: 5 / span 4; }
   .tier:nth-child(3) > * { grid-column: 9 / span 4; }
   #sub-composer { grid-column: 1 / span 6; }
   #apply-composer { grid-column: 5 / span 6; }
   .tier .field-row { grid-template-columns: 1fr 1fr; }   /* first and last name side by side again */
 }
 @media (min-width: 1280px) {
-  .tier:nth-child(1) > *, #sub-toggle { grid-column: 1 / span 3; }
-  .tier:nth-child(2) > *, #apply-toggle { grid-column: 4 / span 3; }
+  .tier:nth-child(1) > *, .tier:nth-child(1) .role-body { grid-column: 1 / span 3; }
+  .tier:nth-child(2) > *, .tier:nth-child(2) .role-body { grid-column: 4 / span 3; }
   .tier:nth-child(3) > * { grid-column: 7 / span 3; }
   #apply-composer { grid-column: 4 / span 6; }
 }
