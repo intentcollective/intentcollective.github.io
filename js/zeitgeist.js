@@ -268,10 +268,10 @@ if (document.getElementById("zg-toggle")) try {
       const previewInput = document.getElementById("zg-preview");
       const passwordInput = document.getElementById("zg-password");
 
-      const name = nameInput.value.trim();
-      const title = titleInput.value.trim();
+      const name = smartQuotes(nameInput.value.trim());
+      const title = smartQuotes(titleInput.value.trim());
       const link = linkInput.value.trim();
-      const preview = previewInput.value.trim();
+      const preview = smartQuotes(previewInput.value.trim());
       const password = passwordInput.value;
 
       if (!name || !title || !link || !preview) {

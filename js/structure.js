@@ -599,9 +599,9 @@ function initForms() {
     const status = $("d-status");
     const btn = $("d-submit");
 
-    const host = $("d-host").value.trim();
+    const host = smartQuotes($("d-host").value.trim());
     const parts = parseEtWall($("d-when").value);
-    const subject = $("d-subject").value.trim();
+    const subject = smartQuotes($("d-subject").value.trim());
     const discourse = safeUrl(chosenPostUrl || $("d-post").value);
     const meeting = safeUrl($("d-meeting").value);
     const password = $("d-password").value;

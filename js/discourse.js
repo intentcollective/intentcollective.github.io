@@ -359,6 +359,7 @@ function editorToContent(html) {
     p.textContent = el.getAttribute("data-tag") || "";
     el.replaceWith(p);
   });
+  smartQuotesIn(doc.body);
   return cleanHtml(doc.body.innerHTML);
 }
 
@@ -618,8 +619,8 @@ if (document.getElementById("dc-toggle")) try {
 
   if (publishBtn) {
     publishBtn.addEventListener("click", async () => {
-      const name = nameInput.value.trim();
-      const title = titleInput.value.trim();
+      const name = smartQuotes(nameInput.value.trim());
+      const title = smartQuotes(titleInput.value.trim());
       const content = editorToContent(rteBody.innerHTML);
       const password = passwordInput.value;
 
