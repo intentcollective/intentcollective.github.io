@@ -70,6 +70,11 @@ Principals follow `/guide/`. The sheet is the master record. The site, the publi
 2. **Deploy > Manage deployments**, pencil, Version **New version**, **Deploy**. Execute as **Me**, access **Anyone**. Never **New deployment**, which changes the URL.
 3. Copy the code into `apps-script/` and commit, so the repo matches what runs.
 
+## Changing the site
+
+- Check every change at 1280, 390, and the narrow widths in between, in DM Sans, never a fallback face.
+- When a change touches a rule in `principles/`, update that line in the same push.
+
 ## Troubleshooting
 
 - **Old content after a push:** hard refresh. GitHub Pages caches for a few minutes, and published sheets refresh on a short delay.
