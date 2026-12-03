@@ -596,7 +596,7 @@ em em, .footnote em { font-style: normal; }
 .entry-grid { padding-bottom: var(--s7); }
 
 .entry-card {
-  padding: calc(var(--s3) - 1px);   /* 1px rule + padding = 24px */
+  padding: calc(var(--s2) - 1px);   /* 1px rule + padding = 16px */
   display: flex;
   flex-direction: column;
   gap: var(--s2);
@@ -953,6 +953,14 @@ details[open] > summary::before { transform: rotate(90deg); }
 .debate-card.is-cancelled h3,
 .debate-card.is-cancelled .debate-when { color: var(--ink-soft); }
 
+/* Across a row the cards share one height; the title takes the top and
+   everything from the host down sits at the bottom, so rules and links line up. */
+.debate-card .debate-head { flex-grow: 1; display: flex; flex-direction: column; }
+.debate-card .debate-head h3 { margin-bottom: auto; }
+/* The next debate's label stands just above its outline, flush with its left edge. */
+.debate-card.is-next { position: relative; }
+.debate-card.is-next > .entry-meta { position: absolute; bottom: 100%; left: -3px; margin-bottom: var(--s0); }
+.debate-list:has(.is-next) { margin-top: var(--s5); }
 .debate-card .debate-when { margin-top: var(--s2); color: var(--ink); }
 .debate-card .debate-host { color: var(--ink-soft); margin-top: var(--s1); }
 
@@ -976,7 +984,6 @@ details[open] > summary::before { transform: rotate(90deg); }
 
 .join-slot a:hover { opacity: 0.9; text-decoration: none; }
 /* The Join note is a utility, so it uses the note size. */
-.join-slot.join-note { color: var(--ink-soft); font-size: var(--fs-label); line-height: 1.5; }
 
 /* Actions close the card: the discourse post, "Add to calendar", then the
    Join note. While Join is open, the Join button leads and the calendar
@@ -993,11 +1000,11 @@ details[open] > summary::before { transform: rotate(90deg); }
 .debate-card.is-live .tz-extra { display: none; }
 
 /* Highlight: the one place a red outline is used */
-.debate-card.is-next { border: 3px solid var(--mark); padding: calc(var(--s3) - 3px); }
+.debate-card.is-next { border: 3px solid var(--mark); padding: calc(var(--s2) - 3px); }
 
 /* While Join is open: the outline gets heavier (padding shrinks by the same
    amount, so the content does not move) and the Join button leads the card. */
-.debate-card.is-next.is-live { border-width: 6px; padding: calc(var(--s3) - 6px); }
+.debate-card.is-next.is-live { border-width: 6px; padding: calc(var(--s2) - 6px); }
 .join-slot.join-top { display: block; }
 .join-slot.join-top a { display: block; margin-top: 0; padding: var(--s2); text-align: center; font-size: var(--fs-body); }
 .join-slot[hidden] { display: none; }

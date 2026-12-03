@@ -146,12 +146,11 @@ function rowsToDebates(rows) {
 // itself should also keep people waiting until the host opens (Meet: Restricted).
 const JOIN_OPENS_MS = 60 * 60 * 1000;
 
-// Each upcoming card has two slots. The "top" slot, under the time, holds
-// the Join button once it opens.
-// The "note" slot, at the bottom, says when the link will open until then.
-function joinSlotHTML(d, pos) {
+// Each upcoming card has one slot, under the time, that holds the Join button
+// once it opens. The page says once, under the cards, when that is.
+function joinSlotHTML(d) {
   const url = String(d.meeting).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<span class="join-slot join-${pos}" data-pos="${pos}" data-start="${d.start.toISOString()}" data-meeting="${url}"></span>`;
+  return `<span class="join-slot join-top" data-start="${d.start.toISOString()}" data-meeting="${url}"></span>`;
 }
 
 // Fills the slots and flips them by itself when the hour arrives. While
@@ -175,35 +174,27 @@ function updateJoinSlots() {
     if (slot.dataset.state === state) return;
     slot.dataset.state = state;
 
-    if (slot.dataset.pos === "top") {
-      if (open) {
-        const a = document.createElement("a");
-        a.href = slot.dataset.meeting;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = "Join online";
-        slot.replaceChildren(a);
-      } else {
-        slot.replaceChildren();
-      }
-      slot.hidden = !open;
+    if (open) {
+      const a = document.createElement("a");
+      a.href = slot.dataset.meeting;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Join online";
+      slot.replaceChildren(a);
     } else {
-      slot.classList.add("join-note");
-      slot.textContent = open ? "" : "The Join link appears one hour before\u00a0the\u00a0start.";
-      slot.hidden = open;
+      slot.replaceChildren();
     }
+    slot.hidden = !open;
   });
 
-  // The next debate's label counts down in the last hour, then says
-  // "Live now". An hour after the start the list is drawn again, so
-  // the debate leaves Upcoming.
+  // The next debate's label, above its red outline, counts down in the last
+  // hour, then says "Live now". An hour after the start the list is drawn
+  // again, so the debate leaves Upcoming.
   document.querySelectorAll(".debate-card.is-next[data-start]").forEach(card => {
     const label = card.querySelector(".entry-meta span");
     const toStart = new Date(card.dataset.start).getTime() - now;
     if (!label) return;
-    if (toStart > JOIN_OPENS_MS) label.textContent = "Next debate";
-    else if (toStart > 0) label.textContent = `Starts in ${Math.ceil(toStart / 60000)} min`;
-    else label.textContent = "Live now";
+    label.textContent = toStart > JOIN_OPENS_MS ? "Next debate" : toStart > 0 ? `Starts in ${Math.ceil(toStart / 60000)} min` : "Live now";
   });
   if (ended) loadNextDebate();
 
@@ -257,18 +248,16 @@ function debateCardHTML(d, label, isPast, isNext) {
   const links = [];
   if (d.discourse) links.push(`<a href="${escapeHTML(d.discourse)}">Read the proposition &gt;</a>`);
   if (live && typeof calendarLinksHTML === "function") links.push(`<div class="card-action">${calendarLinksHTML(d)}</div>`);
-  if (d.meeting && live) links.push(joinSlotHTML(d, "note"));
-
 
   return `
     <article class="entry-card debate-card${isNext ? " is-next" : ""}${d.cancelled ? " is-cancelled" : ""}" data-start="${d.start.toISOString()}">
-      <div class="entry-meta"><span>${escapeHTML(label)}</span></div>
+      <div class="entry-meta"${label ? "" : " hidden"}><span>${escapeHTML(label)}</span></div>
       <div class="debate-head">
         <h3>${escapeHTML(d.subject)}</h3>
         ${d.host ? `<div class="debate-host">Hosted by ${escapeHTML(d.host)}</div>` : ""}
         ${debateWhenHTML(d, live)}
       </div>
-      ${d.meeting && live ? joinSlotHTML(d, "top") : ""}
+      ${d.meeting && live ? joinSlotHTML(d) : ""}
       ${links.length ? `<div class="debate-links">${links.join("")}</div>` : ""}
     </article>`;
 }
@@ -289,7 +278,7 @@ function showNextDebate(debates) {
     // The next debate is the first one that is not cancelled.
     const next = upcoming.find(d => !d.cancelled);
     cardEl.innerHTML = upcoming
-      .map(d => debateCardHTML(d, d === next ? "Next debate" : "Upcoming debate", false, d === next))
+      .map(d => debateCardHTML(d, d === next ? "Next debate" : "", false, d === next))
       .join("");
     cardEl.hidden = false;
     stateEl.hidden = true;
