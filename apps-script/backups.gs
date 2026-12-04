@@ -95,6 +95,8 @@ function installBackupTrigger() {
 // Once a week, a zip of the whole website from GitHub goes into the same
 // backup folder, so the site has a copy outside GitHub too. The latest
 // KEEP_SITE_ZIPS are kept. The repository is public, so no sign-in is needed.
+// The zips are named "Site archive", not "backup", so the nightly cleanup
+// of sheet copies (KEEP_DAYS) leaves them alone.
 const SITE_ZIP_URL = 'https://github.com/intentcollective/intentcollective.github.io/archive/refs/heads/main.zip';
 const KEEP_SITE_ZIPS = 4;
 
@@ -104,7 +106,7 @@ function backupSite() {
   try {
     const res = UrlFetchApp.fetch(SITE_ZIP_URL, { muteHttpExceptions: true });
     if (res.getResponseCode() !== 200) throw new Error('GitHub answered ' + res.getResponseCode());
-    folder.createFile(res.getBlob().setName('Site backup ' + stamp + '.zip'));
+    folder.createFile(res.getBlob().setName('Site archive ' + stamp + '.zip'));
   } catch (err) {
     console.error('Site backup failed: ' + err);
     if (EMAIL_ON_FAILURE) MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
@@ -117,7 +119,7 @@ function backupSite() {
   const files = folder.getFiles();
   while (files.hasNext()) {
     const f = files.next();
-    if (f.getName().indexOf('Site backup ') === 0) zips.push(f);
+    if (f.getName().indexOf('Site archive ') === 0) zips.push(f);
   }
   zips.sort((a, b) => b.getDateCreated() - a.getDateCreated())
     .slice(KEEP_SITE_ZIPS)
