@@ -960,21 +960,21 @@ details[open] > summary::before { transform: rotate(90deg); }
 .debate-card .debate-head h3 { margin-bottom: auto; }
 /* The next debate's label stands just above its outline, flush with its left edge. */
 .debate-card.is-next { position: relative; }
-.debate-card.is-next > .entry-meta { position: absolute; bottom: 100%; left: -1px; margin-bottom: var(--s0); }
+.debate-card.is-next > .entry-meta { position: absolute; bottom: 100%; left: -2px; margin-bottom: var(--s0); }
 .debate-list:has(.is-next) { margin-top: var(--s5); }
 
 /* Take a side: one row added to the next debate's red box, split in two.
    It hangs below the card. Every card in the list leaves the same room
    below it, so the rows keep one height (the rules and links still line up)
    and nothing after the list is covered. Hidden once Join opens. */
-.debate-list:has(.vote-row) { --vote-h: calc(var(--fs-body) * 1.3 + 2 * var(--s0) + 2px); }
+.debate-list:has(.vote-row) { --vote-h: calc(var(--fs-body) * 1.3 + 2 * var(--s0) + 4px); }
 .debate-list:has(.vote-row) > .debate-card { margin-bottom: var(--vote-h); }
 .debate-list:has(.is-live) > .debate-card { margin-bottom: 0; }
-.vote-row { position: absolute; top: calc(100% + 1px); left: -1px; right: -1px; display: flex;
-  border: 1px solid var(--mark); border-top: 0; background: var(--paper-raised); }
+.vote-row { position: absolute; top: calc(100% + 2px); left: -2px; right: -2px; display: flex;
+  border: 2px solid var(--mark); border-top: 0; background: var(--paper-raised); }
 .vote-row button { flex: 1; padding: var(--s0) 0; border: 0; background: none; font: inherit; font-weight: 600;
   line-height: 1.3; color: var(--mark); cursor: pointer; }
-.vote-row button + button { border-left: 1px solid var(--mark); }
+.vote-row button + button { border-left: 2px solid var(--mark); }
 .vote-row button:hover { color: var(--ink); }  /* the word turns ink, as red text does on hover; the fill is kept for the pick */
 .vote-row .is-picked,
 .vote-row .is-picked:hover { background: var(--ink); color: var(--paper); cursor: default; }
@@ -1013,14 +1013,14 @@ details[open] > summary::before { transform: rotate(90deg); }
 .debate-card.is-live .tz-extra { display: none; }
 
 /* Highlight: the one place a red outline is used */
-.debate-card.is-next { border: 1px solid var(--mark); padding: calc(var(--s2) - 1px); }
+.debate-card.is-next { border: 2px solid var(--mark); padding: calc(var(--s2) - 2px); }  /* the weight of the section rule */
 
 /* While Join is open: the outline gets heavier (padding shrinks by the same
    amount, so the content does not move) and the Join button leads the card. */
 .debate-card.is-next.is-live { border-width: 6px; padding: calc(var(--s2) - 6px); }
 
 /* Once the debate starts, the card turns solid red, the last step after the
-   1px and 6px outlines. Everything on it is set in raised paper (4.9 to 1
+   2px and 6px outlines. Everything on it is set in raised paper (4.9 to 1
    on red, never the soft ink), and Join reverses to paper with red text. */
 .debate-card.is-next.is-started { background: var(--mark); }
 .debate-card.is-started > :not(.entry-meta),
