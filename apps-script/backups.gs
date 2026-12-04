@@ -101,6 +101,8 @@ const SITE_ZIP_URL = 'https://github.com/intentcollective/intentcollective.githu
 const KEEP_SITE_ZIPS = 4;
 
 function backupSite() {
+  // Asks again if the GitHub permission was left unchecked on Google's consent screen.
+  ScriptApp.requireScopes(ScriptApp.AuthMode.FULL, ['https://www.googleapis.com/auth/script.external_request']);
   const folder = DriveApp.getFolderById(BACKUP_FOLDER_ID);
   const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
   try {
