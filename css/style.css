@@ -910,6 +910,8 @@ details[open] > summary::before { transform: rotate(90deg); }
 
 .rte-body hr,
 .post-body hr { border: none; border-top: 1px solid var(--ink); margin: 1.4em 0; }
+/* <small> in a post: a footnote, such as a process note. */
+.post-body small { display: block; font-size: var(--fs-label); line-height: 1.6; font-style: italic; color: var(--ink-soft); }
 
 .rte-media { position: relative; margin: 0 0 0.8em; }
 .rte-media img { max-width: 100%; display: block; }

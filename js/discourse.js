@@ -172,7 +172,7 @@ function attr(str) {
 // even though the editor no longer offers buttons for them.
 const CLEAN_ALLOWED = [
   "P", "BR", "B", "STRONG", "I", "EM", "U", "A", "HR",
-  "UL", "OL", "LI", "BLOCKQUOTE", "H2", "H3", "H4",
+  "UL", "OL", "LI", "BLOCKQUOTE", "H2", "H3", "H4", "SMALL",
 ];
 
 function cleanHtml(dirty) {
@@ -227,7 +227,7 @@ function cleanHtml(dirty) {
 // in, via a controlled tag syntax instead of raw HTML.
 const ALLOWED_TAGS = {
   P: [], DIV: [], BR: [], HR: [], B: [], STRONG: [], I: [], EM: [], U: [],
-  UL: [], OL: [], LI: [], BLOCKQUOTE: [], H2: [], H3: [], H4: [],
+  UL: [], OL: [], LI: [], BLOCKQUOTE: [], H2: [], H3: [], H4: [], SMALL: [],
   A: ["href", "target", "rel"],
 };
 
