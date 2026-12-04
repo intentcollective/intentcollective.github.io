@@ -214,7 +214,7 @@ function doGet(e) {
 /* ================= take a side ================= */
 
 // One row per browser and debate in the "Votes" tab of this spreadsheet:
-// Time, Debate ID, Side, Voter. Voter is a random token kept only in that
+// Date, Debate ID, Side, Voter. Voter is a random token kept only in that
 // browser, so a vote can be changed but not traced to anyone. Keep the tab
 // unpublished. Only percentages leave the sheet, and only from MIN_VOTES
 // votes, so a few votes never show who voted what.
@@ -227,7 +227,7 @@ function votesSheet() {
   var sheet = ss.getSheetByName(VOTES_TAB);
   if (!sheet) {
     sheet = ss.insertSheet(VOTES_TAB);
-    sheet.appendRow(["Time", "Debate ID", "Side", "Voter"]);
+    sheet.appendRow(["Date", "Debate ID", "Side", "Voter"]);
   }
   return sheet;
 }
@@ -274,7 +274,9 @@ function handleVote(data) {
     } else {
       sheet.appendRow([now, debate, side, voter]);
       rows.push([now, debate, side, voter]);
+      i = rows.length - 1;
     }
+    sheet.getRange(i + 2, 1).setNumberFormat("m/d/yyyy");
     return respond(voteSplit(debate, rows));
   } finally {
     lock.releaseLock();
