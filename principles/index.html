@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261204b">
+<link rel="stylesheet" href="/css/style.css?v=20261204c">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -124,7 +124,7 @@
     display: inline-block; background: var(--mark); color: var(--paper); padding: 4px 8px;
     font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; line-height: 1.15;
   }
-  .outline { display: inline-block; border: 2px solid var(--mark); background: var(--raised); padding: 6px 14px; /* 2px border + padding = 8 by 16 */ font-size: var(--fs-label); font-weight: 700; }
+  .outline { display: inline-block; border: 1px solid var(--mark); background: var(--raised); padding: 7px 15px; /* 1px border + padding = 8 by 16 */ font-size: var(--fs-label); font-weight: 700; }
   .outline.live { border-width: 6px; padding: 2px 10px; }
   .mark-row p { margin: 0; max-width: none; }
 
@@ -280,14 +280,14 @@
       <div class="mark-row"><div><span class="disclosure">Read the full manifesto</span></div><p>Disclosure</p></div>
       <div class="mark-row"><div><span class="link">Read the proposition&nbsp;&gt;</span></div><p>Link&nbsp;that&nbsp;goes&nbsp;elsewhere</p></div>
       <div class="mark-row"><div><span class="btn">Join online</span></div><p>The&nbsp;one&nbsp;primary&nbsp;action</p></div>
-      <div class="mark-row"><div><span class="outline">Next debate</span></div><p>Highlight,&nbsp;2px</p></div>
+      <div class="mark-row"><div><span class="outline">Next debate</span></div><p>Highlight,&nbsp;1px</p></div>
       <div class="mark-row"><div><span class="outline live">Live debate</span></div><p>While&nbsp;Join&nbsp;is&nbsp;open,&nbsp;6px</p></div>
     </div>
 <ul>
 <li><strong>Solid rotating triangle, a disclosure.</strong> It opens or closes in place, such as &ldquo;Read the full manifesto&rdquo; or &ldquo;Post in the Discourse&rdquo;, and turns as the panel&nbsp;opens.</li>
 <li><strong>Trailing &ldquo;&gt;&rdquo;, a link that goes elsewhere.</strong> It is red and bold and never wraps across lines. When two sit side by side in running text, a midpoint separates them so they never read as a breadcrumb path. Links to other sites open in a new&nbsp;tab.</li>
 <li><strong>Filled red button, the one primary action.</strong> There is one per view, &ldquo;Get debate notices by email&rdquo; in the hero and &ldquo;Join online&rdquo; when a debate is live. Inner padding is 5px 10px, set&nbsp;tight.</li>
-<li><strong>Red outline, 2px, a highlight.</strong> It is reserved for the next debate&nbsp;card.</li>
+<li><strong>Red outline, 1px, a highlight.</strong> It is reserved for the next debate&nbsp;card.</li>
 <li><strong>Take a side.</strong> The next debate&rsquo;s box gains one row, split in two, Agree and Disagree. The side you take fills in ink. The split appears only after you vote, and only from five votes, so a few votes never show who voted what. The row hangs below the card, so the rules and links still line up across the row, and it leaves once Join&nbsp;opens.</li>
 </ul>
   </section>
@@ -322,7 +322,7 @@
 <li><strong>A column for reading, a field for browsing.</strong> Reading happens in one column at a set measure, six of the twelve columns. Browsing happens in a field of cards (debates, posts, links), each four columns wide, three to a row on a wide screen, two on a tablet, and one on a&nbsp;phone.</li>
 <li><strong>Columns hang from one line.</strong> When equal parts sit side by side, each takes an equal share of the twelve columns. The three roles, the three disciplines of the Foundation, the three methods of the Methodology, and the three reasons to participate stand in&nbsp;three. Every column hangs from the same hangline, so the first lines of text start together. We read from the top left to the bottom right. A shared hangline gives the eye one place to start each column, as a flush left edge gives it one place to start each line. On a narrow screen the columns stack in reading&nbsp;order.</li>
 <li><strong>Space separates, rules divide.</strong> Paragraphs are separated by space. Sections are separated by generous space and one 2px rule, and cards by one thin border. Negative space does most of the work, and lines are kept for real&nbsp;divisions.</li>
-<li><strong>Every distance is measured.</strong> Space moves in steps of 4px. Every margin, padding, and gap on the site is one of these steps (4, 8, 12, 16, 24, 32, 48, 64, or 96px). The columns are 84px and the gutters 12px on a wide screen. A border counts as space too. A card&rsquo;s 1px border and its padding add up to 24px, and so do the next debate&rsquo;s 2px red outline and the 6px live outline with theirs. Few readers will measure any of this. They feel it as calm and order before they can name it, and that care is what makes a page designed rather than&nbsp;assembled.</li>
+<li><strong>Every distance is measured.</strong> Space moves in steps of 4px. Every margin, padding, and gap on the site is one of these steps (4, 8, 12, 16, 24, 32, 48, 64, or 96px). The columns are 84px and the gutters 12px on a wide screen. A border counts as space too. A card&rsquo;s 1px border and its padding add up to 24px, and so do the next debate&rsquo;s 1px red outline and the 6px live outline with theirs. Few readers will measure any of this. They feel it as calm and order before they can name it, and that care is what makes a page designed rather than&nbsp;assembled.</li>
 <li><strong>Hierarchy by position before size.</strong> What matters most comes first. When a debate goes live, its Join button grows stronger by moving up, not by growing&nbsp;larger.</li>
 </ul>
   </section>
@@ -331,7 +331,7 @@
 <p>The system has one state change, and it uses position and weight, not new&nbsp;styles.</p>
 <ul>
 <li><strong>On the debate card</strong>, the order is title, times, the discourse link, then the small utilities. The calendar line and the Join note are set at the 13px note size so the main link&nbsp;leads.</li>
-<li><strong>When Join opens</strong>, one hour before the start, the Join button moves up to sit directly under the title, and the card&rsquo;s red outline goes from 2px to 6px. The inner padding shrinks by the same amount, so nothing inside moves. <strong>Once the debate starts</strong>, the card turns solid red, with every word in raised paper and Join reversed to paper with red text. The outline thickens, then fills, as the debate draws&nbsp;near.</li>
+<li><strong>When Join opens</strong>, one hour before the start, the Join button moves up to sit directly under the title, and the card&rsquo;s red outline goes from 1px to 6px. The inner padding shrinks by the same amount, so nothing inside moves. <strong>Once the debate starts</strong>, the card turns solid red, with every word in raised paper and Join reversed to paper with red text. The outline thickens, then fills, as the debate draws&nbsp;near.</li>
 <li><strong>On the home page</strong>, &ldquo;Join the live debate&rdquo; takes the hero&rsquo;s place for the window, so the one primary action on screen is the right one for that&nbsp;moment.</li>
 <li><strong>The button itself never changes.</strong> Its strength comes from position and from being the only red button in&nbsp;view.</li>
 </ul>
