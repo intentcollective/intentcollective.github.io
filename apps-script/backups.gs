@@ -8,6 +8,7 @@
  * Keep your real IDs only inside the Apps Script editor. The deployed copy
  * backs up five sheets: Discourse, henry portfolio, Zeitgeist, Debate
  * Schedule, and the private Fellows and Subscribers (added Nov 13 2026).
+ * Once a week it also saves a zip of the whole website (backupSite, at the end).
  */
 
 const BACKUP_FOLDER_ID = 'PASTE_BACKUP_FOLDER_ID';
@@ -87,4 +88,46 @@ function installBackupTrigger() {
     .filter(t => t.getHandlerFunction() === 'backupAllSheets')
     .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('backupAllSheets').timeBased().everyDays(1).atHour(3).create();
+}
+
+/* ================= site files ================= */
+
+// Once a week, a zip of the whole website from GitHub goes into the same
+// backup folder, so the site has a copy outside GitHub too. The latest
+// KEEP_SITE_ZIPS are kept. The repository is public, so no sign-in is needed.
+const SITE_ZIP_URL = 'https://github.com/intentcollective/intentcollective.github.io/archive/refs/heads/main.zip';
+const KEEP_SITE_ZIPS = 4;
+
+function backupSite() {
+  const folder = DriveApp.getFolderById(BACKUP_FOLDER_ID);
+  const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  try {
+    const res = UrlFetchApp.fetch(SITE_ZIP_URL, { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) throw new Error('GitHub answered ' + res.getResponseCode());
+    folder.createFile(res.getBlob().setName('Site backup ' + stamp + '.zip'));
+  } catch (err) {
+    console.error('Site backup failed: ' + err);
+    if (EMAIL_ON_FAILURE) MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+      'Intent Collective backup problem', 'The website was not backed up on ' + stamp + ':\n\n' + err);
+    return;
+  }
+
+  // Keep the newest few; older site zips go to the trash.
+  const zips = [];
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    if (f.getName().indexOf('Site backup ') === 0) zips.push(f);
+  }
+  zips.sort((a, b) => b.getDateCreated() - a.getDateCreated())
+    .slice(KEEP_SITE_ZIPS)
+    .forEach(f => f.setTrashed(true));
+}
+
+// Run once manually to set up the weekly schedule (Sundays, about 4 AM).
+function installSiteBackupTrigger() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'backupSite')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('backupSite').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(4).create();
 }

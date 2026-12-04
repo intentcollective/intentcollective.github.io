@@ -76,6 +76,10 @@ Principals follow `/guide/`. The sheet is the master record. The site, the publi
 - Check every change at 1280, 390, and the narrow widths in between, in DM Sans, never a fallback face.
 - When a change touches a rule in `principles/`, update that line in the same push.
 
+## Backups
+
+`apps-script/backups.gs` runs as the standalone Apps Script project `db_backups` in the IC Drive. It copies every sheet nightly (kept 15 days) and saves a zip of this repository weekly (latest four kept), all in one private Drive folder.
+
 ## Troubleshooting
 
 - **Old content after a push:** hard refresh. GitHub Pages caches for a few minutes, and published sheets refresh on a short delay.
