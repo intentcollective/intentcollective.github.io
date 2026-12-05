@@ -105,8 +105,9 @@ function parseEtWall(str) {
   return null;
 }
 
-// "Sat, Mar 6, 9 am EST": minutes only when not on the hour, and
-// non-breaking spaces keep the time and zone on one line.
+// "Sat, Mar 6, 9 am EST": minutes only when not on the hour,
+// a thin no-break space before am and pm, and non-breaking spaces to keep
+// the time and zone on one line.
 function fmtZone(date, tz, withZoneName) {
   const p = {};
   new Intl.DateTimeFormat("en-US", {
@@ -114,7 +115,7 @@ function fmtZone(date, tz, withZoneName) {
     hour: "numeric", minute: "2-digit", hour12: true,
     timeZoneName: withZoneName ? "short" : undefined,
   }).formatToParts(date).forEach(x => { p[x.type] = x.value; });
-  const time = p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod.toLowerCase();
+  const time = p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u202f" + p.dayPeriod.toLowerCase();
   return `${p.weekday}, ${p.month} ${p.day}, ${time}` + (withZoneName ? "\u00a0" + p.timeZoneName : "");
 }
 
@@ -228,7 +229,7 @@ function whenParts(date, tz) {
   return {
     day: `${p.weekday}, ${p.month} ${p.day}`,
     weekday: p.weekday,
-    time: p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod.toLowerCase(),
+    time: p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u202f" + p.dayPeriod.toLowerCase(),
     zone: p.timeZoneName,
   };
 }

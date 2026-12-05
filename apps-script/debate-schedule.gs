@@ -770,7 +770,7 @@ function noticeTimeLines(data) {
   var when = new Date(data.startUtc);
   if (isNaN(when.getTime())) return [data.date + " (US Eastern)"];
   var f = function (tz, p) { return Utilities.formatDate(when, tz, p); };
-  var time = function (tz) { return (f(tz, "mm") === "00" ? f(tz, "h") : f(tz, "h:mm")) + "\u00a0" + f(tz, "a").toLowerCase(); };
+  var time = function (tz) { return (f(tz, "mm") === "00" ? f(tz, "h") : f(tz, "h:mm")) + "\u202f" + f(tz, "a").toLowerCase(); };
   var day = f("America/New_York", "EEE, MMM d");
   var others = [["Europe/London", "London"], ["Asia/Seoul", "Seoul"]].map(function (c) {
     var other = f(c[0], "EEE, MMM d") !== day ? f(c[0], "EEE") + "\u00a0" : "";
@@ -784,7 +784,7 @@ function noticeTimeLines(data) {
 function fmtWhen(d, tz) {
   var f = function (p) { return Utilities.formatDate(d, tz, p); };
   var time = f("mm") === "00" ? f("h") : f("h:mm");
-  return f("EEE, MMM d") + ", " + time + "\u00a0" + f("a").toLowerCase() + "\u00a0" + f("z");
+  return f("EEE, MMM d") + ", " + time + "\u202f" + f("a").toLowerCase() + "\u00a0" + f("z");
 }
 
 function fellowStatusMap() {
