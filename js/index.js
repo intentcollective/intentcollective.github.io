@@ -4,7 +4,7 @@
       published Debate Schedule sheet the Structure page uses. The next one
       is highlighted with a red outline. If nothing is scheduled, it shows
       the most recent past debate instead, without the highlight.
-   B) Take a side: under the next debate, Agree or Disagree. Votes go to the
+   B) Take a side: under the next debate, I agree or I disagree. Votes go to the
       Debate Schedule script (DEBATE_SCHEDULE_ENDPOINT in js/config.js). The
       split shows only after you vote, and only from five votes. The divider
       then moves to it, and only the side ahead keeps its words.
@@ -358,7 +358,7 @@ async function setupVote(card, debate) {
     const shown = !!mine && split.agree != null;
     for (const b of row.children) {
       const s = b.dataset.side;
-      const label = VOTE_SIDES[s] + (shown ? ` ${split[s]}%` : "");
+      const label = shown ? `${VOTE_SIDES[s]} ${split[s]}%` : "I " + VOTE_SIDES[s].toLowerCase();
       const behind = shown && split[s] < 50;
       b.textContent = behind ? "" : label;
       b.setAttribute("aria-label", label);
