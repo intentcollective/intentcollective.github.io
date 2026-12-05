@@ -966,16 +966,17 @@ details[open] > summary::before { transform: rotate(90deg); }
 .debate-list:has(.is-next) { margin-top: var(--s5); }
 
 /* Take a side: one row added to the next debate's red box, split in two.
+   Label size in sentence case, tight enough to read as a bar.
    It hangs below the card. Every card in the list leaves the same room
    below it, so the rows keep one height (the rules and links still line up)
    and nothing after the list is covered. Hidden once Join opens. */
-.debate-list:has(.vote-row) { --vote-h: calc(var(--fs-body) * 1.3 + 2 * 2px + 4px); }
+.debate-list:has(.vote-row) { --vote-h: calc(var(--fs-label) * 1.15 + 2 * 3px + 4px); }
 .debate-list:has(.vote-row) > .debate-card { margin-bottom: var(--vote-h); }
 .debate-list:has(.is-live) > .debate-card { margin-bottom: 0; }
 .vote-row { position: absolute; top: calc(100% + 2px); left: -2px; right: -2px; display: flex;
   border: 2px solid var(--mark); border-top: 0; background: var(--paper-raised); }
-.vote-row button { flex: 1; padding: 2px 0; border: 0; background: none; font: inherit; font-weight: 600;
-  line-height: 1.3; color: var(--mark); cursor: pointer; }
+.vote-row button { flex: 1; padding: 3px 0; border: 0; background: none; font: inherit; font-size: var(--fs-label); font-weight: 600;
+  line-height: 1.15; color: var(--mark); cursor: pointer; }
 .vote-row button + button { border-left: 2px solid var(--mark); }
 .vote-row button:hover { color: var(--ink); }  /* the word turns ink, as red text does on hover; the fill is kept for the pick */
 .vote-row .is-picked,
