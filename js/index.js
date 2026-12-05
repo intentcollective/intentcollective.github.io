@@ -6,7 +6,8 @@
       the most recent past debate instead, without the highlight.
    B) Take a side: under the next debate, Agree or Disagree. Votes go to the
       Debate Schedule script (DEBATE_SCHEDULE_ENDPOINT in js/config.js). The
-      split shows only after you vote, and only from five votes.
+      split shows only after you vote, and only from five votes. The divider
+      then moves to it, and only the side ahead keeps its words.
    C) Opens the full manifesto when the page is reached through the
       Manifesto link in the navigation (index.html#manifesto). Scrolling
       to the section is handled by js/anchors.js.
@@ -338,7 +339,7 @@ async function setupVote(card, debate) {
   if (!card || !debate || !VOTE_ENDPOINT) return;
   let split;
   try {
-    split = await (await fetch(VOTE_ENDPOINT + "?action=votes&debate=" + encodeURIComponent(debate))).json();
+    split = await (await fetch(VOTE_ENDPOINT + "?action=votes&debate=" + encodeURIComponent(debate), { cache: "no-store" })).json();
   } catch (e) { return; }
   if (split.status !== "ok") return;
 
@@ -346,13 +347,31 @@ async function setupVote(card, debate) {
   let mine = store(key);
   const row = document.createElement("div");
   row.className = "vote-row";
+  row.innerHTML = Object.keys(VOTE_SIDES).map(s => `<button type="button" data-side="${s}"></button>`).join("");
   card.appendChild(row);
+  const agree = row.firstChild;
 
+  // Once the split shows, the divider moves to it and only the side ahead
+  // keeps its words (both on a tie). The pick stays black. The first time,
+  // the divider slides from the middle.
   const render = () => {
-    row.innerHTML = Object.keys(VOTE_SIDES).map(s =>
-      `<button type="button" data-side="${s}" aria-pressed="${s === mine}"${s === mine ? ' class="is-picked"' : ""}>` +
-      VOTE_SIDES[s] + (mine && split[s] != null ? ` ${split[s]}%` : "") + "</button>"
-    ).join("");
+    const shown = !!mine && split.agree != null;
+    for (const b of row.children) {
+      const s = b.dataset.side;
+      const label = VOTE_SIDES[s] + (shown ? ` ${split[s]}%` : "");
+      const behind = shown && split[s] < 50;
+      b.textContent = behind ? "" : label;
+      b.setAttribute("aria-label", label);
+      b.setAttribute("aria-pressed", s === mine);
+      b.classList.toggle("is-picked", s === mine);
+    }
+    if (!shown) return;
+    if (!row.classList.contains("is-split")) {
+      row.classList.add("is-split");
+      agree.style.flexBasis = "50%";
+      row.offsetWidth; // starts the slide from the middle
+    }
+    agree.style.flexBasis = split.agree + "%";
   };
   render();
 

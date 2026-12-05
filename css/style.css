@@ -980,6 +980,10 @@ details[open] > summary::before { transform: rotate(90deg); }
 .vote-row button:hover { color: var(--ink); }  /* the word turns ink, as red text does on hover; the fill is kept for the pick */
 .vote-row .is-picked,
 .vote-row .is-picked:hover { background: var(--ink); color: var(--paper); cursor: default; }
+/* After the vote the divider sits at the split. The side behind keeps a
+   sliver wide enough to see and to tap. */
+.vote-row.is-split button { flex: 1 1 0; min-width: var(--s4); white-space: nowrap; }
+.vote-row.is-split button:first-child { flex: 0 1 auto; transition: flex-basis 0.6s ease; }
 .debate-card.is-live > .vote-row { display: none; }
 .debate-card .debate-when { margin-top: var(--s2); color: var(--ink); }
 .debate-card .debate-host { color: var(--ink-soft); margin-top: var(--s0); }
