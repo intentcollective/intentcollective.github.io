@@ -179,7 +179,7 @@ function parseEtWall(str) {
   return null;
 }
 
-// "Sat, Mar 6, 9 AM EST": minutes only when not on the hour, and
+// "Sat, Mar 6, 9 am EST": minutes only when not on the hour, and
 // non-breaking spaces keep the time and zone on one line.
 function fmtZone(date, tz, withZoneName) {
   const p = {};
@@ -188,7 +188,7 @@ function fmtZone(date, tz, withZoneName) {
     hour: "numeric", minute: "2-digit", hour12: true,
     timeZoneName: withZoneName ? "short" : undefined,
   }).formatToParts(date).forEach(x => { p[x.type] = x.value; });
-  const time = p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod;
+  const time = p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod.toLowerCase();
   return `${p.weekday}, ${p.month} ${p.day}, ${time}` + (withZoneName ? "\u00a0" + p.timeZoneName : "");
 }
 
@@ -288,9 +288,9 @@ function rowsToDebates(rows) {
   }).filter(d => d.subject && d.start && !isNaN(d.start.getTime()));
 }
 
-// The card's times in two lines: "Sat, Mar 6, 9 AM EST" /
-// "2 PM London · 11 PM Seoul". A city whose date differs gets its weekday
-// ("Sun 12 AM Seoul"). The second line fits a card at every width, so no
+// The card's times in two lines: "Sat, Mar 6, 9 am EST" /
+// "2 pm London · 11 pm Seoul". A city whose date differs gets its weekday
+// ("Sun 12 am Seoul"). The second line fits a card at every width, so no
 // midpoint is left at a line end. Cancelled and past debates show Eastern
 // only.
 function whenParts(date, tz) {
@@ -302,7 +302,7 @@ function whenParts(date, tz) {
   return {
     day: `${p.weekday}, ${p.month} ${p.day}`,
     weekday: p.weekday,
-    time: p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod,
+    time: p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod.toLowerCase(),
     zone: p.timeZoneName,
   };
 }
@@ -562,7 +562,7 @@ function sameDayMessage(start, d) {
   return `${day} already has a debate, hosted by ${host} Please choose another day.`;
 }
 
-// The form starts on the first free Saturday, 9 AM US Eastern, at least
+// The form starts on the first free Saturday, 9 am US Eastern, at least
 // PREFILL_DAYS ahead. A starting value only: any date can still be chosen.
 const PREFILL_DAYS = 28;
 

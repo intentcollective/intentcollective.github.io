@@ -763,14 +763,14 @@ function countQueued(dueOnly) {
   return n;
 }
 
-// The same form as the site's cards: "Sat, Mar 6, 9 AM EST" /
-// "2 PM London · 11 PM Seoul". A city on another date gets its weekday
-// ("Sun 12 AM Seoul").
+// The same form as the site's cards: "Sat, Mar 6, 9 am EST" /
+// "2 pm London · 11 pm Seoul". A city on another date gets its weekday
+// ("Sun 12 am Seoul").
 function noticeTimeLines(data) {
   var when = new Date(data.startUtc);
   if (isNaN(when.getTime())) return [data.date + " (US Eastern)"];
   var f = function (tz, p) { return Utilities.formatDate(when, tz, p); };
-  var time = function (tz) { return (f(tz, "mm") === "00" ? f(tz, "h") : f(tz, "h:mm")) + "\u00a0" + f(tz, "a"); };
+  var time = function (tz) { return (f(tz, "mm") === "00" ? f(tz, "h") : f(tz, "h:mm")) + "\u00a0" + f(tz, "a").toLowerCase(); };
   var day = f("America/New_York", "EEE, MMM d");
   var others = [["Europe/London", "London"], ["Asia/Seoul", "Seoul"]].map(function (c) {
     var other = f(c[0], "EEE, MMM d") !== day ? f(c[0], "EEE") + "\u00a0" : "";
@@ -779,12 +779,12 @@ function noticeTimeLines(data) {
   return [day + ", " + time("America/New_York") + "\u00a0" + f("America/New_York", "z"), others.join(" \u00b7 ")];
 }
 
-// "Sat, Mar 6, 9 AM EST", the same form as the site: minutes only when not
+// "Sat, Mar 6, 9 am EST", the same form as the site: minutes only when not
 // on the hour, and non-breaking spaces keep the time and zone on one line.
 function fmtWhen(d, tz) {
   var f = function (p) { return Utilities.formatDate(d, tz, p); };
   var time = f("mm") === "00" ? f("h") : f("h:mm");
-  return f("EEE, MMM d") + ", " + time + "\u00a0" + f("a") + "\u00a0" + f("z");
+  return f("EEE, MMM d") + ", " + time + "\u00a0" + f("a").toLowerCase() + "\u00a0" + f("z");
 }
 
 function fellowStatusMap() {
