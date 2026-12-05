@@ -81,7 +81,7 @@
  *   debates are never announced. The "Intent Collective" menu in the sheet
  *   has "Send debate changes now" (no waiting for the hourly run) and "Catch
  *   up notices and reminders" (queues them for upcoming debates for anyone
- *   who has not had them, e.g. after the Outbox was cleared).
+ *   who has not had them, eg after the Outbox was cleared).
  *
  * SENDING ORDER:
  *   Principal Design Fellows first, then Design Fellows, then Subscribers.

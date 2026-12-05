@@ -113,7 +113,7 @@ function slugify(str) {
 
 function stripTags(html) {
   // Insert a space at block-element boundaries first, so text that was on
-  // separate lines/paragraphs in the source (e.g. a list of terms) doesn't
+  // separate lines/paragraphs in the source (eg a list of terms) doesn't
   // collapse into one unbroken run-on word once tags are stripped. That is
   // what causes an excerpt to overflow its card instead of wrapping.
   const withBreaks = (html || "").replace(
@@ -198,7 +198,7 @@ function cleanHtml(dirty) {
         return;
       }
 
-      // Unknown tag (span, font, etc.): drop the wrapper, keep the text
+      // Unknown tag (span, font, etc): drop the wrapper, keep the text
       if (!CLEAN_ALLOWED.includes(tag)) {
         child.replaceWith(...Array.from(child.childNodes));
         return;
