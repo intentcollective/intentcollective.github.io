@@ -7,10 +7,12 @@
    TYPE      Five sizes for text, two for display.
              label 13   uppercase controls, nav, notes, meta
              body  16   all running text, cards, lists, form fields
-             large 18   hero statement, page intros, pillar names, long posts
-             title 20   card and column headings
+             large 18   pillar names, company names, long posts
+             title 20   card and column headings, each page's intro
              display    page titles and the manifesto quote
              hero       the homepage headline
+
+   WEIGHT    Two only: regular 400 and semibold 600.
 
    EMPHASIS  Three levels, each with one job.
              plain      ink text
@@ -410,8 +412,8 @@ b, strong { font-weight: 600; }
 .jump-links a,
 .site-footer a { display: inline-block; line-height: var(--s3); }   /* 24px targets */
 
-/* The one action in the footer: red and bold like every other link
-   that goes somewhere, kept on one line. */
+/* The one action in the footer: red and semibold like every other link
+   that goes somewhere, ending in the triangle, kept on one line. */
 .site-footer a.footer-link { color: var(--mark); font-weight: 600; white-space: nowrap; }
 .site-footer a.footer-link:hover { text-decoration: underline; }
 /* On phones the link takes its own line rather than leaving the
@@ -635,8 +637,8 @@ em em, .footnote em { font-style: normal; }
 
 /* ---------- 9. links, buttons, toggles ---------- */
 
-/* Action = brick red. A standalone action is set as a label: ">" goes
-   somewhere, the triangle opens in place. A link inside a sentence keeps
+/* Action = brick red. A standalone action is set as a label and ends in a
+   triangle: pointing right it goes somewhere, pointing down it opens in place. A link inside a sentence keeps
    the sentence's case and is underlined on hover. */
 .text-link { color: var(--mark); font-weight: 600; }
 .text-link:hover { text-decoration: underline; }
