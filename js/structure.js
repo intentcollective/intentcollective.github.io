@@ -672,7 +672,7 @@ function initForms() {
     const status = $("f-status");
     const btn = $("f-submit");
 
-    const fellowship = $("f-level").value;
+    const fellowship = "Design Fellow";   // Principals are recommended, then added by the administrator
     const firstName = $("f-first").value.trim();
     const lastName = $("f-last").value.trim();
     const email = $("f-email").value.trim();
@@ -681,8 +681,8 @@ function initForms() {
     const recommendedBy = $("f-recommender").value.trim();
     const password = $("f-password").value;
 
-    if (!fellowship || !firstName || !lastName || !email) {
-      setStatus(status, "Fellowship, first name, last name, and email are required.", "error"); return;
+    if (!firstName || !lastName || !email) {
+      setStatus(status, "First name, last name, and email are required.", "error"); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       setStatus(status, "Enter a valid email address.", "error"); return;
@@ -714,7 +714,6 @@ function initForms() {
         setStatus(status, data.message || "Something went wrong. Try again.", "error");
       } else {
         ["f-first", "f-last", "f-email", "f-email2", "f-linkedin", "f-recommender", "f-password"].forEach(id => { $(id).value = ""; });
-        $("f-level").value = "";
         setStatus(status, "Registered: " + firstName + " " + lastName + ".", "ok");
       }
     } catch (err) {

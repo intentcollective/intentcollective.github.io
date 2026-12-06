@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261205b">
+<link rel="stylesheet" href="/css/style.css?v=20261205d">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -112,13 +112,14 @@
     display: grid; grid-template-columns: calc(3 * var(--col) + 2 * var(--gutter)) minmax(0, 1fr); gap: 16px var(--gutter); align-items: center;
     padding: 16px 0; border-bottom: 1px solid var(--rule);
   }
-  .disclosure { font-weight: 700; color: var(--mark); display: inline-flex; align-items: center; gap: 8px; }
+  .disclosure { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; color: var(--mark); display: inline-flex; align-items: center; gap: 8px; }
   .disclosure::before {
     content: ""; width: 0; height: 0; border-left: 7px solid var(--mark);
     border-top: 5px solid transparent; border-bottom: 5px solid transparent;
   }
-  .link { color: var(--mark); font-weight: 700; white-space: nowrap; text-decoration: none; }
+  .link { color: var(--mark); font-weight: 600; white-space: nowrap; text-decoration: none; }
   a.link:hover { text-decoration: underline; }
+  .marks .link { font-size: var(--fs-label); text-transform: uppercase; }
   li a.link { white-space: normal; }   /* long source titles may wrap on phones */
   .btn {
     display: inline-block; background: var(--mark); color: var(--paper); padding: 4px 8px;
@@ -277,18 +278,19 @@
 <h2>Action vocabulary</h2>
 <p>Four marks, each meaning one thing. A reader should know what will happen before&nbsp;clicking.</p>
     <div class="marks">
-      <div class="mark-row"><div><span class="disclosure">Read the full manifesto</span></div><p>Disclosure</p></div>
-      <div class="mark-row"><div><span class="link">Read the proposition&nbsp;&gt;</span></div><p>Link&nbsp;that&nbsp;goes&nbsp;elsewhere</p></div>
+      <div class="mark-row"><div><span class="disclosure">Read the full manifesto</span></div><p>Opens&nbsp;in&nbsp;place</p></div>
+      <div class="mark-row"><div><span class="link">Read the proposition&nbsp;&gt;</span></div><p>Goes&nbsp;somewhere</p></div>
       <div class="mark-row"><div><span class="btn">Join online</span></div><p>The&nbsp;one&nbsp;primary&nbsp;action</p></div>
       <div class="mark-row"><div><span class="outline">Next debate</span></div><p>Highlight,&nbsp;2px</p></div>
       <div class="mark-row"><div><span class="outline live">Live debate</span></div><p>While&nbsp;Join&nbsp;is&nbsp;open,&nbsp;6px</p></div>
     </div>
 <ul>
-<li><strong>Solid rotating triangle, a disclosure.</strong> It opens or closes in place, such as &ldquo;Read the full manifesto&rdquo; or &ldquo;Post in the Discourse&rdquo;, and turns as the panel&nbsp;opens.</li>
-<li><strong>Trailing &ldquo;&gt;&rdquo;, a link that goes elsewhere.</strong> It is red and bold and never wraps across lines. When two sit side by side in running text, a midpoint separates them so they never read as a breadcrumb path. Links to other sites open in a new&nbsp;tab.</li>
+<li><strong>Red label, a standalone action.</strong> Every action on its own line is set as a label, in red caps at the label size, and turns ink on hover. A link inside a sentence keeps the sentence&rsquo;s case. One action keeps one phrase and one mark wherever it is&nbsp;offered.</li>
+<li><strong>Solid triangle, opens in place.</strong> It leads the label, as in &ldquo;Read the full manifesto&rdquo; or &ldquo;Post in the Discourse&rdquo;, and turns as the panel opens. Offered elsewhere on the same page, it takes the reader to the panel, already&nbsp;open.</li>
+<li><strong>Trailing &ldquo;&gt;&rdquo;, goes somewhere.</strong> Another page, a sheet, or another site, as in &ldquo;Read the proposition&nbsp;&gt;&rdquo;. It never wraps across lines. When two sit side by side, a midpoint separates them so they never read as a breadcrumb path. Links to other sites open in a new&nbsp;tab.</li>
 <li><strong>Filled red button, the one primary action.</strong> There is one per view, &ldquo;Get debate notices by email&rdquo; in the hero and &ldquo;Join online&rdquo; when a debate is live. Inner padding is 5px 10px, set&nbsp;tight.</li>
 <li><strong>Red outline, 2px, a highlight.</strong> The weight of the section rule. It is reserved for the next debate&nbsp;card.</li>
-<li><strong>Take a side.</strong> The next debate&rsquo;s box gains one row, split in two, Agree and Disagree. The side you take fills in ink. The split appears only after you vote, and only from five votes, so a few votes never show who voted what. The row hangs below the card, so the rules and links still line up across the row, and it leaves once Join&nbsp;opens.</li>
+<li><strong>Take a side.</strong> The next debate&rsquo;s box gains one thin row, split in two, &ldquo;I agree&rdquo; and &ldquo;I disagree&rdquo;, set at the label size in sentence case. The side you take fills in ink. After you vote, and only from five votes, the divider slides to the split, and only the side ahead keeps its words, as in &ldquo;Agree&nbsp;62%&rdquo;. A few votes never show who voted what. The row hangs below the card, so the rules and links still line up across the row, and it leaves once Join&nbsp;opens.</li>
 </ul>
   </section>
   <section>

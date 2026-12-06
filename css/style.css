@@ -227,6 +227,8 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .jump-links,
 .back-link,
 .cal-line a,
+.debate-links > a,
+.card-link-row a,
 .debate-past summary,
 .manifesto-more summary {
   font-size: var(--fs-label);
@@ -632,15 +634,11 @@ em em, .footnote em { font-style: normal; }
 
 /* ---------- 9. links, buttons, toggles ---------- */
 
-/* Action = brick red. Standalone links and controls are semibold; links
-   inside a sentence are underlined. */
-.text-link,
-.debate-links a,
-.card-link a { color: var(--mark); font-weight: 600; }
-
-.text-link:hover,
-.debate-links a:hover,
-.card-link a:hover { text-decoration: underline; }
+/* Action = brick red. A standalone action is set as a label: ">" goes
+   somewhere, the triangle opens in place. A link inside a sentence keeps
+   the sentence's case and is underlined on hover. */
+.text-link { color: var(--mark); font-weight: 600; }
+.text-link:hover { text-decoration: underline; }
 
 .apply-note a,
 .post-body a,
@@ -649,12 +647,18 @@ em em, .footnote em { font-style: normal; }
 /* Label-style controls: jump links, toggles, back link, summaries */
 .jump-links a,
 .compose-toggle,
+.debate-links > a,
+.debate-card .cal-line a,
+.card-link-row a,
 .back-link,
 .debate-past summary,
 .manifesto-more summary { color: var(--mark); cursor: pointer; }
 
 .jump-links a:hover,
 .compose-toggle:hover,
+.debate-links > a:hover,
+.debate-card .cal-line a:hover,
+.card-link-row a:hover,
 .back-link:hover,
 .debate-past summary:hover,
 .manifesto-more summary:hover { color: var(--ink); }
