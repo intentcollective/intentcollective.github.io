@@ -144,6 +144,7 @@ body {
   font-family: var(--font);
   font-feature-settings: "ss01" 1;
   font-kerning: normal;          /* the foundry's kerning, at every size */
+  font-variant-ligatures: none;  /* no joined letters, and none of the font's word-to-icon ligatures */
   font-size: var(--fs-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
