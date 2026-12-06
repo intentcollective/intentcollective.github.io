@@ -59,7 +59,9 @@ typeset(document);
 
 /* Quotes. An opening quote follows the start of the text, a space, an opening
    bracket, a dash, or another opening quote. Every other quote closes, which
-   also makes the apostrophe. An apostrophe before a decade (’90s) is kept. */
+   also makes the apostrophe. An apostrophe before a decade (’90s) is kept.
+   A quote right after a digit stays straight and serves as a prime (6' 2"),
+   since DM Sans has none, unless a letter follows (1990’s). */
 var QUOTE_SKIP = /(\[(?:img|video):[^\]]*\]|https?:\/\/\S+)/;
 var QUOTE_OPEN = "(^|[\\s([{\u2013\u2014\u201C\u2018])";
 
@@ -70,9 +72,9 @@ function smartQuotes(text, before) {
       part = (prev + part)
         .replace(/\.\.\./g, "\u2026")
         .replace(new RegExp(QUOTE_OPEN + '"', "g"), "$1\u201C")
-        .replace(/"/g, "\u201D")
+        .replace(/(?<!\d)"/g, "\u201D")
         .replace(new RegExp(QUOTE_OPEN + "'(?!\\d\\ds)", "g"), "$1\u2018")
-        .replace(/'/g, "\u2019")
+        .replace(/(?<!\d)'|'(?=\p{L})/gu, "\u2019")
         .slice(prev.length);
     }
     prev = part.slice(-1) || prev;
