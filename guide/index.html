@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261205o">
+<link rel="stylesheet" href="/css/style.css?v=20261205q">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -29,7 +29,7 @@
   @media (max-width: 374px) { :root { --margin: 16px; } }
   .eyebrow {
     font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.04em; color: var(--mark); margin: 0 0 16px;
+    letter-spacing: var(--caps-track); color: var(--mark); margin: 0 0 16px;
   }
   h1 {
     font-size: var(--fs-display); line-height: 1.15; font-weight: 600;
@@ -42,7 +42,7 @@
     font-size: var(--fs-title); line-height: 1.25; font-weight: 600;
     margin: 0 0 16px; text-wrap: balance;
   }
-  h3 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 24px 0 8px; }
+  h3 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--ink); margin: 24px 0 8px; }
   p, li { max-width: var(--measure); text-wrap: pretty; }
   p { margin: 0 0 16px; }
   ul, ol { margin: 0 0 16px; padding-left: 0; list-style: none; }
@@ -61,7 +61,7 @@
   .agenda { display: grid; gap: 0; margin: 16px 0; }
   /* The three parts read as one hour, so the rows sit at body leading. */
   .agenda .row { display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); align-items: baseline; padding: 4px 0; }
-  .agenda .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
+  .agenda .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--sage); }
   .agenda p { margin: 0; max-width: var(--measure); }
   /* The opening is read aloud, so it sits in a plain card that is easy to find. */
   .opening { background: var(--paper-raised); border: 1px solid var(--rule); padding: 15px; margin: 16px 0; max-width: var(--measure); }
@@ -74,9 +74,12 @@
   /* A standalone action is set as a label, in red. ">" goes somewhere, the
      triangle (.compose-toggle) opens in place. A link inside a sentence
      (.inline) keeps the sentence's case and size. */
-  .link { color: var(--mark); font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; white-space: nowrap; text-decoration: none; }
+  .link { color: var(--mark); font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); white-space: nowrap; text-decoration: none; }
   .link.inline { font-size: inherit; text-transform: none; }
   a.link:hover { color: var(--ink); }
+  /* Actions side by side, separated by space alone, as on the cards. */
+  .article :is(a.link, a.compose-toggle) { display: inline-block; }
+  .article :is(a.link, a.compose-toggle):has(+ :is(a.link, a.compose-toggle)) { margin-right: calc(var(--s0) * 3); }
   a.link.inline:hover { color: var(--mark); text-decoration: underline; }
   @media (max-width: 640px) { .agenda .row { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0 0; } }
 
@@ -124,8 +127,8 @@
   <section>
 <h2>Your role</h2>
 <ul>
-<li>Lead a pillar and host a debate every three to four months. You keep the role by&nbsp;hosting.<br><a class="link" href="/structure.html#pillars">Pillars<span class="go" aria-hidden="true"></span></a>&nbsp;&middot; <a class="compose-toggle" href="#schedule">Schedule a debate</a></li>
-<li>Join other debates when you can, read each other&rsquo;s posts, and add your own. That is where the next debates&nbsp;begin.<br><a class="compose-toggle" href="#post">Post in the Discourse</a>&nbsp;&middot; <a class="compose-toggle" href="#zeitgeist">Share a link in the Zeitgeist</a></li>
+<li>Lead a pillar and host a debate every three to four months. You keep the role by&nbsp;hosting.<br><a class="link" href="/structure.html#pillars">Pillars<span class="go" aria-hidden="true"></span></a><a class="compose-toggle" href="#schedule">Schedule a debate</a></li>
+<li>Join other debates when you can, read each other&rsquo;s posts, and add your own. That is where the next debates&nbsp;begin.<br><a class="compose-toggle" href="#post">Post in the Discourse</a><a class="compose-toggle" href="#zeitgeist">Share a link in the Zeitgeist</a></li>
 <li>When you step back, recommend your&nbsp;successor.</li>
 </ul>
   </section>
@@ -243,7 +246,7 @@ Zoom or another platform is fine if it runs a full hour with a waiting room. Zoo
 
   <section id="post">
 <h2>Post in the Discourse</h2>
-<p>Post ideas worth debating. A post can become the proposition for a future debate, but it does not have to. Posts cannot be edited on the site, so make corrections in the sheet. <a class="link" href="/discourse.html">Read the Discourse<span class="go" aria-hidden="true"></span></a>&nbsp;&middot; <a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18iMENNfVjxmq6N_XQ1l2bf_UqOXvvqUdVeBfdLCwD3o/edit">Discourse sheet<span class="go" aria-hidden="true"></span></a></p>
+<p>Post ideas worth debating. A post can become the proposition for a future debate, but it does not have to. Posts cannot be edited on the site, so make corrections in the sheet. <a class="link" href="/discourse.html">Read the Discourse<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18iMENNfVjxmq6N_XQ1l2bf_UqOXvvqUdVeBfdLCwD3o/edit">Discourse sheet<span class="go" aria-hidden="true"></span></a></p>
     <button type="button" id="dc-toggle" class="compose-toggle" aria-expanded="false">Post in the Discourse</button>
     <div id="dc-composer" class="composer hidden">
       <div class="field">
@@ -277,7 +280,7 @@ Zoom or another platform is fine if it runs a full hour with a waiting room. Zoo
 
   <section id="zeitgeist">
 <h2>Share in the Zeitgeist</h2>
-<p>Share a link to news or ideas worth debating. Links cannot be edited on the site, so make corrections in the sheet. <a class="link" href="/zeitgeist.html">Read the Zeitgeist<span class="go" aria-hidden="true"></span></a>&nbsp;&middot; <a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1dtq-5oK2_gNUTHsSx0iRr6bHLr1VCt1_n54Q8HMh3Go/edit">Zeitgeist sheet<span class="go" aria-hidden="true"></span></a></p>
+<p>Share a link to news or ideas worth debating. Links cannot be edited on the site, so make corrections in the sheet. <a class="link" href="/zeitgeist.html">Read the Zeitgeist<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1dtq-5oK2_gNUTHsSx0iRr6bHLr1VCt1_n54Q8HMh3Go/edit">Zeitgeist sheet<span class="go" aria-hidden="true"></span></a></p>
     <button type="button" id="zg-toggle" class="compose-toggle" aria-expanded="false">Share a link in the Zeitgeist</button>
     <div id="zg-composer" class="composer hidden">
       <div class="field">
@@ -352,7 +355,7 @@ Zoom or another platform is fine if it runs a full hour with a waiting room. Zoo
 <h2>Shared sheets and password</h2>
 <p>Your own Google account will be added as an editor. The sheets open only for added&nbsp;accounts.</p>
 <p>The posting password for every form is in the &ldquo;Password&rdquo; tab of the Debate Schedule sheet. Never share&nbsp;it.</p>
-<p><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1qurym1SkWPI0_CUCNIISxIXd4Pdf2Dz-KbMpYVQDiYs/edit">Debate Schedule<span class="go" aria-hidden="true"></span></a>&nbsp;&middot; <a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18iMENNfVjxmq6N_XQ1l2bf_UqOXvvqUdVeBfdLCwD3o/edit">Discourse<span class="go" aria-hidden="true"></span></a>&nbsp;&middot; <a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1dtq-5oK2_gNUTHsSx0iRr6bHLr1VCt1_n54Q8HMh3Go/edit">Zeitgeist<span class="go" aria-hidden="true"></span></a></p>
+<p><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1qurym1SkWPI0_CUCNIISxIXd4Pdf2Dz-KbMpYVQDiYs/edit">Debate Schedule<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18iMENNfVjxmq6N_XQ1l2bf_UqOXvvqUdVeBfdLCwD3o/edit">Discourse<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1dtq-5oK2_gNUTHsSx0iRr6bHLr1VCt1_n54Q8HMh3Go/edit">Zeitgeist<span class="go" aria-hidden="true"></span></a></p>
   </section>
 
   <section>

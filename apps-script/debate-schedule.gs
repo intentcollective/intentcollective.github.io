@@ -1280,9 +1280,10 @@ function getWebAppUrl() {
 }
 
 // The site's type, set inline for email. Two weights only, 400 and 600, and
-// the site's sizes: label 12 in caps, text 16 on 1.6, title 20 on 1.12.
+// the site's sizes: label 12 in caps tracked 0.04em, text 16 on 1.6, title 20
+// on 1.12.
 var EM_FONT = "'DM Sans',Helvetica,Arial,sans-serif";
-var S_LABEL = "font-family:" + EM_FONT + ";font-size:12px;line-height:1.6;font-weight:600;text-transform:uppercase;";
+var S_LABEL = "font-family:" + EM_FONT + ";font-size:12px;line-height:1.6;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;";
 var S_TEXT = "font-family:" + EM_FONT + ";font-size:16px;line-height:1.6;";
 var S_TITLE = "font-family:" + EM_FONT + ";font-size:20px;line-height:1.12;font-weight:600;letter-spacing:-0.015em;";
 var S_NOTE = "font-family:" + EM_FONT + ";font-size:12px;line-height:1.6;color:" + C_SOFT + ";";
@@ -1301,9 +1302,11 @@ function goLink(url, label) {
     esc(label) + goGlyph(C_MARK) + '</a>';
 }
 
-var MIDPOINT = '<span style="color:' + C_SOFT + ';"> &middot; </span>';
+// Actions side by side are separated by 12px of space, as on the site. An
+// email app that ignores the width still shows a word space.
+var LINK_GAP = '<span style="display:inline-block;width:12px;">&nbsp;</span>';
 
-// The shared look: paper background, wordmark on top, a red // label //, a
+// The shared look: paper background, wordmark on top, a // label // in ink, a
 // thin-bordered box (like the debate cards on the site), small footer.
 function emailShell(label, boxHtml, belowHtml, footerHtml, hasLogo) {
   var font = EM_FONT;
@@ -1316,7 +1319,7 @@ function emailShell(label, boxHtml, belowHtml, footerHtml, hasLogo) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + C_PAPER + ';"><tr><td align="center" style="padding:32px 16px;">' +
     '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;font-family:' + font + ';color:' + C_INK + ';">' +
     '<tr><td style="padding:0 0 24px 0;">' + mark + '</td></tr>' +
-    '<tr><td style="padding:0 0 8px 0;' + S_LABEL + 'color:' + C_MARK + ';">// ' + esc(label) + ' //</td></tr>' +
+    '<tr><td style="padding:0 0 8px 0;' + S_LABEL + 'color:' + C_INK + ';">// ' + esc(label) + ' //</td></tr>' +
     '<tr><td style="background:' + C_RAISED + ';border:1px solid ' + C_LINE + ';padding:24px;font-family:' + font + ';">' + boxHtml + '</td></tr>' +
     '<tr><td style="padding:24px 0 0 0;' + S_TEXT + 'color:' + C_SOFT + ';">' + belowHtml + '</td></tr>' +
     '<tr><td style="padding:24px 0 0 0;' + S_NOTE + 'font-style:italic;">' + footerHtml + '</td></tr>' +
@@ -1435,7 +1438,7 @@ function buildIcsBlob(data, cancel) {
 // file from this script, the same file that is attached.
 function calendarBlockHtml(gcal, ics) {
   var line = gcal && ics
-    ? goLink(gcal, "Google") + MIDPOINT + goLink(ics, "Apple") + MIDPOINT + goLink(ics, "Outlook")
+    ? goLink(gcal, "Google") + LINK_GAP + goLink(ics, "Apple") + LINK_GAP + goLink(ics, "Outlook")
     : 'Open the attached file';
   return '<div style="border-top:1px dashed ' + C_LINE + ';margin:16px 0 0 0;padding:12px 0 0 0;' + S_NOTE + '">' +
     'Add to calendar<br>' + line + '</div>';
@@ -1446,8 +1449,8 @@ function calendarBlockHtml(gcal, ics) {
 function subscribeLineHtml(top) {
   if (!CAL_SUBSCRIBE_GOOGLE) return '';
   return '<div style="margin:' + (top || 0) + 'px 0 0 0;">Subscribe to the <span style="color:' + C_INK + ';font-weight:600;">full debate calendar</span><br>' +
-    '<span style="' + S_NOTE + 'white-space:nowrap;">' + goLink(CAL_SUBSCRIBE_GOOGLE, "Google") + MIDPOINT +
-    goLink(CAL_SUBSCRIBE_ICAL, "Apple") + MIDPOINT + goLink(CAL_SUBSCRIBE_ICAL, "Outlook") + '</span></div>';
+    '<span style="' + S_NOTE + 'white-space:nowrap;">' + goLink(CAL_SUBSCRIBE_GOOGLE, "Google") + LINK_GAP +
+    goLink(CAL_SUBSCRIBE_ICAL, "Apple") + LINK_GAP + goLink(CAL_SUBSCRIBE_ICAL, "Outlook") + '</span></div>';
 }
 
 function subscribeLineText() {
@@ -1856,7 +1859,7 @@ function messagePage(o) {
     '<base target="_top">' +
     '<div style="font-family:' + EM_FONT + ';background:' + C_PAPER + ';color:' + C_INK + ';padding:48px 24px;min-height:100vh;box-sizing:border-box;">' +
     '<div style="max-width:520px;margin:0 auto;">' +
-    '<div style="' + S_LABEL + 'color:' + C_MARK + ';margin:0 0 8px 0;">// Intent Collective //</div>' +
+    '<div style="' + S_LABEL + 'color:' + C_INK + ';margin:0 0 8px 0;">// Intent Collective //</div>' +
     '<div style="background:' + C_RAISED + ';border:1px solid ' + C_LINE + ';padding:24px;">' +
     '<div style="' + S_TITLE + 'margin:0 0 8px 0;">' + esc(o.title) + '</div>' +
     '<div style="' + S_TEXT + 'color:' + C_SOFT + ';">' + esc(o.message) + '</div>' +

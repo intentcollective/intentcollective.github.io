@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261205o">
+<link rel="stylesheet" href="/css/style.css?v=20261205q">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -28,7 +28,7 @@
   @media (max-width: 374px) { :root { --margin: 16px; } }
   .eyebrow {
     font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.04em; color: var(--mark); margin: 0 0 16px;
+    letter-spacing: var(--caps-track); color: var(--mark); margin: 0 0 16px;
   }
   h1 {
     font-size: var(--fs-display); line-height: 1.15; font-weight: 600;
@@ -53,7 +53,7 @@
     font-size: var(--fs-title); line-height: 1.25; font-weight: 600;
     margin: 0 0 16px; text-wrap: balance;
   }
-  h3 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 24px 0 8px; }
+  h3 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--ink); margin: 24px 0 8px; }
   p, li { max-width: var(--measure); text-wrap: pretty; }
   p { margin: 0 0 16px; }
   ul, ol { margin: 0 0 16px; padding-left: 0; list-style: none; }
@@ -94,9 +94,9 @@
     display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 16px var(--gutter);
     align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule);
   }
-  .spec .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
+  .spec .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--sage); }
   .spec .tag span { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; }
-  .s-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .s-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); }
   .s-body { font-size: 16px; }
   .s-large { font-size: 18px; }
   .s-title { font-size: 20px; font-weight: 600; }
@@ -114,11 +114,11 @@
   }
   .link { color: var(--mark); font-weight: 600; white-space: nowrap; text-decoration: none; }
   a.link:hover { text-decoration: underline; }
-  .marks .link { font-size: var(--fs-label); text-transform: uppercase; }
+  .marks .link { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: var(--caps-track); }
   li a.link { white-space: normal; }   /* long source titles may wrap on phones */
   .btn {
     display: inline-block; background: var(--mark); color: var(--paper); padding: 4px 8px;
-    font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; line-height: 1.15;
+    font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); line-height: 1.15;
   }
   .outline { display: inline-block; border: 2px solid var(--mark); background: var(--raised); padding: 6px 14px; /* 2px border + padding = 8 by 16 */ font-size: var(--fs-label); font-weight: 600; }
   .outline.live { border-width: 6px; padding: 2px 10px; }
@@ -250,7 +250,7 @@
 <p>The wordmark in the header spans the first two grid columns, so its size follows the grid, up to 32px tall. At the foot of the manifesto it is 28px tall. The logo mark spans two columns, and from 1280px it stands as tall as the three-line&nbsp;headline.</p>
 <p>Two weights only, regular 400 and semibold 600. DM Sans bold reads almost as extra bold, so semibold carries every heading, emphasis, and&nbsp;action.</p>
 <p>Line spacing follows the role. Running text sets at 16 on 25.6, a line height of 1.6, and so do lists and notes. Pillar and company names set at 1.4, and headings set tight at&nbsp;1.12.</p>
-<p>Capitals and small labels get a little added tracking. Lowercase is never letterspaced. Kerning and standard ligatures such as fi and fl are always&nbsp;on.</p>
+<p>Everything set in all caps is tracked by 0.04em, about half a pixel at 12px, on the site and in the emails alike. Capitals set solid crowd one another, because their shapes were drawn to sit beside lowercase. Lowercase is never letterspaced. Kerning and standard ligatures such as fi and fl are always&nbsp;on.</p>
 <p>Figures are proportional lining figures, the set DM Sans offers. They sit at cap height and suit dates and times in running&nbsp;text.</p>
   </section>
   <section>
@@ -282,7 +282,7 @@
     </div>
 <ul>
 <li><strong>Red label, a standalone action.</strong> Every action on its own line is set as a label, in red caps at the label size, and turns ink on hover. A link inside a sentence keeps the sentence&rsquo;s case. One action keeps one phrase and one mark wherever it is&nbsp;offered.</li>
-<li><strong>One solid triangle, two directions.</strong> An equilateral triangle, half an em on each side, ends the label and is centered on the capitals. Pointing right, it goes somewhere, to another page, a sheet, or another site, as in &ldquo;Read the proposition&rdquo;. Pointing down, it opens in place, as in &ldquo;Read the full manifesto&rdquo;, and points up once open. Offered elsewhere on the same page, the down triangle takes the reader to the panel, already open. Both directions are the same shape, so they carry the same weight. A label never wraps across lines, and when two sit side by side, a midpoint separates them. Links to other sites open in a new&nbsp;tab.</li>
+<li><strong>One solid triangle, two directions.</strong> An equilateral triangle, half an em on each side, ends the label and is centered on the capitals. Pointing right, it goes somewhere, to another page, a sheet, or another site, as in &ldquo;Read the proposition&rdquo;. Pointing down, it opens in place, as in &ldquo;Read the full manifesto&rdquo;, and points up once open. Offered elsewhere on the same page, the down triangle takes the reader to the panel, already open. Both directions are the same shape, so they carry the same weight. A label never wraps across lines. When two sit side by side, 12px of space separates them, with no midpoint, because each triangle already closes its&nbsp;label. Links to other sites open in a new&nbsp;tab.</li>
 <li><strong>Filled red button, the one primary action.</strong> There is one per view, &ldquo;Get debate notices by email&rdquo; in the hero and &ldquo;Join online&rdquo; when a debate is live. Inner padding is 4px 8px, set tight. On hover it turns ink, as red text&nbsp;does.</li>
 <li><strong>Red outline, 2px, a highlight.</strong> The weight of the section rule. It is reserved for the next debate&nbsp;card.</li>
 <li><strong>Take a side.</strong> The next debate&rsquo;s box gains one thin row, split in two, &ldquo;I agree&rdquo; and &ldquo;I disagree&rdquo;, set at the label size in sentence case. The side you take fills in ink. After you vote, and only from five votes, the divider slides to the split, and only the side ahead keeps its words, as in &ldquo;Agree&nbsp;62%&rdquo;. A few votes never show who voted what. The row hangs below the card, so the rules and links still line up across the row, and it leaves once Join&nbsp;opens.</li>
@@ -340,10 +340,10 @@
 <li><strong>Plain, short, declarative sentences</strong> on public surfaces. The abstract vocabulary of the manifesto and Structure stays, lower on the page, where it shows the depth of the&nbsp;brand.</li>
 <li><strong>No em dashes, and no colons or semicolons in the middle of a sentence.</strong> Commas and full stops carry the&nbsp;rhythm.</li>
 <li><strong>INTENT COLLECTIVE in caps</strong> uses its own brand style, never a larger&nbsp;size.</li>
-<li><strong>Verbs over descriptions</strong> for actions, such as &ldquo;Subscribe to the debate calendar&rdquo;, &ldquo;Join online&rdquo;, and &ldquo;Get debate notices by&nbsp;email&rdquo;.</li>
+<li><strong>Verbs over descriptions</strong> for actions, such as &ldquo;Subscribe to the full debate calendar&rdquo;, &ldquo;Join online&rdquo;, and &ldquo;Get debate notices by&nbsp;email&rdquo;.</li>
 <li><strong>Plain type for credentials.</strong> Company names run A to Z, ending in &ldquo;and more&rdquo;, with the note that they are individual experience, not&nbsp;endorsement.</li>
 <li><strong>Footnote marks</strong> are traditional symbols, such as the dagger (&dagger;) for the image&nbsp;credit.</li>
-<li><strong>Lists use the midpoint (&#183;), never the bullet (&#8226;).</strong> The midpoint is quieter and more refined. It does its job without raising its voice. Each midpoint is hung optically. The point halfway between the midpoint and the first letter sits on the text edge, so the text is set in a little and the midpoint hangs out by the same amount. The turnover lines align with the first letter, not with the midpoint, so the eye returns to the same place on every line. The same midpoint separates links that sit side by&nbsp;side.</li>
+<li><strong>Lists use the midpoint (&#183;), never the bullet (&#8226;).</strong> The midpoint is quieter and more refined. It does its job without raising its voice. Each midpoint is hung optically. The point halfway between the midpoint and the first letter sits on the text edge, so the text is set in a little and the midpoint hangs out by the same amount. The turnover lines align with the first letter, not with the midpoint, so the eye returns to the same place on every line.</li>
 <li><strong>Numbers hang in the margin too.</strong> Numbered lists are set as a hanging indent with right-aligned numerals and a fixed separator. Each number ends one word space before the text, so 1 and 10 sit the same distance from their words. Numerals are set in regular weight and soft ink, with no period, because they mark order, not&nbsp;emphasis.</li>
 <li><strong>We use the serial comma, also called the Oxford comma.</strong> In a list of three or more, a comma comes before the final &#8220;and&#8221; or &#8220;or&#8221;, as in &#8220;type, color, and space&#8221;. Every item stands equal, and no reader has to guess where one ends and the next&nbsp;begins.</li>
 <li><strong>Typographer&rsquo;s quotes and apostrophes</strong>, curly and facing the text (&#8216; &#8217; &#8220; &#8221;). Straight quotes are never used. Primes appear only for measurements, and an ellipsis is one character (&#8230;), never three periods. A script sets both as each post, link, and debate is published, so straight quotes never reach the page, and web addresses are left as they&nbsp;are.</li>
@@ -361,7 +361,7 @@
 <h2>Accessibility</h2>
 <p>Readability is for everyone, so the system is held to the Web Content Accessibility Guidelines (WCAG 2.2) at level&nbsp;AA.</p>
 <ul>
-<li><strong>Contrast is measured, not judged by eye.</strong> Small text needs at least 4.5 to 1 against its ground. Ink on paper is 12.6 to 1 and soft ink is 6.0 to 1. Red, the color of every action, is 4.5 to 1 on paper and 4.9 to 1 on raised paper. It passes with no margin, so it is never lightened or set on a darker ground. Sage is 4.3 to 1 on paper and 4.7 to 1 on raised paper, so it is used only inside&nbsp;cards.</li>
+<li><strong>Contrast is measured, not judged by eye.</strong> Small text needs at least 4.5 to 1 against its ground. Ink on paper is 12.6 to 1 and soft ink is 6.0 to 1. Red, the color of every action, is 4.5 to 1 on paper and 4.9 to 1 on raised paper. It passes with no margin, so it is never lightened or set on a darker ground. Sage is 4.7 to 1 on paper and 5.1 to 1 on raised&nbsp;paper.</li>
 <li><strong>Color is never the only signal.</strong> A link is also semibold or carries its&nbsp;triangle. The next debate is marked by its outline and its position, and a live debate by its Join&nbsp;button.</li>
 <li><strong>Every control can be reached and seen by keyboard.</strong> Links, buttons, and fields show a 2px red outline when focused. A skip link, hidden until it is reached, leads past the navigation to the&nbsp;content.</li>
 <li><strong>Targets are at least 24px tall.</strong> Buttons, navigation, and jump links meet that size, which is one step of the spacing system. Links inside running text follow the&nbsp;line.</li>

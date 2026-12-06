@@ -94,6 +94,7 @@
   --s7: 96px;
   --margin: var(--s4);           /* page margin: 32px, half on the smallest phones */
   --btn-pad: 4px 8px;            /* inner space of every filled button */
+  --caps-track: 0.04em;          /* all caps set a little open, never solid */
 
   /* layout: the grid. 12 columns of 84px with 12px gutters make the
      1140px text column. Columns hold elements, gutters only space them.
@@ -182,6 +183,7 @@ a { color: inherit; text-decoration: none; }
   font-size: var(--fs-label);
   font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: var(--caps-track);
 }
 .skip-link:focus { transform: none; }
 img { max-width: 100%; display: block; }
@@ -221,7 +223,7 @@ b, strong { font-weight: 600; }
 
 /* ---------- 3. type roles ---------- */
 
-/* Label: uppercase, small, one weight. Used by every control and tag. */
+/* Label: uppercase, small, one weight, tracked. Used by every control and tag. */
 .site-nav,
 .site-footer,
 .mark-label,
@@ -240,6 +242,7 @@ b, strong { font-weight: 600; }
   font-size: var(--fs-label);
   font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: var(--caps-track);
 }
 
 /* Note: small, not uppercase. */
@@ -487,8 +490,15 @@ em em, .footnote em { font-style: normal; }
 /* Same pattern as the card's "Add to calendar": a soft label over red label links. */
 .cal-subscribe { margin: var(--s2) 0 0; color: var(--ink-soft); }
 .cal-subscribe .ink { color: var(--ink); font-weight: 600; }   /* names what the links subscribe to */
-.cal-subscribe .link-set { font-size: var(--fs-label); }   /* midpoint spacing as on the card */
-.link-set { white-space: nowrap; }   /* links and their midpoints stay together */
+.cal-subscribe .link-set { font-size: var(--fs-label); }
+.link-set { white-space: nowrap; }   /* the links stay together on one line */
+
+/* Actions side by side. Each ends in its triangle, which already closes it,
+   so space alone separates them, 12px, with no midpoint. */
+.link-set > a,
+.cal-line > a { display: inline-block; }
+.link-set > a:not(:last-child),
+.cal-line > a:not(:last-child) { margin-right: calc(var(--s0) * 3); }
 
 
 /* ---------- 7. lists ---------- */
@@ -1014,6 +1024,7 @@ details[open] > summary::after { transform: rotate(180deg); }
   font-size: var(--fs-label);
   font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: var(--caps-track);
 }
 
 .join-slot a:hover { background: var(--ink); text-decoration: none; }
@@ -1024,7 +1035,6 @@ details[open] > summary::after { transform: rotate(180deg); }
    host and Eastern time, Join, and the proposition. */
 /* The calendar line is secondary to the proposition: a soft-ink note over two label-style links. */
 .debate-card .cal-line { margin: var(--s1) 0 0; font-size: var(--fs-label); line-height: 1.6; color: var(--ink-soft); }
-.debate-card .cal-line span { white-space: nowrap; }
 .debate-card.is-live .cal-line,
 .debate-card.is-live .tz-extra { display: none; }
 

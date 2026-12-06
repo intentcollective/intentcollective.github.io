@@ -74,14 +74,12 @@ function icIcsDataUrl(d) {
 }
 
 // For a debate card: "Add to calendar" in soft ink, then
-// "Google > · Apple > · Outlook >", kept together on one line.
+// Google, Apple, and Outlook, kept together on one line.
 function calendarLinksHTML(d) {
   if (!d || !d.start || isNaN(d.start.getTime())) return "";
   const ics = icIcsDataUrl(d);
   return `<p class="cal-line">Add to calendar<br>` +
     `<a href="${icCalEsc(icGoogleUrl(d))}" target="_blank" rel="noopener">Google<span class="go" aria-hidden="true"></span></a>` +
-    `<span aria-hidden="true"> &middot; </span>` +
     `<a href="${icCalEsc(ics)}" download="intent-collective-debate.ics">Apple<span class="go" aria-hidden="true"></span></a>` +
-    `<span aria-hidden="true"> &middot; </span>` +
     `<a href="${icCalEsc(ics)}" download="intent-collective-debate.ics">Outlook<span class="go" aria-hidden="true"></span></a></p>`;
 }
