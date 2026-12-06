@@ -1283,6 +1283,14 @@ function getWebAppUrl() {
 // the site's sizes: label 12 in caps tracked 0.04em, text 16 on 1.6, title 20
 // on 1.12.
 var EM_FONT = "'DM Sans',Helvetica,Arial,sans-serif";
+
+// DM Sans, the site's own files, so the emails and pages use the same font.
+// Apple Mail and the pages load it. Email apps that load no web fonts, such
+// as Gmail, fall back to Helvetica.
+var FONT_FACE = "<style>" + ["Roman", "Italic"].map(function (f) {
+  return "@font-face{font-family:'DM Sans';src:url('" + SITE_URL + "/assets/fonts/DMSans-" + f +
+    ".woff2') format('woff2');font-weight:400 700;font-style:" + (f === "Roman" ? "normal" : "italic") + ";}";
+}).join("") + "</style>";
 var S_LABEL = "font-family:" + EM_FONT + ";font-size:12px;line-height:1.6;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;";
 var S_TEXT = "font-family:" + EM_FONT + ";font-size:16px;line-height:1.6;";
 var S_TITLE = "font-family:" + EM_FONT + ";font-size:20px;line-height:1.12;font-weight:600;letter-spacing:-0.015em;";
@@ -1314,7 +1322,7 @@ function emailShell(label, boxHtml, belowHtml, footerHtml, hasLogo) {
     ? '<img src="cid:wordmark" alt="Intent Collective" height="24" style="display:block;height:24px;border:0;outline:none;">'
     : '<span style="' + S_LABEL + 'color:' + C_INK + ';">Intent Collective</span>';
 
-  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>' +
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' + FONT_FACE + '</head>' +
     '<body style="margin:0;padding:0;background:' + C_PAPER + ';">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + C_PAPER + ';"><tr><td align="center" style="padding:32px 16px;">' +
     '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;font-family:' + font + ';color:' + C_INK + ';">' +
@@ -1856,7 +1864,7 @@ function esc(s) {
 // A small page in the site's colors, shown after clicking an email link.
 function messagePage(o) {
   var html =
-    '<base target="_top">' +
+    '<base target="_top">' + FONT_FACE +
     '<div style="font-family:' + EM_FONT + ';background:' + C_PAPER + ';color:' + C_INK + ';padding:48px 24px;min-height:100vh;box-sizing:border-box;">' +
     '<div style="max-width:520px;margin:0 auto;">' +
     '<div style="' + S_LABEL + 'color:' + C_INK + ';margin:0 0 8px 0;">// Intent Collective //</div>' +
