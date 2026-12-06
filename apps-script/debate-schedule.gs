@@ -167,7 +167,7 @@ var SUBSCRIBE_REPLY = "Almost done. Check your inbox for an email from Intent Co
 var C_PAPER = "#E4E1D6";
 var C_RAISED = "#EDEAE0";
 var C_INK = "#211F1A";
-var C_SOFT = "#55524A";
+var C_SOFT = "#55534A";
 var C_MARK = "#B23A2E";
 var C_LINE = "#CFCBBE";
 

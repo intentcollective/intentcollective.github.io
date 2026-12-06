@@ -63,11 +63,11 @@
   --paper: #E4E1D6;
   --paper-raised: #EDEAE0;
   --ink: #211F1A;
-  --ink-soft: #55524A;
+  --ink-soft: #55534A;
   --mark: #B23A2E;
   --grid-line: #8FA6A340;
-  --rule: #21201a26;
-  --rule-strong: #21201a80;
+  --rule: #211f1a26;
+  --rule-strong: #211f1a80;
 
   /* type */
   --font: 'DM Sans', sans-serif;
