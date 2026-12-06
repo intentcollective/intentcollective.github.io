@@ -16,8 +16,8 @@
 
    EMPHASIS  Three levels, each with one job.
              plain      ink text
-             action     brick red: every link, toggle and button
-             highlight  brick red outline: only the next debate
+             action     rubric red: every link, toggle and button
+             highlight  rubric red outline: only the next debate
 
    SPACE     One step of 4px. Every margin, padding and gap is a step
              (4 8 12 16 24 32 48 64 96).
@@ -641,7 +641,7 @@ em em, .footnote em { font-style: normal; }
 
 /* ---------- 9. links, buttons, toggles ---------- */
 
-/* Action = brick red. A standalone action is set as a label and ends in a
+/* Action = rubric red. A standalone action is set as a label and ends in a
    triangle: pointing right it goes somewhere, pointing down it opens in
    place. A link inside a post's text keeps the sentence's case, underlined. */
 .post-body a,
