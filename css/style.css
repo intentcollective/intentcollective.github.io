@@ -794,7 +794,8 @@ details[open] > summary::after { transform: rotate(180deg); }
 /* A form that opens in a role column takes the column's width; its fields stack. */
 .tier .notice-signup,
 .tier .apply-block { margin-top: 0; }
-.role-body > button { margin-top: var(--s3); }   /* each action right under its role's text */
+.role-body > .btn-primary { margin-top: var(--s3); }   /* a filled button keeps clear of its role's text */
+.role-body > p:has(+ .compose-toggle) { margin-bottom: 0; }   /* a text action is the next line of its text */
 .tier .compose-toggle { padding-bottom: 0; text-align: left; }
 .tier .composer { max-width: none; margin: var(--s3) 0 0; }
 .tier .field-row { grid-template-columns: 1fr; }
@@ -1088,9 +1089,8 @@ details[open] > summary::after { transform: rotate(180deg); }
 .manifesto p { max-width: var(--measure); color: var(--ink); margin-bottom: 1.1em; }
 .manifesto .signoff { font-weight: 600; margin-top: 1.6em; }
 
-.manifesto-more { margin-top: var(--s1); }
 .manifesto p:has(+ .manifesto-more) { margin-bottom: 0; }   /* the toggle belongs to the text above it */
-.manifesto-more summary { padding: var(--s1) 0; }
+.manifesto-more summary { padding: 0 0 var(--s1); line-height: calc(var(--fs-body) * 1.6); }   /* the body's line, so it reads as the next line */
 .manifesto-more[open] summary { margin-bottom: var(--s2); }
 .manifesto-more:not([open]) .when-open { display: none; }
 .manifesto-more[open] .when-closed { display: none; }
