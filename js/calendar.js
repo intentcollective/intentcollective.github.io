@@ -73,13 +73,20 @@ function icIcsDataUrl(d) {
   return "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n") + "\r\n");
 }
 
-// For a debate card: "Add to calendar" in soft ink, then
-// Google, Apple, and Outlook, kept together on one line.
+// For a debate card: "Add to calendar" in soft ink, then Google, Apple, and
+// Outlook, kept together on one line. Apple and Outlook download the
+// debate's calendar file from the Debate Schedule script, the same link as
+// in the emails, because phones ignore a file built inside the page. A
+// debate with no ID falls back to that page-built file.
 function calendarLinksHTML(d) {
   if (!d || !d.start || isNaN(d.start.getTime())) return "";
-  const ics = icIcsDataUrl(d);
+  const key = d.debateId || d.eventId;
+  const endpoint = window.IC_CONFIG && window.IC_CONFIG.DEBATE_SCHEDULE_ENDPOINT;
+  const file = key && endpoint
+    ? `href="${icCalEsc(endpoint + "?action=ics&debate=" + encodeURIComponent(key))}"`
+    : `href="${icCalEsc(icIcsDataUrl(d))}" download="intent-collective-debate.ics"`;
   return `<p class="cal-line">Add to calendar<br>` +
     `<a href="${icCalEsc(icGoogleUrl(d))}" target="_blank" rel="noopener">Google<span class="go" aria-hidden="true"></span></a>` +
-    `<a href="${icCalEsc(ics)}" download="intent-collective-debate.ics">Apple<span class="go" aria-hidden="true"></span></a>` +
-    `<a href="${icCalEsc(ics)}" download="intent-collective-debate.ics">Outlook<span class="go" aria-hidden="true"></span></a></p>`;
+    `<a ${file}>Apple<span class="go" aria-hidden="true"></span></a>` +
+    `<a ${file}>Outlook<span class="go" aria-hidden="true"></span></a></p>`;
 }
