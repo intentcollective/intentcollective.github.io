@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261204e">
+<link rel="stylesheet" href="/css/style.css?v=20261205b">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -63,6 +63,15 @@
   .agenda .row { display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); align-items: baseline; padding: 4px 0; }
   .agenda .tag { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
   .agenda p { margin: 0; max-width: var(--measure); }
+  /* The opening is read aloud, so it sits in a plain card that is easy to find. */
+  .opening { background: var(--paper-raised); border: 1px solid var(--rule); padding: 15px; margin: 16px 0; max-width: var(--measure); }
+  .opening p:last-child, .opening ul { margin-bottom: 0; }
+  .opening ul { margin-bottom: 16px; }
+  .fill { color: var(--ink-soft); }
+  .direction { color: var(--ink-soft); font-style: italic; }
+  .lede .link { font-size: var(--fs-body); }
+  /* In-page links land just under the sticky header. */
+  .article [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   .link { color: var(--mark); font-weight: 700; white-space: nowrap; text-decoration: none; }
   a.link:hover { text-decoration: underline; }
   @media (max-width: 640px) { .agenda .row { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0 0; } }
@@ -106,7 +115,7 @@
 <div class="article">
 
   <h1>Principal Design Fellow Guide</h1>
-  <p class="lede">What you do, and how to do&nbsp;it.</p>
+  <p class="lede">What you do, and how to do&nbsp;it.<br><a class="link" href="#opening">The opening to read aloud&nbsp;&gt;</a></p>
 
   <section>
 <h2>Your role</h2>
@@ -121,8 +130,8 @@
 <h2>The debate</h2>
 <p>One hour, online, for up to 100 participants. Everyone is free to&nbsp;speak.</p>
     <div class="agenda">
-      <div class="row"><div class="tag">10 minutes</div><p>You introduce yourself, then the&nbsp;proposition.</p></div>
-      <div class="row"><div class="tag">40 minutes</div><p>Everybody debates. You moderate and keep&nbsp;time.</p></div>
+      <div class="row"><div class="tag">5 minutes</div><p>You read the opening, then introduce the&nbsp;proposition.</p></div>
+      <div class="row"><div class="tag">45 minutes</div><p>Everybody debates. You moderate and keep&nbsp;time.</p></div>
       <div class="row"><div class="tag">10 minutes</div><p>You close with where the debate landed, and what to take back to&nbsp;work.</p></div>
     </div>
   </section>
@@ -182,13 +191,33 @@
   <section>
 <h2>Run it</h2>
 <ul>
-<li>Open the call at the start time and admit everyone at once. Start right away with a one-minute introduction of yourself, and no small&nbsp;talk.</li>
-<li>For the opening, share your proposition post from the Discourse, zoomed in so it reads on small screens, and paste its link in the chat. Stop sharing for the debate, so everyone can see each&nbsp;other.</li>
-<li>In the forty minutes of debate, speak least. Ask, and let others carry the&nbsp;debate.</li>
+<li>Open the call at the start time and admit everyone at once. Start right away with the opening below, and no small&nbsp;talk.</li>
+<li>When you share the proposition post, zoom in so it reads on small&nbsp;screens.</li>
+<li>In the forty-five minutes of debate, speak least. Ask, and let others carry the&nbsp;debate.</li>
 <li>Your questions are a plan, not a quota. If one carries the hour, stay with&nbsp;it.</li>
 <li>Begin your closing on time. The call ends at one&nbsp;hour.</li>
 <li>If the subject needs more, announce a follow-up debate and set it up the same&nbsp;way.</li>
 </ul>
+<h3 id="opening">The opening</h3>
+<p>Read it as written, so every debate starts the same way. Fill in the parts in brackets. Lines in italics are for you, not to read&nbsp;aloud.</p>
+<div class="opening">
+<p>Hello everyone, and welcome to this Intent Collective debate. I&rsquo;m <span class="fill">[your name]</span>, today&rsquo;s host. I lead the <span class="fill">[pillar]</span> pillar, and I was <span class="fill">[one role at one organization]</span>.</p>
+<p>I&rsquo;ll introduce today&rsquo;s proposition, we&rsquo;ll debate for forty-five minutes, and I&rsquo;ll close in the last ten. We end on the&nbsp;hour.</p>
+<p>A few rules before we&nbsp;start.</p>
+<ul>
+<li>Anyone may speak, as in a conversation. If you&rsquo;d like your own turn, raise your hand with the hand button in the bottom menu, and I&rsquo;ll call on you in&nbsp;order.</li>
+<li>Keep each turn to about two minutes, so more voices are&nbsp;heard.</li>
+<li>Challenge the idea, not the&nbsp;person.</li>
+<li>Stay muted unless you are speaking. Please mute&nbsp;now.</li>
+<li>If you&rsquo;d rather not speak, or the room is full, write your thoughts in the chat. Written points count as much as spoken ones, and I&rsquo;ll bring them into the debate. This is especially welcome if English is not your first&nbsp;language.</li>
+<li>This debate is not recorded. Please don&rsquo;t record it. Use what you hear, but don&rsquo;t name who said&nbsp;it.</li>
+</ul>
+<p>Let&rsquo;s&nbsp;begin.</p>
+<p class="direction">Share your screen with the proposition post and its three questions, and paste its link in the&nbsp;chat.</p>
+<p>Today&rsquo;s proposition is &ldquo;<span class="fill">[proposition]</span>.&rdquo; <span class="direction">About four minutes on why it matters.</span></p>
+<p>The first question is &ldquo;<span class="fill">[first question]</span>&rdquo; Who would like to start? Speak up, raise your hand, or write in the&nbsp;chat.</p>
+<p class="direction">Stop sharing, so everyone can see each&nbsp;other.</p>
+</div>
   </section>
 
   <section>
