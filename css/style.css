@@ -227,6 +227,7 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .jump-links,
 .back-link,
 .cal-line a,
+.cal-subscribe a,
 .debate-links > a,
 .card-link-row a,
 .debate-past summary,
@@ -489,7 +490,10 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 em em, .footnote em { font-style: normal; }
 
 /* Structure: "Subscribe in Google Calendar > · Apple or Outlook >" (lead-in in soft ink) */
+/* Same pattern as the card's "Add to calendar": a soft label over red label links. */
 .cal-subscribe { margin: var(--s2) 0 0; color: var(--ink-soft); }
+.cal-subscribe .ink { color: var(--ink); }   /* names what the links subscribe to */
+.cal-subscribe .link-set { font-size: var(--fs-label); }   /* midpoint spacing as on the card */
 .link-set { white-space: nowrap; }   /* links and their midpoints stay together */
 .cal-subscribe + .card-link-row { margin-top: var(--s5); }
 
@@ -649,6 +653,7 @@ em em, .footnote em { font-style: normal; }
 .compose-toggle,
 .debate-links > a,
 .debate-card .cal-line a,
+.cal-subscribe a,
 .card-link-row a,
 .back-link,
 .debate-past summary,
@@ -658,6 +663,7 @@ em em, .footnote em { font-style: normal; }
 .compose-toggle:hover,
 .debate-links > a:hover,
 .debate-card .cal-line a:hover,
+.cal-subscribe a:hover,
 .card-link-row a:hover,
 .back-link:hover,
 .debate-past summary:hover,
