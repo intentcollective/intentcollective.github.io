@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261205j">
+<link rel="stylesheet" href="/css/style.css?v=20261205k">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
     --mark: #B23A2E; --sage: #5B6B5E; --rule: #CFCBBE; --grid-line: #8FA6A340;
     --margin: 32px;   /* spacing moves in 4px steps */
-    --fs-label: 13px; --fs-body: 16px; --fs-large: 18px; --fs-title: 20px;
+    --fs-label: 12px; --fs-body: 16px; --fs-large: 18px; --fs-title: 20px;
     --fs-display: clamp(1.75rem, 3.6vw, 2.4rem);
   }
   * { box-sizing: border-box; }
@@ -96,7 +96,7 @@
   }
   .spec .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
   .spec .tag span { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; }
-  .s-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .s-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
   .s-body { font-size: 16px; }
   .s-large { font-size: 18px; }
   .s-title { font-size: 20px; font-weight: 600; }
@@ -232,7 +232,7 @@
 <p>One family carries the whole system. DM Sans sets everything, from display to text, labels, and controls. EB Garamond italic appears once, as the voice of the manifesto quote, a deliberate counterpoint to the&nbsp;sans.</p>
 <p>Six roles, each with one&nbsp;job.</p>
     <div class="specimens">
-      <div class="spec"><div class="tag">Label<span>13px, caps, tracked</span></div><div class="s-label">Upcoming Debates</div></div>
+      <div class="spec"><div class="tag">Label<span>12px, caps, tracked</span></div><div class="s-label">Upcoming Debates</div></div>
       <div class="spec"><div class="tag">Body<span>16px</span></div><div class="s-body">All running text, cards, lists, and form fields.</div></div>
       <div class="spec"><div class="tag">Large<span>18px</span></div><div class="s-large">Pillar names, company names, and long posts.</div></div>
       <div class="spec"><div class="tag">Title<span>20px</span></div><div class="s-title">Card and column heads, and each page&rsquo;s intro</div></div>
@@ -240,7 +240,7 @@
       <div class="spec"><div class="tag">Display, quote<span>EB Garamond italic</span></div><div class="s-quote">Design is the manifestation of human intent.</div></div>
     </div>
 <ul>
-<li><strong>Label, 13px.</strong> Uppercase controls, navigation, notes, metadata, and card utilities, set with a little added tracking because caps need&nbsp;air.</li>
+<li><strong>Label, 12px.</strong> Uppercase controls, navigation, notes, metadata, and card utilities, set with a little added tracking because caps need&nbsp;air.</li>
 <li><strong>Body, 16px.</strong> All running text, cards, lists, and form&nbsp;fields.</li>
 <li><strong>Large, 18px.</strong> Pillar names, company names, and long&nbsp;posts.</li>
 <li><strong>Title, 20px.</strong> Card and column heads, and the intro paragraph under each page title, set in ink. It is the page&rsquo;s main description and earns the step&nbsp;up.</li>
@@ -327,7 +327,7 @@
 <h2>The live debate</h2>
 <p>The system has one state change, and it uses position and weight, not new&nbsp;styles.</p>
 <ul>
-<li><strong>On the debate card</strong>, the order is title, times, the discourse link, then the small utilities. The calendar line and the Join note are set at the 13px note size so the main link&nbsp;leads.</li>
+<li><strong>On the debate card</strong>, the order is title, times, the discourse link, then the small utilities. The calendar line and the Join note are set at the 12px note size so the main link&nbsp;leads.</li>
 <li><strong>When Join opens</strong>, one hour before the start, the Join button moves up to sit directly under the title, and the card&rsquo;s red outline goes from 2px to 6px. The inner padding shrinks by the same amount, so nothing inside moves. <strong>Once the debate starts</strong>, the card turns solid red, with every word in raised paper and Join reversed to paper with red text. The outline thickens, then fills, as the debate draws&nbsp;near.</li>
 <li><strong>On the home page</strong>, &ldquo;Join the live debate&rdquo; takes the hero&rsquo;s place for the window, so the one primary action on screen is the right one for that&nbsp;moment.</li>
 <li><strong>The button itself never changes.</strong> Its strength comes from position and from being the only red button in&nbsp;view.</li>

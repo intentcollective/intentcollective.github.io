@@ -5,7 +5,7 @@
    quote. Everything below is built from the tokens in :root.
 
    TYPE      Five sizes for text, two for display.
-             label 13   uppercase controls, nav, notes, meta
+             label 12   uppercase controls, nav, notes, meta
              body  16   all running text, cards, lists, form fields
              large 18   pillar names, company names, long posts
              title 20   card and column headings, each page's intro
@@ -73,7 +73,7 @@
   /* type */
   --font: 'DM Sans', sans-serif;
   --font-quote: 'EB Garamond', serif;
-  --fs-label: 13px;
+  --fs-label: 12px;
   --fs-body: 16px;
   --fs-large: 18px;
   --fs-title: 20px;
