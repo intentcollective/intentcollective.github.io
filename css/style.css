@@ -229,7 +229,6 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .cal-line a,
 .cal-subscribe a,
 .debate-links > a,
-.card-link-row a,
 .debate-past summary,
 .manifesto-more summary {
   font-size: var(--fs-label);
@@ -480,22 +479,14 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 
 /* A heading inside a section that only introduces a list: set as a note, so the list carries the weight. */
 .sub-head { margin: var(--s5) 0 0; font-size: var(--fs-body); font-weight: 400; line-height: 1.6; letter-spacing: 0; color: var(--ink-soft); }
-.card-link-row { margin: var(--s3) 0 0; }
-@media (max-width: 640px) {   /* on phones the links stack, as in the footer */
-  .card-link-row .sep { display: none; }
-  .card-link-row a { display: block; width: fit-content; }
-  .card-link-row a + .sep + a { margin-top: var(--s1); }
-}
 /* A title inside italic text is set roman. */
 em em, .footnote em { font-style: normal; }
 
-/* Structure: "Subscribe in Google Calendar > · Apple or Outlook >" (lead-in in soft ink) */
 /* Same pattern as the card's "Add to calendar": a soft label over red label links. */
 .cal-subscribe { margin: var(--s2) 0 0; color: var(--ink-soft); }
 .cal-subscribe .ink { color: var(--ink); font-weight: 600; }   /* names what the links subscribe to */
 .cal-subscribe .link-set { font-size: var(--fs-label); }   /* midpoint spacing as on the card */
 .link-set { white-space: nowrap; }   /* links and their midpoints stay together */
-.cal-subscribe + .card-link-row { margin-top: var(--s5); }
 
 
 /* ---------- 7. lists ---------- */
@@ -654,7 +645,6 @@ em em, .footnote em { font-style: normal; }
 .debate-links > a,
 .debate-card .cal-line a,
 .cal-subscribe a,
-.card-link-row a,
 .back-link,
 .debate-past summary,
 .manifesto-more summary { color: var(--mark); cursor: pointer; }
@@ -664,7 +654,6 @@ em em, .footnote em { font-style: normal; }
 .debate-links > a:hover,
 .debate-card .cal-line a:hover,
 .cal-subscribe a:hover,
-.card-link-row a:hover,
 .back-link:hover,
 .debate-past summary:hover,
 .manifesto-more summary:hover { color: var(--ink); }
