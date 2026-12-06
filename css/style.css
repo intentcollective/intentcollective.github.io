@@ -12,7 +12,8 @@
              display    page titles and the manifesto quote
              hero       the homepage headline
 
-   WEIGHT    Two only: regular 400 and semibold 600.
+   WEIGHT    Regular 400 and semibold 600, plus bold 700 for the
+             homepage headline only.
 
    EMPHASIS  Three levels, each with one job.
              plain      ink text
@@ -203,8 +204,9 @@ h1 { font-size: var(--fs-display); }
 h3 { font-size: var(--fs-title); }
 h1, h3 { letter-spacing: -0.015em; }   /* semibold headings set a touch tighter than text */
 
-/* Two weights only: regular and semibold. DM Sans bold reads almost as
-   extra bold, so semibold carries every heading, emphasis, and action. */
+/* Regular and semibold carry the system. DM Sans bold reads almost as
+   extra bold, so semibold carries every heading, emphasis, and action.
+   Bold is used once, for the homepage headline. */
 b, strong { font-weight: 600; }
 
 .brand { font-size: 0.9em; }     /* the name in capitals sits a little smaller */
@@ -378,7 +380,7 @@ b, strong { font-weight: 600; }
 
 .hero { padding: var(--s5) 0; }
 
-.hero h1 { font-size: var(--fs-hero); max-width: 24ch; }
+.hero h1 { font-size: var(--fs-hero); max-width: 24ch; font-weight: 700; letter-spacing: -0.005em; }   /* the one bold line, opened a little so its letters do not crowd */
 
 .hero p { max-width: var(--measure-wide); font-size: var(--fs-title); line-height: 1.5; color: var(--ink); }
 
