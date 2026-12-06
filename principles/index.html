@@ -39,12 +39,10 @@
   section { border-top: 2px solid var(--rule-strong); margin-top: 48px; padding-top: 24px; }
   /* Stones becoming people, sitting just above the first rule as on the ground
      (4px, so the big stone does not press on the rule):
-     the last three columns on a wide screen, two on a tablet, and the
-     right two below the lede on a phone. */
+     the last two columns, and below the lede on a phone. */
   .page-top { position: relative; padding-bottom: 48px; }
   .page-top + section { margin-top: 0; }
-  .id-babies { position: absolute; right: 0; bottom: 4px; width: calc(3 * var(--col) + 2 * var(--gutter)); height: auto; }
-  @media (max-width: 1023px) { .id-babies { width: calc(2 * var(--col) + var(--gutter)); } }
+  .id-babies { position: absolute; right: 0; bottom: 4px; width: calc(2 * var(--col) + var(--gutter)); height: auto; }
   @media (max-width: 640px) {
     .page-top { padding-bottom: 0; }
     .id-babies { position: static; display: block; margin: 32px 0 4px auto; width: calc(2 * var(--col) + var(--gutter)); }

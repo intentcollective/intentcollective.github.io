@@ -1254,7 +1254,7 @@ details[open] > summary::after { transform: rotate(180deg); }
   .article > section > h2 { margin-top: -1px; }   /* on the first baseline beside it */
   .article > section > h2:has(+ .sources) { margin-top: -5px; }
   .article > .page-top > .id-babies { margin-left: 0; }
-  .article > .page-top > .lede { max-width: var(--measure); }   /* clear of the figures in columns 10 to 12 */
+  .article > .page-top > .lede { max-width: var(--measure); }   /* clear of the figures in columns 11 and 12 */
   /* Label columns inside the text area stay on the page's columns. */
   .article .spec, .article .agenda .row { grid-template-columns: calc(2 * var(--page-col) + var(--gutter)) minmax(0, 1fr); }
   .article .mark-row { grid-template-columns: calc(3 * var(--page-col) + 2 * var(--gutter)) minmax(0, 1fr); }
