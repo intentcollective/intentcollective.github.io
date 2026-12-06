@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principal Design Fellow Guide | Intent Collective</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Trial: opening card as the red box. Forms are inert here. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=20261205q">
+<style>
+  :root {
+    --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
+    --mark: #B23A2E; --sage: #56655A; --rule: #CFCBBE; --grid-line: #8FA6A340;
+    --margin: 32px;   /* spacing moves in 4px steps */
+    --fs-label: 12px; --fs-body: 16px; --fs-large: 18px; --fs-title: 20px;
+    --fs-display: clamp(1.75rem, 3.6vw, 2.4rem);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink);
+    background-color: var(--paper);
+    font-family: "DM Sans", Helvetica, Arial, sans-serif;
+    font-size: var(--fs-body); line-height: 1.6;
+  }
+  .article { max-width: var(--max-w); margin: 0 auto; padding: 48px var(--margin); }
+  @media (max-width: 374px) { :root { --margin: 16px; } }
+  .eyebrow {
+    font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
+    letter-spacing: var(--caps-track); color: var(--mark); margin: 0 0 16px;
+  }
+  h1 {
+    font-size: var(--fs-display); line-height: 1.15; font-weight: 600;
+    margin: 0 0 16px; max-width: 22ch; text-wrap: balance;
+  }
+  .lede { font-size: var(--fs-title); line-height: 1.5; color: var(--ink); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
+  .meta { font-size: var(--fs-label); color: var(--sage); margin: 0; }
+  section { border-top: 2px solid var(--rule-strong); margin-top: 48px; padding-top: 24px; }
+  h2 {
+    font-size: var(--fs-title); line-height: 1.25; font-weight: 600;
+    margin: 0 0 16px; text-wrap: balance;
+  }
+  h3 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--ink); margin: 24px 0 8px; }
+  p, li { max-width: var(--measure); text-wrap: pretty; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 0; list-style: none; }
+  li { margin: 0 0 8px; }
+  /* Midpoints hung optically: the point halfway between the midpoint
+     and the first letter sits on the column line (see css/style.css). */
+  ul > li, ol > li { position: relative; padding-left: 0.3em; }
+  ul > li::before { content: "\00B7"; position: absolute; left: -0.45em; width: 0.3em; text-align: center; color: var(--ink-soft); }
+  ol { counter-reset: item; }
+  ol > li { counter-increment: item; }
+  ol > li::before { content: counter(item); position: absolute; left: -1.15em; width: 1.2em; text-align: right; color: var(--ink-soft); }
+  strong { font-weight: 600; }
+  .soft { color: var(--ink-soft); }
+  .nw { white-space: nowrap; }
+  .steps ul { margin: 8px 0; }
+  .agenda { display: grid; gap: 0; margin: 16px 0; }
+  /* The three parts read as one hour, so the rows sit at body leading. */
+  .agenda .row { display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); align-items: baseline; padding: 4px 0; }
+  .agenda .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--sage); }
+  .agenda p { margin: 0; max-width: var(--measure); }
+  /* Trial: the opening takes the red box, the 2px outline of the next debate card. */
+  .opening { background: var(--paper-raised); border: 2px solid var(--mark); padding: calc(var(--s2) - 2px); margin: 16px 0; max-width: var(--measure); }
+  .opening p:last-child, .opening ul { margin-bottom: 0; }
+  .opening ul { margin-bottom: 16px; }
+  .fill { color: var(--ink-soft); }
+  .direction { color: var(--ink-soft); font-style: italic; }
+  /* In-page links land just under the sticky header. */
+  .article [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+  /* A standalone action is set as a label, in red. ">" goes somewhere, the
+     triangle (.compose-toggle) opens in place. A link inside a sentence
+     (.inline) keeps the sentence's case and size. */
+  .link { color: var(--mark); font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); white-space: nowrap; text-decoration: none; }
+  .link.inline { font-size: inherit; text-transform: none; }
+  a.link:hover { color: var(--ink); }
+  /* Actions side by side, separated by space alone, as on the cards. */
+  .article :is(a.link, a.compose-toggle) { display: inline-block; }
+  .article :is(a.link, a.compose-toggle):has(+ :is(a.link, a.compose-toggle)) { margin-right: calc(var(--s0) * 3); }
+  a.link.inline:hover { color: var(--mark); text-decoration: underline; }
+  @media (max-width: 640px) { .agenda .row { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0 0; } }
+
+  /* Forms fold open in place, under the step or section they belong to. */
+  /* A form opens from the same words and the same triangle wherever it is
+     offered. Elsewhere on the page the triangle takes you to the form, open. */
+  .article button.compose-toggle { display: block; padding: 16px 0 0; }
+  .article .composer { margin: 16px 0 0; max-width: var(--measure-wide); }
+  .article .composer p { max-width: none; }
+  /* Step text reads at the 6-column measure; a form inside a step keeps
+     the 8-column form width. */
+  .steps .composer { width: var(--measure-wide); }
+
+  .article footer { margin-top: 48px; font-size: var(--fs-label); color: var(--ink-soft); }
+  .article footer .online { margin: 0; }
+
+  @media (max-width: 640px) {
+    .spec, .mark-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/index.html" class="wordmark-link">
+      <img src="/assets/wordmark.svg" alt="Intent Collective">
+    </a>
+    <nav class="site-nav">
+      <a href="/index.html#manifesto" aria-label="Manifesto">M<span class="glyph glyph--a" aria-hidden="true"><svg viewBox="0 0 103 100" fill="none" stroke="currentColor" stroke-width="14" focusable="false"><path d="M51.5 9 98 91H5Z"/></svg></span>NIFESTO</a>
+      <a href="/structure.html" aria-label="Structure">STRUCTUR<span class="glyph glyph--e" aria-hidden="true"><svg viewBox="0 0 86 100" fill="none" stroke="currentColor" stroke-width="14" focusable="false"><path d="M4 8H82M4 50H82M4 92H82"/></svg></span></a>
+      <a href="/discourse.html" aria-label="Discourse">DISC<span class="glyph glyph--o" aria-hidden="true"><svg viewBox="0 0 106 100" focusable="false"><circle cx="53" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="53" cy="50" r="18" fill="currentColor"/></svg></span>URSE</a>
+      <a href="/zeitgeist.html" aria-label="Zeitgeist">ZEI<span class="glyph glyph--t" aria-hidden="true"><svg viewBox="0 0 83 100" fill="none" stroke="currentColor" stroke-width="14" focusable="false"><path d="M41.5 96V8M8 40 41.5 6 75 40"/></svg></span>GEIST</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="article">
+
+  <h1>Principal Design Fellow Guide</h1>
+  <p class="lede">What you do, and how to do&nbsp;it.<br><a class="link" href="#opening">The opening to read aloud<span class="go" aria-hidden="true"></span></a></p>
+
+  <section>
+<h2>Your role</h2>
+<ul>
+<li>Lead a pillar and host a debate every three to four months. You keep the role by&nbsp;hosting.<br><a class="link" href="/structure.html#pillars">Pillars<span class="go" aria-hidden="true"></span></a><a class="compose-toggle" href="#schedule">Schedule a debate</a></li>
+<li>Join other debates when you can, read each other&rsquo;s posts, and add your own. That is where the next debates&nbsp;begin.<br><a class="compose-toggle" href="#post">Post in the Discourse</a><a class="compose-toggle" href="#zeitgeist">Share a link in the Zeitgeist</a></li>
+<li>When you step back, recommend your&nbsp;successor.</li>
+</ul>
+  </section>
+
+  <section>
+<h2>The debate</h2>
+<p>One hour, online, for up to 100 participants. Everyone is free to&nbsp;speak.</p>
+    <div class="agenda">
+      <div class="row"><div class="tag">5 minutes</div><p>You read the opening, then introduce the&nbsp;proposition.</p></div>
+      <div class="row"><div class="tag">45 minutes</div><p>Everybody debates. You moderate and keep&nbsp;time.</p></div>
+      <div class="row"><div class="tag">10 minutes</div><p>You close with where the debate landed, and what to take back to&nbsp;work.</p></div>
+    </div>
+  </section>
+
+  <section>
+<h2>Prepare</h2>
+<ol class="steps">
+<li><strong>Post the proposition in the Discourse.</strong> Include
+<ul>
+<li>The proposition, one plain statement that designers at every level can argue for or&nbsp;against</li>
+<li>Background, enough to join the debate, not a&nbsp;lecture</li>
+<li>Up to three&nbsp;questions</li>
+</ul>
+<a class="compose-toggle" href="#post">Post in the Discourse</a>
+</li>
+<li><strong>Get a meeting link.</strong> Make it in Google Meet with your personal Google account. In the call&rsquo;s settings, under &ldquo;Host&nbsp;controls,&rdquo;
+<ul>
+<li>Turn on &ldquo;Host must join before anyone else,&rdquo; so no one waits in an empty&nbsp;room.</li>
+<li>Choose &ldquo;Open&rdquo; to let everyone in, up to 100. Choose &ldquo;Trusted&rdquo; for a smaller debate, and admit people one by one until the room is&nbsp;full.</li>
+<li>Keep messages on, and turn off screen sharing for&nbsp;participants.</li>
+</ul>
+Zoom or another platform is fine if it runs a full hour with a waiting room. Zoom&rsquo;s free plan stops at 40&nbsp;minutes.</li>
+<li id="schedule"><strong>Put the debate on the site.</strong> Open &ldquo;Schedule a debate&rdquo; below. Enter the date and time in US&nbsp;Eastern, your Discourse post, and your meeting link. Each day holds one debate. Check the date first, because any change is emailed to&nbsp;everyone.
+    <button type="button" id="debate-toggle" class="compose-toggle" hidden>Schedule a debate</button>
+    <div id="debate-composer" class="composer hidden">
+      <div class="field">
+        <label for="d-host">Host name</label>
+        <input type="text" id="d-host" placeholder="Your name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="d-when">Date and time (US Eastern)</label>
+        <input type="datetime-local" id="d-when">
+        <p class="field-hint" id="d-when-preview" aria-live="polite"></p>
+        <p class="field-hint is-error" id="d-when-taken" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="d-subject">Subject</label>
+        <input type="text" id="d-subject" maxlength="200" placeholder="One sentence describing the debate">
+      </div>
+      <div class="field">
+        <label for="d-post">Discourse post</label>
+        <div class="post-picker">
+          <input type="text" id="d-post" autocomplete="off" placeholder="Search your Discourse posts, or paste a link">
+          <div id="d-post-results" class="post-results" role="listbox" hidden></div>
+        </div>
+        <p class="field-hint" id="d-post-chosen"></p>
+      </div>
+      <div class="field">
+        <label for="d-meeting">Online meeting link</label>
+        <input type="text" id="d-meeting" placeholder="https://meet.google.com/…">
+      </div>
+      <div class="composer-actions">
+        <input type="password" id="d-password" placeholder="Password to publish" autocomplete="off">
+        <button type="button" id="d-submit" class="btn-primary">Schedule</button>
+        <span id="d-status" class="composer-status" aria-live="polite"></span>
+      </div>
+    </div>
+</li>
+</ol>
+<p>Notices, a reminder 24 hours before, and the calendar entry go out automatically. Your meeting link appears on the site one hour before the start and is never&nbsp;emailed.</p>
+  </section>
+
+  <section>
+<h2>Run it</h2>
+<ul>
+<li>Open the call at the start time and admit everyone at once. Start right away with the opening below, and no small&nbsp;talk.</li>
+<li>When you share the proposition post, zoom in so it reads on small&nbsp;screens.</li>
+<li>In the forty-five minutes of debate, speak least. Ask, and let others carry the&nbsp;debate.</li>
+<li>Your questions are a plan, not a quota. If one carries the hour, stay with&nbsp;it.</li>
+<li>Begin your closing on time. The call ends at one&nbsp;hour.</li>
+<li>If the subject needs more, announce a follow-up debate and set it up the same&nbsp;way.</li>
+</ul>
+<h3 id="opening">The opening</h3>
+<p>Read it as written, so every debate starts the same way. Fill in the parts in brackets. Lines in italics are for you, not to read&nbsp;aloud.</p>
+<div class="opening">
+<p>Hello everyone, and welcome to this Intent Collective debate. I&rsquo;m <span class="fill">[your name]</span>, today&rsquo;s host. I lead the <span class="fill">[pillar]</span> pillar, and I was <span class="fill">[one role at one organization]</span>.</p>
+<p>I&rsquo;ll introduce today&rsquo;s proposition, we&rsquo;ll debate for forty-five minutes, and I&rsquo;ll close in the last ten. We end on the&nbsp;hour.</p>
+<p>A few rules before we&nbsp;start.</p>
+<ul>
+<li>Anyone may speak, as in a conversation. If you&rsquo;d like your own turn, raise your hand with the hand button in the bottom menu, and I&rsquo;ll call on you in&nbsp;order.</li>
+<li>Keep each turn to about two minutes, so more voices are&nbsp;heard.</li>
+<li>Challenge the idea, not the&nbsp;person.</li>
+<li>Stay muted unless you are speaking. Please mute&nbsp;now.</li>
+<li>If you&rsquo;d rather not speak, or the room is full, write your thoughts in the chat, and I&rsquo;ll bring them into the debate. This is especially welcome if English is not your first&nbsp;language.</li>
+<li>This debate is not recorded. Please don&rsquo;t record it. Use what you hear, but don&rsquo;t name who said&nbsp;it.</li>
+</ul>
+<p>Let&rsquo;s&nbsp;begin.</p>
+<p class="direction">Share your screen with the proposition post on the Discourse page, and paste its link in the&nbsp;chat.</p>
+<p>Today&rsquo;s proposition is &ldquo;<span class="fill">[proposition]</span>.&rdquo; <span class="direction">Explain why it matters for about four&nbsp;minutes.</span></p>
+<p>The first question is &ldquo;<span class="fill">[first question]</span>&rdquo; Who would like to start? Speak up, raise your hand, or write in the&nbsp;chat.</p>
+<p class="direction">Stop sharing, so everyone can see each&nbsp;other.</p>
+</div>
+  </section>
+
+  <section>
+<h2>Change or cancel</h2>
+<p>Edit your row in the Debate Schedule sheet. <a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1qurym1SkWPI0_CUCNIISxIXd4Pdf2Dz-KbMpYVQDiYs/edit">Debate Schedule sheet<span class="go" aria-hidden="true"></span></a></p>
+<ul>
+<li><strong>New date or time.</strong> Edit &ldquo;Date,&rdquo; written as <span class="nw">2027-04-03 10:00</span> (US&nbsp;Eastern, 24-hour). Choose a day with no other&nbsp;debate.</li>
+<li><strong>Cancel.</strong> Set &ldquo;Status&rdquo; to &ldquo;cancelled.&rdquo; Set it back to &ldquo;scheduled&rdquo; to&nbsp;undo.</li>
+<li><strong>Anything else.</strong> Edit the cell. No email is&nbsp;sent.</li>
+</ul>
+<p>For a new date or a cancellation, everyone will receive an email notice within an hour. Never delete a row, never edit the calendar, and leave the grey columns&nbsp;alone.</p>
+  </section>
+
+  <section id="post">
+<h2>Post in the Discourse</h2>
+<p>Post ideas worth debating. A post can become the proposition for a future debate, but it does not have to. Posts cannot be edited on the site, so make corrections in the sheet. <a class="link" href="/discourse.html">Read the Discourse<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18iMENNfVjxmq6N_XQ1l2bf_UqOXvvqUdVeBfdLCwD3o/edit">Discourse sheet<span class="go" aria-hidden="true"></span></a></p>
+    <button type="button" id="dc-toggle" class="compose-toggle" aria-expanded="false">Post in the Discourse</button>
+    <div id="dc-composer" class="composer hidden">
+      <div class="field">
+        <label for="dc-name">Name</label>
+        <input type="text" id="dc-name" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="dc-title">Title</label>
+        <input type="text" id="dc-title" placeholder="Post title">
+      </div>
+      <div class="field">
+        <label for="rte-body">Content</label>
+        <div class="rte-toolbar" role="toolbar" aria-label="Formatting">
+          <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+          <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+          <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+          <button type="button" data-cmd="insertHorizontalRule" title="Horizontal line">Line</button>
+          <button type="button" data-cmd="createLink" title="Insert link">Link</button>
+          <button type="button" data-cmd="image" title="Insert an image from a URL">Image</button>
+          <button type="button" data-cmd="video" title="Insert a YouTube or Vimeo video from a URL">Video</button>
+        </div>
+        <div id="rte-body" class="rte-body" contenteditable="true" aria-label="Post content"></div>
+      </div>
+      <div class="composer-actions">
+        <input type="password" id="dc-password" placeholder="Password to publish" autocomplete="off">
+        <button type="button" id="dc-publish" class="btn-primary">Publish</button>
+        <span id="dc-status" class="composer-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="zeitgeist">
+<h2>Share in the Zeitgeist</h2>
+<p>Share a link to news or ideas worth debating. Links cannot be edited on the site, so make corrections in the sheet. <a class="link" href="/zeitgeist.html">Read the Zeitgeist<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1dtq-5oK2_gNUTHsSx0iRr6bHLr1VCt1_n54Q8HMh3Go/edit">Zeitgeist sheet<span class="go" aria-hidden="true"></span></a></p>
+    <button type="button" id="zg-toggle" class="compose-toggle" aria-expanded="false">Share a link in the Zeitgeist</button>
+    <div id="zg-composer" class="composer hidden">
+      <div class="field">
+        <label for="zg-name">Name</label>
+        <input type="text" id="zg-name" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="zg-title">Title</label>
+        <input type="text" id="zg-title" placeholder="Headline of what you&rsquo;re sharing">
+      </div>
+      <div class="field">
+        <label for="zg-link">Link</label>
+        <input type="text" id="zg-link" placeholder="https://…">
+      </div>
+      <div class="field">
+        <label for="zg-preview">Preview</label>
+        <textarea id="zg-preview" rows="4" placeholder="A couple of sentences describing it"></textarea>
+      </div>
+      <div class="composer-actions">
+        <input type="password" id="zg-password" placeholder="Password to publish" autocomplete="off">
+        <button type="button" id="zg-publish" class="btn-primary">Publish</button>
+        <span id="zg-status" class="composer-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="register">
+<h2>Bring people in</h2>
+<ul class="steps">
+<li><strong>Invite participants.</strong> Share the site, or the link to debate notices, with designers you&nbsp;know.<br><a class="link" href="/index.html">intentcollective.design<span class="go" aria-hidden="true"></span></a></li>
+<li><strong>Register Design Fellows.</strong> Use their Gmail, or another email with a Google account. The shared sheets open only for&nbsp;it.
+    <button type="button" id="fellow-toggle" class="compose-toggle" hidden>Register a Design Fellow</button>
+    <div id="fellow-composer" class="composer hidden">
+      <div class="field-row">
+        <div class="field">
+          <label for="f-first">First name</label>
+          <input type="text" id="f-first" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-last">Last name</label>
+          <input type="text" id="f-last" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email address</label>
+        <input type="email" id="f-email" autocomplete="off" placeholder="name@gmail.com">
+      </div>
+      <div class="field">
+        <label for="f-email2">Confirm email address</label>
+        <input type="email" id="f-email2" autocomplete="off" placeholder="Retype the email address">
+      </div>
+      <div class="field">
+        <label for="f-linkedin">LinkedIn profile link</label>
+        <input type="text" id="f-linkedin" autocomplete="off" placeholder="https://www.linkedin.com/in/…">
+      </div>
+      <div class="field">
+        <label for="f-recommender">Recommending Fellow</label>
+        <input type="text" id="f-recommender" autocomplete="off">
+      </div>
+      <div class="composer-actions">
+        <input type="password" id="f-password" placeholder="Password to register" autocomplete="off">
+        <button type="button" id="f-submit" class="btn-primary">Register</button>
+        <span id="f-status" class="composer-status" aria-live="polite"></span>
+      </div>
+    </div>
+</li>
+<li><strong>Recommend a Principal Design Fellow.</strong> Write a formal recommendation to the administrator at <a class="link inline" href="mailto:intentcollectivedesign@gmail.com">intentcollectivedesign@gmail.com</a>, with their name, LinkedIn, and the pillar they could&nbsp;lead.</li>
+</ul>
+  </section>
+
+  <section>
+<h2>Shared sheets and password</h2>
+<p>Your own Google account will be added as an editor. The sheets open only for added&nbsp;accounts.</p>
+<p>The posting password for every form is in the &ldquo;Password&rdquo; tab of the Debate Schedule sheet. Never share&nbsp;it.</p>
+<p><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1qurym1SkWPI0_CUCNIISxIXd4Pdf2Dz-KbMpYVQDiYs/edit">Debate Schedule<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/18iMENNfVjxmq6N_XQ1l2bf_UqOXvvqUdVeBfdLCwD3o/edit">Discourse<span class="go" aria-hidden="true"></span></a><a class="link" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1dtq-5oK2_gNUTHsSx0iRr6bHLr1VCt1_n54Q8HMh3Go/edit">Zeitgeist<span class="go" aria-hidden="true"></span></a></p>
+  </section>
+
+  <section>
+<h2>Questions</h2>
+<p>Write to <a class="link inline" href="mailto:intentcollectivedesign@gmail.com">intentcollectivedesign@gmail.com</a>.</p>
+  </section>
+
+  <footer>
+    <p class="online">This guide lives at <a class="link inline" href="https://intentcollective.design/guide/">intentcollective.design/guide<span class="go" aria-hidden="true"></span></a></p>
+  </footer>
+
+</div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span id="year"></span> intent collective&trade;<span class="sep"> &middot; </span><a class="footer-link" href="/principles/">Visual Identity Principles<span class="go" aria-hidden="true"></span></a></span>
+    <span><a href="mailto:intentcollectivedesign@gmail.com">intentcollectivedesign@gmail.com</a></span>
+  </div>
+</footer>
+<script src="/js/typography.js?v=20261203b"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+// A link to a section with a folded form (#post, #schedule, #zeitgeist,
+// #register) also opens that form, so one click is enough.
+(function () {
+  function openForm(id) {
+    var target = id && document.getElementById(id);
+    var toggle = target && target.querySelector(':scope > button[id$="-toggle"]');
+    if (toggle && !toggle.hidden && toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) openForm(decodeURIComponent(a.getAttribute("href").slice(1)));
+  });
+  openForm(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>
