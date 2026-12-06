@@ -147,14 +147,12 @@ var REMINDER_HOURS = 24; // a reminder is sent this long before each debate
 var DEBATE_CALENDAR_ID = "3729e8fbea5bb9d3e3fb53472411ca5c4c8b501deff3b56945bc158dbd5c150a@group.calendar.google.com";
 
 // Links that subscribe someone to the whole calendar, so every future debate
-// appears by itself. webcal:// makes Apple Calendar and Outlook subscribe
-// instead of importing a one-time copy.
+// appears by itself. Gmail removes webcal:// links, so Apple and Outlook go to
+// a page on the site that opens the calendar app with the webcal:// address.
 var CAL_SUBSCRIBE_GOOGLE = DEBATE_CALENDAR_ID
   ? "https://calendar.google.com/calendar/u/0?cid=" + Utilities.base64Encode(DEBATE_CALENDAR_ID).replace(/=+$/, "")
   : "";
-var CAL_SUBSCRIBE_ICAL = DEBATE_CALENDAR_ID
-  ? "webcal://calendar.google.com/calendar/ical/" + encodeURIComponent(DEBATE_CALENDAR_ID) + "/public/basic.ics"
-  : "";
+var CAL_SUBSCRIBE_PAGE = SITE_URL + "/calendar/";
 
 // Anyone with one of these statuses is never emailed.
 var SKIP_STATUSES = ["bounced", "skip", "unsubscribed"];
@@ -1458,12 +1456,12 @@ function subscribeLineHtml(top) {
   if (!CAL_SUBSCRIBE_GOOGLE) return '';
   return '<div style="margin:' + (top || 0) + 'px 0 0 0;">Subscribe to the <span style="color:' + C_INK + ';font-weight:600;">full debate calendar</span><br>' +
     '<span style="' + S_NOTE + 'white-space:nowrap;">' + goLink(CAL_SUBSCRIBE_GOOGLE, "Google") + LINK_GAP +
-    goLink(CAL_SUBSCRIBE_ICAL, "Apple") + LINK_GAP + goLink(CAL_SUBSCRIBE_ICAL, "Outlook") + '</span></div>';
+    goLink(CAL_SUBSCRIBE_PAGE, "Apple") + LINK_GAP + goLink(CAL_SUBSCRIBE_PAGE, "Outlook") + '</span></div>';
 }
 
 function subscribeLineText() {
   return CAL_SUBSCRIBE_GOOGLE
-    ? "Subscribe to the full debate calendar\nGoogle " + CAL_SUBSCRIBE_GOOGLE + "\nApple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
+    ? "Subscribe to the full debate calendar\nGoogle " + CAL_SUBSCRIBE_GOOGLE + "\nApple and Outlook " + CAL_SUBSCRIBE_PAGE + "\n"
     : "";
 }
 
