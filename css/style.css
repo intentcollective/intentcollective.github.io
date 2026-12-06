@@ -460,7 +460,7 @@ b, strong { font-weight: 600; }
   margin-top: 0;
   display: flex;
   align-items: center;
-  gap: var(--s1);
+  gap: var(--s0);                 /* close to a word space, so the slashes read with the title */
   margin-bottom: var(--s1);
 }
 
@@ -731,7 +731,8 @@ details[open] > summary::after { transform: rotate(180deg); }
   cursor: pointer;
 }
 
-.btn-primary:hover { opacity: 0.9; }
+/* A filled button turns ink on hover, as red text does. */
+.btn-primary:hover:not(:disabled) { background: var(--ink); }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
 
@@ -1026,7 +1027,7 @@ details[open] > summary::after { transform: rotate(180deg); }
   text-transform: uppercase;
 }
 
-.join-slot a:hover { opacity: 0.9; text-decoration: none; }
+.join-slot a:hover { background: var(--ink); text-decoration: none; }
 /* The Join note is a utility, so it uses the note size. */
 
 /* Actions close the card: the proposition, then the two calendar links.
@@ -1053,6 +1054,7 @@ details[open] > summary::after { transform: rotate(180deg); }
 .debate-card.is-started > :not(.entry-meta) * { color: var(--paper-raised); }
 .debate-card.is-started .debate-head { border-bottom-color: var(--paper-raised); }
 .debate-card.is-started .join-slot a { background: var(--paper-raised); color: var(--mark); }
+.debate-card.is-started .join-slot a:hover { background: var(--paper-raised); color: var(--ink); }
 .debate-card.is-started :focus-visible { outline-color: var(--paper-raised); }
 .debate-card.is-started > .entry-meta { color: var(--mark); font-weight: 600; }
 .join-slot.join-top { display: block; }
