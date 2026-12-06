@@ -1238,7 +1238,7 @@ details[open] > summary::after { transform: rotate(180deg); }
    Section titles hang in columns 1 to 3, everything else from column 4. */
 @media (min-width: 1280px) {
   .article { --hang: calc(3 * var(--page-col) + 3 * var(--gutter)); }
-  .article > section > *, .article > .page-top > *, .article > h1, .article > .lede {
+  .article > section > *, .article > .page-top > *, .article > h1, .article > .lede, .article > .jump-links {
     margin-left: var(--hang);
     --cols: 9;
   }
