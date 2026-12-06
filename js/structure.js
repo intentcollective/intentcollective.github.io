@@ -618,7 +618,7 @@ function initForms() {
       setStatus(status, sameDayMessage(start, taken), "error"); return;
     }
     if (!discourse) {
-      setStatus(status, "Pick a Discourse post from the list, or paste its link.", "error"); return;
+      setStatus(status, "Pick your proposition post from the list, or paste its link.", "error"); return;
     }
     if (!meeting) {
       setStatus(status, "The meeting link must start with http:// or https://", "error"); return;
