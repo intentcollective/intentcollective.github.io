@@ -473,17 +473,11 @@ b, strong { font-weight: 600; }
 .mark-label::after { content: "//"; color: var(--ink); }
 
 /* Running text in sections */
-.section-note,
-.apply-note,
-.principle {
+.section-note {
   max-width: var(--measure);
   margin: 0 0 var(--s3);
+  color: var(--ink-soft);
 }
-
-.principle { text-wrap: balance; }
-.section-note { color: var(--ink-soft); }
-.apply-note { margin-top: var(--s4); color: var(--ink-soft); }
-.principle { color: var(--ink); }
 
 /* A heading inside a section that only introduces a list: set as a note, so the list carries the weight. */
 .sub-head { margin: var(--s5) 0 0; font-size: var(--fs-body); font-weight: 400; line-height: 1.6; letter-spacing: 0; color: var(--ink-soft); }
@@ -590,7 +584,6 @@ em em, .footnote em { font-style: normal; }
 .tier p { color: var(--ink-soft); margin: 0; }
 .tier p + p { margin-top: var(--s2); }
 .tier .bullet-list + p { margin-top: var(--s2); }
-.tier p.card-link { margin-top: var(--s2); }
 
 /* Columns: disciplines, methods, reasons */
 .triad { row-gap: var(--s4); margin-top: var(--s3); }
@@ -638,12 +631,8 @@ em em, .footnote em { font-style: normal; }
 /* ---------- 9. links, buttons, toggles ---------- */
 
 /* Action = brick red. A standalone action is set as a label and ends in a
-   triangle: pointing right it goes somewhere, pointing down it opens in place. A link inside a sentence keeps
-   the sentence's case and is underlined on hover. */
-.text-link { color: var(--mark); font-weight: 600; }
-.text-link:hover { text-decoration: underline; }
-
-.apply-note a,
+   triangle: pointing right it goes somewhere, pointing down it opens in
+   place. A link inside a post's text keeps the sentence's case, underlined. */
 .post-body a,
 .rte-body a { color: var(--mark); text-decoration: underline; }
 
@@ -990,12 +979,12 @@ details[open] > summary::after { transform: rotate(180deg); }
    It hangs below the card. Every card in the list leaves the same room
    below it, so the rows keep one height (the rules and links still line up)
    and nothing after the list is covered. Hidden once Join opens. */
-.debate-list:has(.vote-row) { --vote-h: calc(var(--fs-label) * 1.15 + 2 * 3px + 4px); }
+.debate-list:has(.vote-row) { --vote-h: calc(var(--fs-label) * 1.65 + 4px); }
 .debate-list:has(.vote-row) > .debate-card { margin-bottom: var(--vote-h); }
 .debate-list:has(.is-live) > .debate-card { margin-bottom: 0; }
 .vote-row { position: absolute; top: calc(100% + 2px); left: -2px; right: -2px; display: flex;
   border: 2px solid var(--mark); border-top: 0; background: var(--paper-raised); }
-.vote-row button { flex: 1; padding: 3px 0; border: 0; background: none; font: inherit; font-size: var(--fs-label); font-weight: 600;
+.vote-row button { flex: 1; padding: 0.25em 0; border: 0; background: none; font: inherit; font-size: var(--fs-label); font-weight: 600;
   line-height: 1.15; color: var(--mark); cursor: pointer; }
 .vote-row button + button { border-left: 2px solid var(--mark); }
 .vote-row button:hover { color: var(--ink); }  /* the word turns ink, as red text does on hover; the fill is kept for the pick */
@@ -1096,7 +1085,6 @@ details[open] > summary::after { transform: rotate(180deg); }
 .manifesto-more:not([open]) .when-open { display: none; }
 .manifesto-more[open] .when-closed { display: none; }
 
-.closing-title { font-size: var(--fs-display); max-width: 22ch; margin: 0 0 var(--s2); }
 
 
 /* ---------- 13b. the grid: elements span whole columns ---------- */

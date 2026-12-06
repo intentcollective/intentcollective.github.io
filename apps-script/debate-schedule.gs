@@ -197,7 +197,7 @@ function doPost(e) {
   }
 }
 
-// Links from emails: confirm or unsubscribe.
+// Links from emails: confirm, unsubscribe, or a debate's calendar file.
 function doGet(e) {
   var p = (e && e.parameter) || {};
   var token = String(p.t || "").trim();
@@ -205,6 +205,7 @@ function doGet(e) {
     if (p.action === "confirm" && token) return messagePage(handleConfirm(token));
     if (p.action === "unsubscribe" && token) return messagePage(handleUnsubscribe(token));
     if (p.action === "votes") return respond(voteSplit(String(p.debate || "").trim()));
+    if (p.action === "ics") return icsDownload(String(p.debate || "").trim());
   } catch (err) {
     return messagePage({ title: "Something went wrong", message: "Please try the link again, or write to " + CONTACT_EMAIL + "." });
   }
@@ -467,12 +468,7 @@ function handleConfirm(token) {
   return {
     title: "Debate notices confirmed",
     message: "You will get an email when Intent Collective schedules a live debate. Every notice has an unsubscribe link.",
-    note: CAL_SUBSCRIBE_GOOGLE ? "Subscribe to the debate calendar in" : "",
-    links: CAL_SUBSCRIBE_GOOGLE ? [
-      { label: "Google", url: CAL_SUBSCRIBE_GOOGLE },
-      { label: "Apple", url: CAL_SUBSCRIBE_ICAL },
-      { label: "Outlook", url: CAL_SUBSCRIBE_ICAL }
-    ] : []
+    subscribe: true
   };
 }
 
@@ -1283,36 +1279,59 @@ function getWebAppUrl() {
   return WEB_APP_URL || ScriptApp.getService().getUrl();
 }
 
+// The site's type, set inline for email. Two weights only, 400 and 600, and
+// the site's sizes: label 12 in caps, text 16 on 1.6, title 20 on 1.12.
+var EM_FONT = "'DM Sans',Helvetica,Arial,sans-serif";
+var S_LABEL = "font-family:" + EM_FONT + ";font-size:12px;line-height:1.6;font-weight:600;text-transform:uppercase;";
+var S_TEXT = "font-family:" + EM_FONT + ";font-size:16px;line-height:1.6;";
+var S_TITLE = "font-family:" + EM_FONT + ";font-size:20px;line-height:1.12;font-weight:600;letter-spacing:-0.015em;";
+var S_NOTE = "font-family:" + EM_FONT + ";font-size:12px;line-height:1.6;color:" + C_SOFT + ";";
+
+// The site's triangle at 12px. Email apps drop clip-path, so it is drawn with
+// borders, 5px wide and 6px tall, 5px after the word, its middle 4px above
+// the baseline, on the middle of the capitals.
+function goGlyph(color) {
+  return '<span style="display:inline-block;width:0;height:0;margin-left:5px;vertical-align:1px;' +
+    'border-left:5px solid ' + color + ';border-top:3px solid transparent;border-bottom:3px solid transparent;"></span>';
+}
+
+// A standalone action, as on the site: a red label ending in the triangle.
+function goLink(url, label) {
+  return '<a href="' + esc(url) + '" style="' + S_LABEL + 'color:' + C_MARK + ';text-decoration:none;white-space:nowrap;">' +
+    esc(label) + goGlyph(C_MARK) + '</a>';
+}
+
+var MIDPOINT = '<span style="color:' + C_SOFT + ';"> &middot; </span>';
+
 // The shared look: paper background, wordmark on top, a red // label //, a
 // thin-bordered box (like the debate cards on the site), small footer.
 function emailShell(label, boxHtml, belowHtml, footerHtml, hasLogo) {
-  var font = "'DM Sans',Helvetica,Arial,sans-serif";
+  var font = EM_FONT;
   var mark = hasLogo
-    ? '<img src="cid:wordmark" alt="Intent Collective" height="22" style="display:block;height:22px;border:0;outline:none;">'
-    : '<span style="font-family:' + font + ';font-size:13px;font-weight:700;text-transform:uppercase;color:' + C_INK + ';">Intent Collective</span>';
+    ? '<img src="cid:wordmark" alt="Intent Collective" height="24" style="display:block;height:24px;border:0;outline:none;">'
+    : '<span style="' + S_LABEL + 'color:' + C_INK + ';">Intent Collective</span>';
 
   return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>' +
     '<body style="margin:0;padding:0;background:' + C_PAPER + ';">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + C_PAPER + ';"><tr><td align="center" style="padding:32px 16px;">' +
     '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;font-family:' + font + ';color:' + C_INK + ';">' +
     '<tr><td style="padding:0 0 24px 0;">' + mark + '</td></tr>' +
-    '<tr><td style="padding:0 0 10px 0;font-family:' + font + ';font-size:12px;font-weight:700;text-transform:uppercase;color:' + C_MARK + ';">// ' + esc(label) + ' //</td></tr>' +
+    '<tr><td style="padding:0 0 8px 0;' + S_LABEL + 'color:' + C_MARK + ';">// ' + esc(label) + ' //</td></tr>' +
     '<tr><td style="background:' + C_RAISED + ';border:1px solid ' + C_LINE + ';padding:24px;font-family:' + font + ';">' + boxHtml + '</td></tr>' +
-    '<tr><td style="padding:20px 0 0 0;font-family:' + font + ';font-size:14px;line-height:1.6;color:' + C_SOFT + ';">' + belowHtml + '</td></tr>' +
-    '<tr><td style="padding:24px 0 0 0;font-family:' + font + ';font-size:12px;line-height:1.6;font-style:italic;color:' + C_SOFT + ';">' + footerHtml + '</td></tr>' +
+    '<tr><td style="padding:24px 0 0 0;' + S_TEXT + 'color:' + C_SOFT + ';">' + belowHtml + '</td></tr>' +
+    '<tr><td style="padding:24px 0 0 0;' + S_NOTE + 'font-style:italic;">' + footerHtml + '</td></tr>' +
     '<tr><td style="padding:16px 0 0 0;font-family:' + font + ';">' + signOffHtml() + '</td></tr>' +
     '</table></td></tr></table></body></html>';
 }
 
 // The sign-off, last in every email and message page, in the site footer's
-// style: "© 2026 INTENT COLLECTIVE™" over "INTENTCOLLECTIVE.DESIGN >". Two
+// style: "© 2026 INTENT COLLECTIVE™" over the site link and its triangle. Two
 // lines, so a narrow screen never strands the midpoint. The year is the send
 // date's.
 function signOffHtml() {
   var year = Utilities.formatDate(new Date(), "America/New_York", "yyyy");
-  return '<span style="font-size:12px;line-height:1.6;font-weight:600;text-transform:uppercase;color:' + C_SOFT + ';">' +
-    '&copy; ' + year + ' intent collective&trade;<br>' +
-    '<a href="' + esc(SITE_URL) + '" style="color:' + C_MARK + ';text-decoration:none;">intentcollective.design &gt;</a></span>';
+  return '<span style="' + S_LABEL + 'color:' + C_SOFT + ';">' +
+    '&copy; ' + year + ' intent collective&trade;</span><br>' + goLink(SITE_URL, "intentcollective.design");
 }
 
 function signOffText() {
@@ -1369,6 +1388,22 @@ function icsUid(data, start) {
 // A calendar file for Apple Calendar, Outlook and others. SEQUENCE grows
 // with time, so the newest file always wins. cancel: a file that removes
 // the event from calendars that already have it.
+// The address that downloads a debate's calendar file, by its Debate ID.
+function icsUrl(data) {
+  return data.key ? getWebAppUrl() + "?action=ics&debate=" + encodeURIComponent(data.key) : "";
+}
+
+// Built from the sheet at the moment of the click, so an older email still
+// gets the current date. A debate no longer listed gets a short page instead.
+function icsDownload(key) {
+  var d = key ? (listedDebates() || []).filter(function (x) { return x.key === key && !x.cancelled; })[0] : null;
+  var blob = d ? buildIcsBlob(d, false) : null;
+  if (!blob) return messagePage({ title: "This debate is no longer scheduled", message: "Upcoming debates are listed on intentcollective.design." });
+  return ContentService.createTextOutput(blob.getDataAsString())
+    .setMimeType(ContentService.MimeType.ICAL)
+    .downloadAsFile("intent-collective-debate.ics");
+}
+
 function buildIcsBlob(data, cancel) {
   var t = calendarTimes(data);
   if (!t) return null;
@@ -1395,27 +1430,30 @@ function buildIcsBlob(data, cancel) {
   return Utilities.newBlob(lines.join("\r\n") + "\r\n", "text/calendar", "intent-collective-debate.ics");
 }
 
-// The email box's calendar line for this debate: semibold ink (the call to
-// action), then Google, and Apple and Outlook from the attached file, because
-// email apps do not open calendar data from a link.
-function calendarBlockHtml(gcal, font, link) {
-  var soft = 'color:' + C_SOFT + ';';
-  var line = gcal
-    ? '<a href="' + esc(gcal) + '" style="' + link + '">Google &gt;</a><span style="' + soft + '"> &middot; Apple and Outlook, open the attached file</span>'
-    : '<span style="' + soft + '">Open the attached file</span>';
-  return '<div style="border-top:1px dashed ' + C_LINE + ';margin:14px 0 0 0;padding:12px 0 0 0;font-family:' + font + ';font-size:15px;line-height:1.8;">' +
-    '<div style="font-weight:600;color:' + C_INK + ';">Add this debate to your calendar</div>' +
-    '<div>' + line + '</div></div>';
+// The email box's calendar line, as on a debate card: "Add to calendar",
+// then Google, Apple, and Outlook. Apple and Outlook download the calendar
+// file from this script, the same file that is attached.
+function calendarBlockHtml(gcal, ics) {
+  var line = gcal && ics
+    ? goLink(gcal, "Google") + MIDPOINT + goLink(ics, "Apple") + MIDPOINT + goLink(ics, "Outlook")
+    : 'Open the attached file';
+  return '<div style="border-top:1px dashed ' + C_LINE + ';margin:16px 0 0 0;padding:12px 0 0 0;' + S_NOTE + '">' +
+    'Add to calendar<br>' + line + '</div>';
 }
 
-// Under the box: the whole calendar, every upcoming debate. The two links
-// stay together on one line.
-function subscribeLineHtml(link) {
+// Under the box: the whole calendar, every upcoming debate, worded and set
+// as on the site, with the three links together on the line below.
+function subscribeLineHtml(top) {
   if (!CAL_SUBSCRIBE_GOOGLE) return '';
-  return '<div style="margin:12px 0 0 0;">Subscribe to the debate calendar in <span style="white-space:nowrap;">' +
-    '<a href="' + esc(CAL_SUBSCRIBE_GOOGLE) + '" style="' + link + '">Google &gt;</a> &middot; ' +
-    '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Apple &gt;</a> &middot; ' +
-    '<a href="' + esc(CAL_SUBSCRIBE_ICAL) + '" style="' + link + '">Outlook &gt;</a></span></div>';
+  return '<div style="margin:' + (top || 0) + 'px 0 0 0;">Subscribe to the <span style="color:' + C_INK + ';font-weight:600;">full debate calendar</span><br>' +
+    '<span style="' + S_NOTE + 'white-space:nowrap;">' + goLink(CAL_SUBSCRIBE_GOOGLE, "Google") + MIDPOINT +
+    goLink(CAL_SUBSCRIBE_ICAL, "Apple") + MIDPOINT + goLink(CAL_SUBSCRIBE_ICAL, "Outlook") + '</span></div>';
+}
+
+function subscribeLineText() {
+  return CAL_SUBSCRIBE_GOOGLE
+    ? "Subscribe to the full debate calendar\nGoogle " + CAL_SUBSCRIBE_GOOGLE + "\nApple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
+    : "";
 }
 
 // The Eastern line for a "YYYY-MM-DD HH:mm" Eastern wall time.
@@ -1448,9 +1486,8 @@ var EMAIL_INTRO = {
 function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
   if (!EMAIL_LABEL.hasOwnProperty(type)) type = "notice";
   var isCancel = type === "cancel";
-  var font = "'DM Sans',Helvetica,Arial,sans-serif";
-  var link = 'color:' + C_MARK + ';font-weight:700;text-decoration:none;';
-  var softStyle = 'font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_SOFT + ';';
+  var softStyle = S_TEXT + 'color:' + C_SOFT + ';';
+  var inkStyle = S_TEXT + 'color:' + C_INK + ';';
   var gcal = isCancel ? "" : googleCalendarUrl(data);
   var page = debatePageUrl();
   var top = EMAIL_TOPLINE[type];
@@ -1459,26 +1496,24 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
   // A cancellation shows only the Eastern time, under "Was scheduled for".
   var whenHtml = isCancel
     ? '<div style="' + softStyle + '">Was scheduled for</div>' +
-      '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_INK + ';">' + esc(easternLine(data.date)) + '</div>'
-    : '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_INK + ';">' + timeLines.map(esc).join('<br>') + '</div>' +
-      (previous ? '<div style="' + softStyle + 'margin:6px 0 0 0;">Previously: ' + esc(previous) + '</div>' : '');
+      '<div style="' + inkStyle + '">' + esc(easternLine(data.date)) + '</div>'
+    : '<div style="' + inkStyle + '">' + timeLines.map(esc).join('<br>') + '</div>' +
+      (previous ? '<div style="' + softStyle + 'margin:4px 0 0 0;">Previously: ' + esc(previous) + '</div>' : '');
 
   var calHtml = isCancel
-    ? '<div style="border-top:1px dashed ' + C_LINE + ';margin:14px 0 0 0;padding:12px 0 0 0;' + softStyle + '">Already in your calendar? Open the attached file to remove it, or delete it by hand.</div>'
-    : calendarBlockHtml(gcal, font, link);
+    ? '<div style="border-top:1px dashed ' + C_LINE + ';margin:16px 0 0 0;padding:12px 0 0 0;' + softStyle + '">Already in your calendar? Open the attached file to remove it, or delete it by hand.</div>'
+    : calendarBlockHtml(gcal, icsUrl(data));
 
   var box =
     (top
-      ? '<div style="font-family:' + font + ';font-size:12px;font-weight:700;text-transform:uppercase;color:' + C_SOFT + ';margin:0 0 8px 0;">' + esc(top) + '</div>'
+      ? '<div style="' + S_LABEL + 'color:' + C_SOFT + ';margin:0 0 8px 0;">' + esc(top) + '</div>'
       : '') +
-    '<div style="font-family:' + font + ';font-size:22px;line-height:1.2;font-weight:700;color:' + C_INK + ';margin:0 0 10px 0;">' + esc(data.subject) + '</div>' +
-    '<div style="' + softStyle + 'margin:0 0 6px 0;">Hosted by ' + esc(data.host) + '</div>' +
+    '<div style="' + S_TITLE + 'color:' + C_INK + ';margin:0 0 8px 0;">' + esc(data.subject) + '</div>' +
+    '<div style="' + softStyle + 'margin:0 0 4px 0;">Hosted by ' + esc(data.host) + '</div>' +
     whenHtml +
-    '<div style="border-top:1px dashed ' + C_LINE + ';margin:16px 0 0 0;padding:12px 0 0 0;font-family:' + font + ';font-size:15px;line-height:1.8;">' +
-    (data.discourse ? '<a href="' + esc(data.discourse) + '" style="' + link + '">Read the proposition &gt;</a><br>' : '') +
-    (isCancel
-      ? '<a href="' + esc(SITE_STRUCTURE_URL) + '" style="' + link + '">All debates &gt;</a>'
-      : '<a href="' + esc(page) + '" style="' + link + '">Join at intentcollective.design &gt;</a>') +
+    '<div style="border-top:1px dashed ' + C_LINE + ';margin:16px 0 0 0;padding:12px 0 0 0;' + S_LABEL + '">' +
+    (data.discourse ? goLink(data.discourse, "Read the proposition") + '<br>' : '') +
+    (isCancel ? goLink(SITE_STRUCTURE_URL, "All debates") : goLink(page, "Join at intentcollective.design")) +
     '</div>' +
     calHtml;
 
@@ -1491,7 +1526,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
       : '') +
       'The Join link appears one hour before the start. ' +
       'Debates are one hour, online, and open to everyone.' +
-      subscribeLineHtml(link);
+      subscribeLineHtml(16);
   }
 
   var footerHtml;
@@ -1524,15 +1559,13 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
       (previous ? "Previously: " + previous + "\n" : "") + "\n" +
       (data.discourse ? "Read the proposition: " + data.discourse + "\n" : "") +
       "Join at intentcollective.design: " + page + "\n" +
-      "\nAdd this debate to your calendar\n" +
-      (gcal ? "Google " + gcal + " \u00b7 Apple and Outlook, open the attached file\n" : "Open the attached file\n") +
+      "\nAdd to calendar\n" +
+      (gcal && icsUrl(data) ? "Google " + gcal + "\nApple and Outlook " + icsUrl(data) + "\n" : "Open the attached file\n") +
       "\n" +
       (type === "change" ? "If the earlier date is in your calendar, open the attached file to move it, or change it by hand.\n" : "") +
       "The Join link appears one hour before the start. " +
       "Debates are one hour, online, and open to everyone.\n" +
-      (CAL_SUBSCRIBE_GOOGLE
-        ? "\nSubscribe to the debate calendar in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n"
-        : "") +
+      (CAL_SUBSCRIBE_GOOGLE ? "\n" + subscribeLineText() : "") +
       "\n";
   }
   text += footerText + "\n\n" + signOffText();
@@ -1545,13 +1578,12 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
 
 function sendConfirmationEmail(first, email, token) {
   var logo = getWordmarkBlob();
-  var font = "'DM Sans',Helvetica,Arial,sans-serif";
   var url = getWebAppUrl() + "?action=confirm&t=" + encodeURIComponent(token);
 
   var box =
-    '<div style="font-family:' + font + ';font-size:22px;line-height:1.2;font-weight:700;color:' + C_INK + ';margin:0 0 12px 0;">Confirm your email</div>' +
-    '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_SOFT + ';margin:0 0 20px 0;">Hi ' + esc(first) + ', confirm to get an email whenever Intent Collective schedules a live debate.</div>' +
-    '<a href="' + esc(url) + '" style="display:inline-block;background:' + C_MARK + ';color:' + C_PAPER + ';padding:11px 22px;font-family:' + font + ';font-size:13px;font-weight:700;text-transform:uppercase;text-decoration:none;">Confirm your email</a>';
+    '<div style="' + S_TITLE + 'color:' + C_INK + ';margin:0 0 8px 0;">Confirm your email</div>' +
+    '<div style="' + S_TEXT + 'color:' + C_SOFT + ';margin:0 0 24px 0;">Hi ' + esc(first) + ', confirm to get an email whenever Intent Collective schedules a live debate.</div>' +
+    '<a href="' + esc(url) + '" style="display:inline-block;background:' + C_MARK + ';color:' + C_PAPER + ';padding:4px 8px;' + S_LABEL + 'line-height:16px;text-decoration:none;">Confirm your email</a>';
 
   var below = 'Live debate is open to everyone and free. Notices are only a convenience.';
   var footerHtml = 'If you did not ask for this, ignore this email. You will not get any notices.';
@@ -1578,22 +1610,18 @@ function sendConfirmationEmail(first, email, token) {
 // page shows the same reply in every case, so only the inbox learns this.
 function sendAlreadySubscribedEmail(first, email) {
   var logo = getWordmarkBlob();
-  var font = "'DM Sans',Helvetica,Arial,sans-serif";
-  var link = 'color:' + C_MARK + ';font-weight:700;text-decoration:none;';
 
   var box =
-    '<div style="font-family:' + font + ';font-size:22px;line-height:1.2;font-weight:700;color:' + C_INK + ';margin:0 0 12px 0;">You already get debate notices</div>' +
-    '<div style="font-family:' + font + ';font-size:15px;line-height:1.6;color:' + C_SOFT + ';">Hi ' + esc(first) + ', this address is already on the list. Nothing more to do. Every notice has an unsubscribe link.</div>';
+    '<div style="' + S_TITLE + 'color:' + C_INK + ';margin:0 0 8px 0;">You already get debate notices</div>' +
+    '<div style="' + S_TEXT + 'color:' + C_SOFT + ';">Hi ' + esc(first) + ', this address is already on the list. Nothing more to do. Every notice has an unsubscribe link.</div>';
 
-  var below = subscribeLineHtml(link).replace('margin:12px 0 0 0;', 'margin:0;');
+  var below = subscribeLineHtml(0);
   var footerHtml = 'You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.';
 
   var text =
     "Hi " + first + ",\n\n" +
     "This address is already on the list for Intent Collective debate notices. Nothing more to do. Every notice has an unsubscribe link.\n\n" +
-    (CAL_SUBSCRIBE_GOOGLE
-      ? "Subscribe to the debate calendar in Google " + CAL_SUBSCRIBE_GOOGLE + " \u00b7 Apple and Outlook " + CAL_SUBSCRIBE_ICAL + "\n\n"
-      : "") +
+    (CAL_SUBSCRIBE_GOOGLE ? subscribeLineText() + "\n" : "") +
     "You receive this because someone signed up for debate notices with this address. If it was not you, ignore this email.\n\n" +
     signOffText();
 
@@ -1826,18 +1854,13 @@ function esc(s) {
 function messagePage(o) {
   var html =
     '<base target="_top">' +
-    '<div style="font-family:\'DM Sans\',Helvetica,Arial,sans-serif;background:' + C_PAPER + ';color:' + C_INK + ';padding:56px 24px;min-height:100vh;box-sizing:border-box;">' +
+    '<div style="font-family:' + EM_FONT + ';background:' + C_PAPER + ';color:' + C_INK + ';padding:48px 24px;min-height:100vh;box-sizing:border-box;">' +
     '<div style="max-width:520px;margin:0 auto;">' +
-    '<div style="font-size:12px;font-weight:700;text-transform:uppercase;color:' + C_MARK + ';margin:0 0 12px 0;">// Intent Collective //</div>' +
-    '<div style="background:' + C_RAISED + ';border:1px solid ' + C_LINE + ';padding:28px;">' +
-    '<div style="font-size:24px;line-height:1.2;font-weight:700;margin:0 0 12px 0;">' + esc(o.title) + '</div>' +
-    '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';">' + esc(o.message) + '</div>' +
-    // The note and its links read as one line, as on the site:
-    // "Subscribe to the debate calendar in Google > · Apple > · Outlook >".
-    (o.note ? '<div style="font-size:16px;line-height:1.6;color:' + C_SOFT + ';margin-top:12px;">' + esc(o.note) + ' <span style="white-space:nowrap;">' +
-      (o.links || []).map(function (l) {
-        return '<a href="' + esc(l.url) + '" style="color:' + C_MARK + ';font-weight:700;text-decoration:none;">' + esc(l.label) + ' &gt;</a>';
-      }).join(' &middot; ') + '</span></div>' : '') +
+    '<div style="' + S_LABEL + 'color:' + C_MARK + ';margin:0 0 8px 0;">// Intent Collective //</div>' +
+    '<div style="background:' + C_RAISED + ';border:1px solid ' + C_LINE + ';padding:24px;">' +
+    '<div style="' + S_TITLE + 'margin:0 0 8px 0;">' + esc(o.title) + '</div>' +
+    '<div style="' + S_TEXT + 'color:' + C_SOFT + ';">' + esc(o.message) + '</div>' +
+    (o.subscribe ? '<div style="' + S_TEXT + 'color:' + C_SOFT + ';">' + subscribeLineHtml(16) + '</div>' : '') +
     '</div>' +
     '<div style="margin-top:16px;">' + signOffHtml() + '</div>' +
     '</div></div>';
