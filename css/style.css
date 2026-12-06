@@ -189,14 +189,18 @@ h1, h2, h3 { text-wrap: balance; }
 
 h1, h2, h3 {
   font-family: var(--font);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.12;
   margin: 0 0 0.4em;
 }
 
 h1 { font-size: var(--fs-display); }
 h3 { font-size: var(--fs-title); }
-h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than text */
+h1, h3 { letter-spacing: -0.015em; }   /* semibold headings set a touch tighter than text */
+
+/* Two weights only: regular and semibold. DM Sans bold reads almost as
+   extra bold, so semibold carries every heading, emphasis, and action. */
+b, strong { font-weight: 600; }
 
 .brand { font-size: 0.9em; }     /* the name in capitals sits a little smaller */
 
@@ -250,7 +254,6 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 }
 
 /* Large: lead text and primary list items. */
-.page-head .lede,
 .pillar-name,
 .credential-list li,
 .post-body {
@@ -395,9 +398,12 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 .page-head { padding: var(--s6) 0 var(--s4); }
 .page-head h1 { max-width: 24ch; }
 
+/* Every page's intro paragraph is set like the homepage hero paragraph. */
 .page-head p.lede {
   max-width: var(--measure-wide);
-  color: var(--ink-soft);
+  font-size: var(--fs-title);
+  line-height: 1.5;
+  color: var(--ink);
   text-wrap: balance;
 }
 
@@ -406,7 +412,7 @@ h1, h3 { letter-spacing: -0.015em; }   /* bold headings set a touch tighter than
 
 /* The one action in the footer: red and bold like every other link
    that goes somewhere, kept on one line. */
-.site-footer a.footer-link { color: var(--mark); font-weight: 700; white-space: nowrap; }
+.site-footer a.footer-link { color: var(--mark); font-weight: 600; white-space: nowrap; }
 .site-footer a.footer-link:hover { text-decoration: underline; }
 /* On phones the link takes its own line rather than leaving the
    midpoint stranded at a line end. */
@@ -532,7 +538,7 @@ em em, .footnote em { font-style: normal; }
 .pillar-letter { position: absolute; top: var(--s1); left: -0.45em; width: 0.3em; text-align: center; }
 .pillar-name   { grid-column: 1 / span 8; padding-left: 0.3em; }
 
-.pillar-letter { font-weight: 700; color: var(--ink); font-size: var(--fs-large); line-height: 1.4; }
+.pillar-letter { font-weight: 600; color: var(--ink); font-size: var(--fs-large); line-height: 1.4; }
 .pillar-name { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .pillar-people { grid-column: 9 / span 4; line-height: 1.5; color: var(--ink-soft); }
 
@@ -719,7 +725,7 @@ details[open] > summary::after { transform: rotate(180deg); }
   padding: var(--btn-pad);
   font-family: var(--font);
   line-height: var(--s2);        /* with its padding, 24px tall */
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1014,7 +1020,7 @@ details[open] > summary::after { transform: rotate(180deg); }
   background: var(--mark);
   color: var(--paper);
   font-size: var(--fs-label);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -1046,7 +1052,7 @@ details[open] > summary::after { transform: rotate(180deg); }
 .debate-card.is-started .debate-head { border-bottom-color: var(--paper-raised); }
 .debate-card.is-started .join-slot a { background: var(--paper-raised); color: var(--mark); }
 .debate-card.is-started :focus-visible { outline-color: var(--paper-raised); }
-.debate-card.is-started > .entry-meta { color: var(--mark); font-weight: 700; }
+.debate-card.is-started > .entry-meta { color: var(--mark); font-weight: 600; }
 .join-slot.join-top { display: block; }
 .join-slot.join-top a { display: block; margin-top: 0; padding: var(--s2); text-align: center; font-size: var(--fs-body); }
 .join-slot[hidden] { display: none; }
@@ -1077,7 +1083,7 @@ details[open] > summary::after { transform: rotate(180deg); }
 }
 
 .manifesto p { max-width: var(--measure); color: var(--ink); margin-bottom: 1.1em; }
-.manifesto .signoff { font-weight: 700; margin-top: 1.6em; }
+.manifesto .signoff { font-weight: 600; margin-top: 1.6em; }
 
 .manifesto-more { margin-top: var(--s1); }
 .manifesto p:has(+ .manifesto-more) { margin-bottom: 0; }   /* the toggle belongs to the text above it */

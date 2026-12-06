@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261205i">
+<link rel="stylesheet" href="/css/style.css?v=20261205j">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -28,21 +28,21 @@
   .article { max-width: var(--max-w); margin: 0 auto; padding: 48px var(--margin); }
   @media (max-width: 374px) { :root { --margin: 16px; } }
   .eyebrow {
-    font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+    font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
     letter-spacing: 0.04em; color: var(--mark); margin: 0 0 16px;
   }
   h1 {
-    font-size: var(--fs-display); line-height: 1.15; font-weight: 700;
+    font-size: var(--fs-display); line-height: 1.15; font-weight: 600;
     margin: 0 0 16px; max-width: 22ch; text-wrap: balance;
   }
-  .lede { font-size: var(--fs-large); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
+  .lede { font-size: var(--fs-title); line-height: 1.5; color: var(--ink); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
   .meta { font-size: var(--fs-label); color: var(--sage); margin: 0; }
   section { border-top: 2px solid var(--rule-strong); margin-top: 48px; padding-top: 24px; }
   h2 {
-    font-size: var(--fs-title); line-height: 1.25; font-weight: 700;
+    font-size: var(--fs-title); line-height: 1.25; font-weight: 600;
     margin: 0 0 16px; text-wrap: balance;
   }
-  h3 { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 24px 0 8px; }
+  h3 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 24px 0 8px; }
   p, li { max-width: var(--measure); text-wrap: pretty; }
   p { margin: 0 0 16px; }
   ul, ol { margin: 0 0 16px; padding-left: 0; list-style: none; }
@@ -54,14 +54,14 @@
   ol { counter-reset: item; }
   ol > li { counter-increment: item; }
   ol > li::before { content: counter(item); position: absolute; left: -1.15em; width: 1.2em; text-align: right; color: var(--ink-soft); }
-  strong { font-weight: 700; }
+  strong { font-weight: 600; }
   .soft { color: var(--ink-soft); }
   .nw { white-space: nowrap; }
   .steps ul { margin: 8px 0; }
   .agenda { display: grid; gap: 0; margin: 16px 0; }
   /* The three parts read as one hour, so the rows sit at body leading. */
   .agenda .row { display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); align-items: baseline; padding: 4px 0; }
-  .agenda .tag { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
+  .agenda .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
   .agenda p { margin: 0; max-width: var(--measure); }
   /* The opening is read aloud, so it sits in a plain card that is easy to find. */
   .opening { background: var(--paper-raised); border: 1px solid var(--rule); padding: 15px; margin: 16px 0; max-width: var(--measure); }

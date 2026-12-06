@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261205i">
+<link rel="stylesheet" href="/css/style.css?v=20261205j">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -27,14 +27,14 @@
   .article { max-width: var(--max-w); margin: 0 auto; padding: 48px var(--margin); }
   @media (max-width: 374px) { :root { --margin: 16px; } }
   .eyebrow {
-    font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+    font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
     letter-spacing: 0.04em; color: var(--mark); margin: 0 0 16px;
   }
   h1 {
-    font-size: var(--fs-display); line-height: 1.15; font-weight: 700;
+    font-size: var(--fs-display); line-height: 1.15; font-weight: 600;
     margin: 0 0 16px; max-width: 22ch; text-wrap: balance;
   }
-  .lede { font-size: var(--fs-large); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
+  .lede { font-size: var(--fs-title); line-height: 1.5; color: var(--ink); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
   .meta { font-size: var(--fs-label); color: var(--sage); margin: 0; }
   section { border-top: 2px solid var(--rule-strong); margin-top: 48px; padding-top: 24px; }
   /* Stones becoming people, sitting just above the first rule as on the ground
@@ -50,10 +50,10 @@
     .id-babies { position: static; display: block; margin: 32px 0 4px auto; width: calc(2 * var(--col) + var(--gutter)); }
   }
   h2 {
-    font-size: var(--fs-title); line-height: 1.25; font-weight: 700;
+    font-size: var(--fs-title); line-height: 1.25; font-weight: 600;
     margin: 0 0 16px; text-wrap: balance;
   }
-  h3 { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 24px 0 8px; }
+  h3 { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 24px 0 8px; }
   p, li { max-width: var(--measure); text-wrap: pretty; }
   p { margin: 0 0 16px; }
   ul, ol { margin: 0 0 16px; padding-left: 0; list-style: none; }
@@ -65,7 +65,7 @@
   ol { counter-reset: item; }
   ol > li { counter-increment: item; }
   ol > li::before { content: counter(item); position: absolute; left: -1.15em; width: 1.2em; text-align: right; color: var(--ink-soft); }
-  strong { font-weight: 700; }
+  strong { font-weight: 600; }
   .soft { color: var(--ink-soft); }
   .nw { white-space: nowrap; }
   .id-logo { display: block; width: calc(2 * var(--col) + var(--gutter)); height: auto; margin: 4px 0 16px; }
@@ -94,13 +94,13 @@
     display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 16px var(--gutter);
     align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule);
   }
-  .spec .tag { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
+  .spec .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); }
   .spec .tag span { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; }
-  .s-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .s-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
   .s-body { font-size: 16px; }
   .s-large { font-size: 18px; }
-  .s-title { font-size: 20px; font-weight: 700; }
-  .s-display { font-size: var(--fs-display); font-weight: 700; line-height: 1.15; }
+  .s-title { font-size: 20px; font-weight: 600; }
+  .s-display { font-size: var(--fs-display); font-weight: 600; line-height: 1.15; }
   .s-quote { font-family: "EB Garamond", Georgia, serif; font-feature-settings: normal; font-style: italic; font-size: var(--fs-display); line-height: 1.2; }
 
   /* Color chips, set in the line like a glyph */
@@ -118,9 +118,9 @@
   li a.link { white-space: normal; }   /* long source titles may wrap on phones */
   .btn {
     display: inline-block; background: var(--mark); color: var(--paper); padding: 4px 8px;
-    font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; line-height: 1.15;
+    font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; line-height: 1.15;
   }
-  .outline { display: inline-block; border: 2px solid var(--mark); background: var(--raised); padding: 6px 14px; /* 2px border + padding = 8 by 16 */ font-size: var(--fs-label); font-weight: 700; }
+  .outline { display: inline-block; border: 2px solid var(--mark); background: var(--raised); padding: 6px 14px; /* 2px border + padding = 8 by 16 */ font-size: var(--fs-label); font-weight: 600; }
   .outline.live { border-width: 6px; padding: 2px 10px; }
   .mark-row p { margin: 0; max-width: none; }
 
@@ -234,20 +234,21 @@
     <div class="specimens">
       <div class="spec"><div class="tag">Label<span>13px, caps, tracked</span></div><div class="s-label">Upcoming Debates</div></div>
       <div class="spec"><div class="tag">Body<span>16px</span></div><div class="s-body">All running text, cards, lists, and form fields.</div></div>
-      <div class="spec"><div class="tag">Large<span>18px</span></div><div class="s-large">Page intros, pillar names, and long posts.</div></div>
-      <div class="spec"><div class="tag">Title<span>20px</span></div><div class="s-title">Card and column heads, and the hero paragraph</div></div>
+      <div class="spec"><div class="tag">Large<span>18px</span></div><div class="s-large">Pillar names, company names, and long posts.</div></div>
+      <div class="spec"><div class="tag">Title<span>20px</span></div><div class="s-title">Card and column heads, and each page&rsquo;s intro</div></div>
       <div class="spec"><div class="tag">Display<span>page titles</span></div><div class="s-display">Fellowship, pillars, and debate.</div></div>
       <div class="spec"><div class="tag">Display, quote<span>EB Garamond italic</span></div><div class="s-quote">Design is the manifestation of human intent.</div></div>
     </div>
 <ul>
 <li><strong>Label, 13px.</strong> Uppercase controls, navigation, notes, metadata, and card utilities, set with a little added tracking because caps need&nbsp;air.</li>
 <li><strong>Body, 16px.</strong> All running text, cards, lists, and form&nbsp;fields.</li>
-<li><strong>Large, 18px.</strong> Page intros, pillar names, and long&nbsp;posts.</li>
-<li><strong>Title, 20px.</strong> Card and column heads, and the homepage hero paragraph, which is the main description and earns the step&nbsp;up.</li>
+<li><strong>Large, 18px.</strong> Pillar names, company names, and long&nbsp;posts.</li>
+<li><strong>Title, 20px.</strong> Card and column heads, and the intro paragraph under each page title, set in ink. It is the page&rsquo;s main description and earns the step&nbsp;up.</li>
 <li><strong>Display.</strong> Page titles and the manifesto&nbsp;quote.</li>
 <li><strong>Hero.</strong> The homepage headline&nbsp;only.</li>
 </ul>
 <p>The wordmark sits at 28px in the header and 24px at the foot of the manifesto. The logo mark is about&nbsp;144px.</p>
+<p>Two weights only, regular 400 and semibold 600. DM Sans bold reads almost as extra bold, so semibold carries every heading, emphasis, and&nbsp;action.</p>
 <p>Line spacing follows the role. Running text sets at 16 on 26, a line height of 1.6. Lists and notes set at 1.4 to 1.5, and headings set tight at about&nbsp;1.1.</p>
 <p>Capitals and small labels get a little added tracking. Lowercase is never letterspaced. Kerning and standard ligatures such as fi and fl are always&nbsp;on.</p>
 <p>Figures are proportional lining figures, the set DM Sans offers. They sit at cap height and suit dates and times in running&nbsp;text.</p>
