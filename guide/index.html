@@ -12,7 +12,7 @@
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
-    --mark: #B23A2E; --sage: #56655A; --rule: #CFCBBE; --grid-line: #8FA6A340;
+    --mark: #B23A2E; --rule: #CFCBBE; --grid-line: #8FA6A340;
     --margin: 32px;   /* spacing moves in 4px steps */
     --fs-label: 12px; --fs-body: 16px; --fs-large: 18px; --fs-title: 20px;
     --fs-display: clamp(1.75rem, 3.6vw, 2.4rem);
@@ -36,7 +36,7 @@
     margin: 0 0 16px; max-width: 22ch; text-wrap: balance;
   }
   .lede { font-size: var(--fs-title); line-height: 1.5; color: var(--ink); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
-  .meta { font-size: var(--fs-label); color: var(--sage); margin: 0; }
+  .meta { font-size: var(--fs-label); color: var(--ink-soft); margin: 0; }
   section { border-top: 2px solid var(--rule-strong); margin-top: 48px; padding-top: 24px; }
   h2 {
     font-size: var(--fs-title); line-height: 1.25; font-weight: 600;
@@ -61,7 +61,7 @@
   .agenda { display: grid; gap: 0; margin: 16px 0; }
   /* The three parts read as one hour, so the rows sit at body leading. */
   .agenda .row { display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 0 var(--gutter); align-items: baseline; padding: 4px 0; }
-  .agenda .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--sage); }
+  .agenda .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--ink-soft); }
   .agenda p { margin: 0; max-width: var(--measure); }
   /* The opening is read aloud, so it sits in a plain card that is easy to find. */
   .opening { background: var(--paper-raised); border: 1px solid var(--rule); padding: 15px; margin: 16px 0; max-width: var(--measure); }

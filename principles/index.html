@@ -11,7 +11,7 @@
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
-    --mark: #B23A2E; --sage: #56655A; --rule: #CFCBBE; --grid-line: #8FA6A340;
+    --mark: #B23A2E; --rule: #CFCBBE; --grid-line: #8FA6A340;
     --margin: 32px;   /* spacing moves in 4px steps */
     --fs-label: 12px; --fs-body: 16px; --fs-large: 18px; --fs-title: 20px;
     --fs-display: clamp(1.75rem, 3.6vw, 2.4rem);
@@ -35,7 +35,7 @@
     margin: 0 0 16px; max-width: 22ch; text-wrap: balance;
   }
   .lede { font-size: var(--fs-title); line-height: 1.5; color: var(--ink); max-width: var(--measure-wide); margin: 0 0 8px; text-wrap: pretty; }
-  .meta { font-size: var(--fs-label); color: var(--sage); margin: 0; }
+  .meta { font-size: var(--fs-label); color: var(--ink-soft); margin: 0; }
   section { border-top: 2px solid var(--rule-strong); margin-top: 48px; padding-top: 24px; }
   /* Stones becoming people, sitting just above the first rule as on the ground
      (4px, so the big stone does not press on the rule):
@@ -83,10 +83,10 @@
   .grid-diagram { display: block; width: 100%; height: auto; overflow: visible; }
   .gd-page { fill: none; stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .gd-cols line { stroke: #8FA6A3; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .grid-figs figcaption { font-size: var(--fs-label); color: var(--sage); margin-top: 8px; }
+  .grid-figs figcaption { font-size: var(--fs-label); color: var(--ink-soft); margin-top: 8px; }
   .g-compare figure { margin: 0; }
   .g-big { font-size: var(--fs-display); line-height: 1.2; }
-  .g-compare figcaption { font-size: var(--fs-label); color: var(--sage); }
+  .g-compare figcaption { font-size: var(--fs-label); color: var(--ink-soft); }
 
   /* Type specimens */
   .specimens { display: grid; gap: 0; margin: 16px 0; }
@@ -94,7 +94,7 @@
     display: grid; grid-template-columns: calc(2 * var(--col) + var(--gutter)) minmax(0, 1fr); gap: 16px var(--gutter);
     align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule);
   }
-  .spec .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--sage); }
+  .spec .tag { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); color: var(--ink-soft); }
   .spec .tag span { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; }
   .s-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; letter-spacing: var(--caps-track); }
   .s-body { font-size: 16px; }
@@ -265,9 +265,8 @@
 <p>A warm paper field with ink and one color. Color is semantic, never&nbsp;decorative.</p>
 <ul>
 <li><span class="chip" style="background:#E4E1D6" aria-hidden="true"></span><strong>Paper</strong> #E4E1D6, and <span class="chip" style="background:#EDEAE0" aria-hidden="true"></span><strong>raised paper</strong> #EDEAE0 for&nbsp;cards.</li>
-<li><span class="chip" style="background:#211F1A" aria-hidden="true"></span><strong>Ink</strong> #211F1A for text, and <span class="chip" style="background:#55524A" aria-hidden="true"></span><strong>soft ink</strong> #55524A for secondary text and&nbsp;lead-ins.</li>
+<li><span class="chip" style="background:#211F1A" aria-hidden="true"></span><strong>Ink</strong> #211F1A for text, and <span class="chip" style="background:#55524A" aria-hidden="true"></span><strong>soft ink</strong> #55524A for secondary text, lead-ins, and&nbsp;metadata.</li>
 <li><span class="chip" style="background:#B23A2E" aria-hidden="true"></span><strong>Brick red</strong> #B23A2E is the one color. It marks every action, and nothing that cannot be&nbsp;clicked.</li>
-<li><span class="chip" style="background:#56655A" aria-hidden="true"></span><strong>Sage</strong> #56655A marks non-clickable metadata, and never anything&nbsp;clickable.</li>
 </ul>
 <p>Three levels of emphasis, each with one&nbsp;job.</p>
 <ol>
@@ -368,7 +367,7 @@
 <h2>Accessibility</h2>
 <p>Readability is for everyone, so the system is held to the Web Content Accessibility Guidelines (WCAG 2.2) at level&nbsp;AA.</p>
 <ul>
-<li><strong>Contrast is measured, not judged by eye.</strong> Small text needs at least 4.5 to 1 against its ground. Ink on paper is 12.6 to 1 and soft ink is 6.0 to 1. Red, the color of every action, is 4.5 to 1 on paper and 4.9 to 1 on raised paper. It passes with no margin, so it is never lightened or set on a darker ground. Sage is 4.7 to 1 on paper and 5.1 to 1 on raised&nbsp;paper.</li>
+<li><strong>Contrast is measured, not judged by eye.</strong> Small text needs at least 4.5 to 1 against its ground. Ink on paper is 12.6 to 1 and soft ink is 6.0 to 1. Red, the color of every action, is 4.5 to 1 on paper and 4.9 to 1 on raised paper. It passes with no margin, so it is never lightened or set on a darker ground.</li>
 <li><strong>Color is never the only signal.</strong> A link is also semibold or carries its&nbsp;triangle. The next debate is marked by its outline and its position, and a live debate by its Join&nbsp;button.</li>
 <li><strong>Every control can be reached and seen by keyboard.</strong> Links, buttons, and fields show a 2px red outline when focused. A skip link, hidden until it is reached, leads past the navigation to the&nbsp;content.</li>
 <li><strong>Targets are at least 24px tall.</strong> Buttons, navigation, and jump links meet that size, which is one step of the spacing system. Links inside running text follow the&nbsp;line.</li>
