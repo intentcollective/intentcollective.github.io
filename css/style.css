@@ -492,7 +492,7 @@ em em, .footnote em { font-style: normal; }
 /* Structure: "Subscribe in Google Calendar > · Apple or Outlook >" (lead-in in soft ink) */
 /* Same pattern as the card's "Add to calendar": a soft label over red label links. */
 .cal-subscribe { margin: var(--s2) 0 0; color: var(--ink-soft); }
-.cal-subscribe .ink { color: var(--ink); }   /* names what the links subscribe to */
+.cal-subscribe .ink { color: var(--ink); font-weight: 600; }   /* names what the links subscribe to */
 .cal-subscribe .link-set { font-size: var(--fs-label); }   /* midpoint spacing as on the card */
 .link-set { white-space: nowrap; }   /* links and their midpoints stay together */
 .cal-subscribe + .card-link-row { margin-top: var(--s5); }
@@ -676,26 +676,38 @@ em em, .footnote em { font-style: normal; }
   font-family: var(--font);
 }
 
-/* Disclosure: a solid triangle at the front means "opens in place".
-   Points right when closed, down when open. Drawn in CSS so it looks the same
-   in every browser. */
-.compose-toggle::before,
-.debate-past summary::before,
-.manifesto-more summary::before {
+/* The two glyphs are one solid equilateral triangle, sides of half an em,
+   centered on the capitals (cap height 0.71em, so the middle sits 0.355em
+   above the baseline). Pointing right (.go), it goes somewhere. Pointing
+   down at the end of a disclosure, it opens in place, and turns up once
+   open. Turning it about its center keeps size and centering identical. */
+.go,
+.compose-toggle::after,
+.debate-past summary::after,
+.manifesto-more summary::after {
   content: "";
   display: inline-block;
-  width: 0;
-  height: 0;
-  margin-right: var(--s1);
-  border-style: solid;
-  border-width: 4px 0 4px 7px;
-  border-color: transparent transparent transparent currentColor;
+  width: 0.433em;                           /* equilateral: 0.5em tall */
+  height: 0.5em;
+  margin-left: 0.4em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  vertical-align: 0.105em;                  /* 0.355em minus half of 0.5em */
+}
+/* The disclosure is drawn pointing down rather than turned, so its box is
+   exactly the shape it holds. */
+.compose-toggle::after,
+.debate-past summary::after,
+.manifesto-more summary::after {
+  width: 0.5em;
+  height: 0.433em;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  vertical-align: 0.139em;                  /* 0.355em minus half of 0.433em */
   transition: transform 0.15s ease;
-  vertical-align: 0.04em;
 }
 
-.compose-toggle[aria-expanded="true"]::before,
-details[open] > summary::before { transform: rotate(90deg); }
+.compose-toggle[aria-expanded="true"]::after,
+details[open] > summary::after { transform: rotate(180deg); }
 
 .debate-past summary,
 .manifesto-more summary { list-style: none; }

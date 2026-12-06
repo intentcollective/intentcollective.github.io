@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261205e">
+<link rel="stylesheet" href="/css/style.css?v=20261205h">
 <style>
   :root {
     --paper: #E4E1D6; --raised: #EDEAE0; --ink: #211F1A; --ink-soft: #55524A;
@@ -111,11 +111,6 @@
   .mark-row {
     display: grid; grid-template-columns: calc(3 * var(--col) + 2 * var(--gutter)) minmax(0, 1fr); gap: 16px var(--gutter); align-items: center;
     padding: 16px 0; border-bottom: 1px solid var(--rule);
-  }
-  .disclosure { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase; color: var(--mark); display: inline-flex; align-items: center; gap: 8px; }
-  .disclosure::before {
-    content: ""; width: 0; height: 0; border-left: 7px solid var(--mark);
-    border-top: 5px solid transparent; border-bottom: 5px solid transparent;
   }
   .link { color: var(--mark); font-weight: 600; white-space: nowrap; text-decoration: none; }
   a.link:hover { text-decoration: underline; }
@@ -278,16 +273,15 @@
 <h2>Action vocabulary</h2>
 <p>Four marks, each meaning one thing. A reader should know what will happen before&nbsp;clicking.</p>
     <div class="marks">
-      <div class="mark-row"><div><span class="disclosure">Read the full manifesto</span></div><p>Opens&nbsp;in&nbsp;place</p></div>
-      <div class="mark-row"><div><span class="link">Read the proposition&nbsp;&gt;</span></div><p>Goes&nbsp;somewhere</p></div>
+      <div class="mark-row"><div><span class="compose-toggle">Read the full manifesto</span></div><p>Opens&nbsp;in&nbsp;place</p></div>
+      <div class="mark-row"><div><span class="link">Read the proposition<span class="go" aria-hidden="true"></span></span></div><p>Goes&nbsp;somewhere</p></div>
       <div class="mark-row"><div><span class="btn">Join online</span></div><p>The&nbsp;one&nbsp;primary&nbsp;action</p></div>
       <div class="mark-row"><div><span class="outline">Next debate</span></div><p>Highlight,&nbsp;2px</p></div>
       <div class="mark-row"><div><span class="outline live">Live debate</span></div><p>While&nbsp;Join&nbsp;is&nbsp;open,&nbsp;6px</p></div>
     </div>
 <ul>
 <li><strong>Red label, a standalone action.</strong> Every action on its own line is set as a label, in red caps at the label size, and turns ink on hover. A link inside a sentence keeps the sentence&rsquo;s case. One action keeps one phrase and one mark wherever it is&nbsp;offered.</li>
-<li><strong>Solid triangle, opens in place.</strong> It leads the label, as in &ldquo;Read the full manifesto&rdquo; or &ldquo;Post in the Discourse&rdquo;, and turns as the panel opens. Offered elsewhere on the same page, it takes the reader to the panel, already&nbsp;open.</li>
-<li><strong>Trailing &ldquo;&gt;&rdquo;, goes somewhere.</strong> Another page, a sheet, or another site, as in &ldquo;Read the proposition&nbsp;&gt;&rdquo;. It never wraps across lines. When two sit side by side, a midpoint separates them so they never read as a breadcrumb path. Links to other sites open in a new&nbsp;tab.</li>
+<li><strong>One solid triangle, two directions.</strong> An equilateral triangle, half an em on each side, ends the label and is centered on the capitals. Pointing right, it goes somewhere, to another page, a sheet, or another site, as in &ldquo;Read the proposition&rdquo;. Pointing down, it opens in place, as in &ldquo;Read the full manifesto&rdquo;, and points up once open. Offered elsewhere on the same page, the down triangle takes the reader to the panel, already open. Both directions are the same shape, so they carry the same weight. A label never wraps across lines, and when two sit side by side, a midpoint separates them. Links to other sites open in a new&nbsp;tab.</li>
 <li><strong>Filled red button, the one primary action.</strong> There is one per view, &ldquo;Get debate notices by email&rdquo; in the hero and &ldquo;Join online&rdquo; when a debate is live. Inner padding is 5px 10px, set&nbsp;tight.</li>
 <li><strong>Red outline, 2px, a highlight.</strong> The weight of the section rule. It is reserved for the next debate&nbsp;card.</li>
 <li><strong>Take a side.</strong> The next debate&rsquo;s box gains one thin row, split in two, &ldquo;I agree&rdquo; and &ldquo;I disagree&rdquo;, set at the label size in sentence case. The side you take fills in ink. After you vote, and only from five votes, the divider slides to the split, and only the side ahead keeps its words, as in &ldquo;Agree&nbsp;62%&rdquo;. A few votes never show who voted what. The row hangs below the card, so the rules and links still line up across the row, and it leaves once Join&nbsp;opens.</li>
@@ -367,7 +361,7 @@
 <p>Readability is for everyone, so the system is held to the Web Content Accessibility Guidelines (WCAG 2.2) at level&nbsp;AA.</p>
 <ul>
 <li><strong>Contrast is measured, not judged by eye.</strong> Small text needs at least 4.5 to 1 against its ground. Ink on paper is 12.6 to 1 and soft ink is 6.0 to 1. Red, the color of every action, is 4.5 to 1 on paper and 4.9 to 1 on raised paper. It passes with no margin, so it is never lightened or set on a darker ground. Sage is 4.3 to 1 on paper and 4.7 to 1 on raised paper, so it is used only inside&nbsp;cards.</li>
-<li><strong>Color is never the only signal.</strong> A link is also bold or carries its &ldquo;&gt;&rdquo;. The next debate is marked by its outline and its position, and a live debate by its Join&nbsp;button.</li>
+<li><strong>Color is never the only signal.</strong> A link is also semibold or carries its&nbsp;triangle. The next debate is marked by its outline and its position, and a live debate by its Join&nbsp;button.</li>
 <li><strong>Every control can be reached and seen by keyboard.</strong> Links, buttons, and fields show a 2px red outline when focused. A skip link, hidden until it is reached, leads past the navigation to the&nbsp;content.</li>
 <li><strong>Targets are at least 24px tall.</strong> Buttons, navigation, and jump links meet that size, which is one step of the spacing system. Links inside running text follow the&nbsp;line.</li>
 <li><strong>Motion yields to the reader.</strong> Smooth scrolling and transitions stop when the reader&rsquo;s system asks for reduced&nbsp;motion.</li>
@@ -402,7 +396,7 @@
   </section>
 
   <footer>
-    <p class="online">These principles live at <a class="link" href="https://intentcollective.design/principles/">intentcollective.design/principles&nbsp;&gt;</a></p>
+    <p class="online">These principles live at <a class="link" href="https://intentcollective.design/principles/">intentcollective.design/principles<span class="go" aria-hidden="true"></span></a></p>
   </footer>
 
 </div>
@@ -410,7 +404,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; <span id="year"></span> intent collective&trade;<span class="sep"> &middot; </span><a class="footer-link" href="/principles/" aria-current="page">Visual Identity Principles&nbsp;&gt;</a></span>
+    <span>&copy; <span id="year"></span> intent collective&trade;<span class="sep"> &middot; </span><a class="footer-link" href="/principles/" aria-current="page">Visual Identity Principles<span class="go" aria-hidden="true"></span></a></span>
     <span><a href="mailto:intentcollectivedesign@gmail.com">intentcollectivedesign@gmail.com</a></span>
   </div>
 </footer>

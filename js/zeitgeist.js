@@ -187,7 +187,7 @@ function showDetail(entry) {
     <h1>${escapeHTML(entry.title)}</h1>
     <div class="post-meta">${escapeHTML([entry.date ? formatDate(entry.date) : "", entry.name].filter(Boolean).join(" \u00b7 "))}</div>
     <div class="post-body"><p>${escapeHTML(entry.preview)}</p></div>
-    <a class="btn-primary" href="${escapeHTML(entry.link)}" target="_blank" rel="noopener">Visit link &gt;</a>
+    <a class="btn-primary" href="${escapeHTML(entry.link)}" target="_blank" rel="noopener">Visit link<span class="go" aria-hidden="true"></span></a>
   `;
   typeset(detailEl);
   document.getElementById("back-link").addEventListener("click", (ev) => {
