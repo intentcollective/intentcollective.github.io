@@ -148,6 +148,7 @@
     .article > section > .side-fig { float: left; clear: left; width: calc(var(--hang) - var(--gutter)); min-width: 0; margin: 6px 0 16px 0; }   /* 6px, the top of the capitals in the first line beside it */
     .side-fig .id-logo, .side-fig .id-wordmark { margin: 0; }
     .side-fig .id-logo { width: calc(2 * var(--page-col) + var(--gutter)); }
+    .article > section > h2:has(+ h3) { margin-top: -10px; }   /* on the baseline of the label beside it */
     .side-fig .id-wordmark { width: 100%; }
     .article > section > .side-fig--wordmark { margin-top: calc(6px - 0.0477 * (var(--hang) - var(--gutter))); }   /* its capitals, not the hanging ™, on the hangline */   /* the whole wordmark stays in the margin, clear of the text */
   }
