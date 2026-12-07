@@ -75,6 +75,8 @@ function rowsToEntries(rows) {
   const iLink = idx("link");
   const iDate = idx("date");
   const iPreview = idx("preview");
+  const iImage = idx("image");
+  const iSource = idx("source");
 
   return rows.slice(1).map((r, i) => {
     const title = iTitle > -1 ? (r[iTitle] || "").trim() : "Untitled";
@@ -85,6 +87,8 @@ function rowsToEntries(rows) {
       link: iLink > -1 ? (r[iLink] || "").trim() : "",
       date,
       preview: iPreview > -1 ? (r[iPreview] || "").trim() : "",
+      image: iImage > -1 ? (r[iImage] || "").trim() : "",
+      source: iSource > -1 ? (r[iSource] || "").trim() : "",
       slug: slugify(title) + "-" + (date ? date.replace(/[^0-9]/g, "") : i),
     };
   }).filter(e => e.link);
@@ -124,6 +128,35 @@ function hostFromURL(url) {
   catch { return ""; }
 }
 
+
+/* ---------------- preview images ---------------- */
+
+// The posting script saves each link's preview image address and the
+// publisher's name into the sheet. The image stays on the publisher's
+// server; nothing is copied to this site. YouTube thumbnails are built
+// from the video ID, so they work even on rows posted before that.
+function youTubeId(url) {
+  try {
+    const u = new URL(url), h = u.hostname.replace(/^(www|m)\./, "");
+    if (h === "youtu.be") return u.pathname.slice(1).split("/")[0];
+    if (h === "youtube.com") {
+      if (u.searchParams.get("v")) return u.searchParams.get("v");
+      const m = u.pathname.match(/^\/(shorts|embed|live)\/([^/?]+)/);
+      if (m) return m[2];
+    }
+  } catch {}
+  return "";
+}
+function imageFor(e) {
+  if (/^https:\/\//.test(e.image)) return e.image;
+  const id = youTubeId(e.link);
+  return id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg" : "";
+}
+function sourceFor(e) {
+  if (e.source) return e.source;
+  return youTubeId(e.link) ? "YouTube" : hostFromURL(e.link);
+}
+
 /* ---------------- list view ---------------- */
 
 function setState(message, isError) {
@@ -151,14 +184,26 @@ function renderEntries(entries) {
   currentEntries.forEach(e => {
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "entry-card";
+    card.className = "entry-card entry-card--zg";
     card.innerHTML = `
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="source">${escapeHTML(sourceFor(e))}</div>
       <h3>${escapeHTML(e.title)}</h3>
       <p class="excerpt">${escapeHTML(excerpt(e.preview, 220))}</p>
       <div class="byline">${[e.date ? `<span class="by-date">${escapeHTML(formatDate(e.date))}</span>` : "", e.name ? `<span class="by-name">${escapeHTML(e.name)}</span>` : ""].filter(Boolean).join('<span class="by-sep"> \u00b7 </span>')}</div>
     `;
     card.addEventListener("click", () => { location.hash = "link-" + e.slug; });
     gridEl.appendChild(card);
+    const src = imageFor(e);
+    if (src) {
+      // Shown only once it loads, so a moved or deleted image leaves the row text only.
+      const img = new Image();
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      img.decoding = "async";
+      img.onload = () => { card.querySelector(".thumb").appendChild(img); card.classList.add("has-thumb"); };
+      img.src = src;
+    }
   });
 
   stateEl.hidden = true;
@@ -183,7 +228,7 @@ function showDetail(entry) {
   detailEl.hidden = false;
   detailEl.innerHTML = `
     <a href="#" class="back-link" id="back-link">← All links</a>
-    <div class="mark-label">${escapeHTML(hostFromURL(entry.link) || "Link")}</div>
+    <div class="mark-label">${escapeHTML(sourceFor(entry) || "Link")}</div>
     <h1>${escapeHTML(entry.title)}</h1>
     <div class="post-meta">${escapeHTML([entry.date ? formatDate(entry.date) : "", entry.name].filter(Boolean).join(" \u00b7 "))}</div>
     <div class="post-body"><p>${escapeHTML(entry.preview)}</p></div>
