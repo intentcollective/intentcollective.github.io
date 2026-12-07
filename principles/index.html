@@ -66,7 +66,7 @@
   strong { font-weight: 600; }
   .soft { color: var(--ink-soft); }
   .nw { white-space: nowrap; }
-  .id-logo { display: block; width: calc(2 * var(--col) + var(--gutter)); height: auto; margin: 4px 0 16px; }
+  .id-logo { display: block; width: calc(3 * var(--col) + 2 * var(--gutter)); min-width: 200px; height: auto; margin: 4px 0 16px; }   /* three columns, like the painting */
   .credit { font-size: var(--fs-label); color: var(--ink-soft); margin: -8px 0 16px; }
   .id-wordmark { display: block; width: calc((3 * var(--col) + 2 * var(--gutter)) * 281.1 / 258.54); max-width: none; height: auto; margin: 4px 0 16px; }   /* the E ends on column 3, the ™ hangs */
   .g-pop, .g-pop-face { font-family: "Poppins", sans-serif; font-feature-settings: normal; }
@@ -147,7 +147,7 @@
   @media (min-width: 1280px) {
     .article > section > .side-fig { float: left; clear: left; width: calc(var(--hang) - var(--gutter)); min-width: 0; margin: 6px 0 16px 0; }   /* 6px, the top of the capitals in the first line beside it */
     .side-fig .id-logo, .side-fig .id-wordmark { margin: 0; }
-    .side-fig .id-logo { width: calc(2 * var(--page-col) + var(--gutter)); }
+    .side-fig .id-logo { width: 100%; min-width: 0; }   /* the full three-column margin, like the painting */
     .article > section > h2:has(+ h3) { margin-top: -10px; }   /* on the baseline of the label beside it */
     .side-fig .id-wordmark { width: 100%; }
     .article > section > .side-fig--wordmark { margin-top: calc(6px - 0.0477 * (var(--hang) - var(--gutter))); }   /* its capitals, not the hanging ™, on the hangline */   /* the whole wordmark stays in the margin, clear of the text */
