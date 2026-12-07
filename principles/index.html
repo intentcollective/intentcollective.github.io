@@ -135,6 +135,20 @@
   }
   /* A glyph in running text sits like a letter, with no extra space before it. */
   .article p .hg { margin-left: 0; }
+  /* Figures beside the text. Below 1280px they sit in the text column.
+     From 1280px they hang in the margin, columns 1 to 3, on the same
+     hangline as the text beside them. */
+  .side-fig { margin: 4px 0 16px; }
+  .side-fig .credit { margin: 8px 0 0; }
+  .side-fig .id-logo { margin-bottom: 0; }
+  .side-fig--painting { width: calc(3 * var(--col) + 2 * var(--gutter)); min-width: 200px; margin-top: 24px; }
+  .painting { display: block; width: 100%; height: auto; box-sizing: border-box; border: 1px solid var(--rule); }   /* the canvas edge against a paper of the same color */
+  @media (min-width: 1280px) {
+    .article > section > .side-fig { float: left; clear: left; width: calc(var(--hang) - var(--gutter)); min-width: 0; margin: 7px 0 16px 0; }   /* 7px, the top of the capitals in the first line beside it */
+    .side-fig .id-logo, .side-fig .id-wordmark { margin: 0; }
+    .side-fig .id-logo { width: calc(2 * var(--page-col) + var(--gutter)); }
+    .side-fig .id-wordmark { width: 100%; }   /* the whole wordmark stays in the margin, clear of the text */
+  }
 </style>
 </head>
 <body>
@@ -170,15 +184,15 @@
 <p>This is why our site takes the form and structure of traditional typography. History is the foundation everything is built on. Even set in a contemporary sans, the site follows the discipline of the printed page, with a set measure, an even rag, words tied against bad breaks, footnote marks, a Garamond wordmark in small capitals, and the&nbsp;pilcrow.</p>
 <p>The same holds for how we learn. Learning through open debate came before the institutions built around it. The word academy comes from Plato&rsquo;s Academy, which met in a public grove outside Athens and, by tradition, charged no fees. The medieval university began as a <em>universitas</em>, a guild of masters and students. Intent Collective credits that origin and carries it forward, free, open, and built on&nbsp;debate.</p>
 <h3>The logo</h3>
-    <img class="id-logo" src="/assets/logo-mark.png?v=3" alt="Intent Collective logo, Deucalion and Pyrrha">
-    <p class="credit"><em>Deucalion and Pyrrha. Engraving by Virgil Solis for Ovid&rsquo;s <em>Metamorphoses</em>, Book I, 347&ndash;415. Fol. 7v, image 11. 1563.</em></p>
+    <figure class="side-fig"><img class="id-logo" src="/assets/logo-mark.png?v=3" alt="Intent Collective logo, Deucalion and Pyrrha">
+    <figcaption class="credit"><em>Deucalion and Pyrrha. Engraving by Virgil Solis for Ovid&rsquo;s <em>Metamorphoses</em>, Book I, 347&ndash;415. Fol. 7v, image 11. 1563.</em></figcaption></figure>
 <p>In Greek myth, Deucalion, son of Prometheus, and Pyrrha, daughter of Epimetheus and Pandora, were the only two people to survive the great flood sent by Zeus. Told by an oracle to cast the bones of their mother behind them, they understood the mother to be the Earth and threw stones over their shoulders. Deucalion&rsquo;s stones became men and Pyrrha&rsquo;s became women, a new human race made by human hands. Ovid tells the story in Book I of the <em>Metamorphoses</em>, and our mark comes from Virgil Solis&rsquo;s 1563 engraving for that book. The figures at the top of this page are those stones becoming people, from the same&nbsp;engraving.</p>
 <p>We see them as the first designers. They read the oracle&rsquo;s riddle and found its meaning. They threw the stones, an act of hand and order. The stones became living people. Meaning, craft, and life in others. That is design, then and now. Like them, we make what was not there, and what we make comes alive in the people who meet&nbsp;it.</p>
 <p>On the Index, the logo repeats that act. Click it, and Pyrrha throws a stone that lands on this page as the period of its title, the way intent becomes a designed&nbsp;outcome.</p>
 <p>Pyrrha is also the name of a city. In Italo Calvino&rsquo;s <em>Invisible Cities</em> (1972), Marco Polo long imagines Pyrrha as a fortified city on a bay. When he finally goes there, the real town takes the name, and the city he imagined is left without one. It did not disappear. It lost its name and its&nbsp;form.</p>
 <p>Design is a journey in search of its true expression. We look for the imagined Pyrrha, and when we find it, we give it a form for the first time. That form is unexpected because it had never been seen. It is sophisticated and impactful, and it keeps imagination open instead of replacing it. The name comes from the Greek <em>pyrrh&oacute;s</em>, flame-colored. Pyrrha is the red one, and red is our only&nbsp;color.</p>
 <h3>The wordmark</h3>
-    <img class="id-wordmark" src="/assets/wordmark.svg?v=2" alt="Intent Collective wordmark">
+    <figure class="side-fig"><img class="id-wordmark" src="/assets/wordmark.svg?v=2" alt="Intent Collective wordmark"></figure>
 <p>The wordmark is set in Adobe Garamond small capitals. Adobe Garamond was drawn by Robert Slimbach and released in 1989 as Adobe&rsquo;s first historical revival. It interprets Claude Garamond&rsquo;s roman and Robert Granjon&rsquo;s italic, and Slimbach studied the originals at the Plantin-Moretus Museum in Antwerp. Its sources are the same two hands behind EB Garamond, so the wordmark and the manifesto quote speak from one&nbsp;tradition.</p>
 <p>Garamond descends from the roman types cut in sixteenth-century Paris by Claude Garamond, who followed the model Francesco Griffo cut for Aldus Manutius in Venice in 1495. These are Garaldes, a name joining Garamond and Aldine. They are old-style humanist serifs with an organic structure close to the pen, restrained stroke contrast, and a diagonal axis. Five centuries of book printing have proved their elegance and&nbsp;legibility.</p>
 <p>Small capitals take the form of uppercase letters at the height of the lowercase. Well-drawn small capitals are not shrunken capitals. They keep the stroke weight of the text and are slightly wider, so the whole word sits in one even color. That is the harmony of diversity the collective aspires to, distinct voices in one measure. Their forms are also low and wide. They stand on the baseline and reach about the meanline, the top of the x-height, often rising just above it, so they look stable and grounded. They express the security and stability of the&nbsp;collective.</p>
@@ -262,9 +276,9 @@
   <section>
 <h2>Color and emphasis</h2>
 <p>A canvas field with black and one red. Color is semantic, never&nbsp;decorative.</p>
-<figure class="malevich" style="margin: 24px 0 16px; width: calc(3 * var(--col) + 2 * var(--gutter)); min-width: 200px;">
-<img src="/images/malevich-black-square-red-square-1915.jpg" alt="Kazimir Malevich, Black Square and Red Square, 1915. A black square and a smaller tilted red square on a white canvas." style="display:block; width:100%; height:auto;">
-<figcaption class="credit" style="margin: 8px 0 0;">Kazimir Malevich, <em>Painterly Realism of a Boy with a Knapsack, Color Masses in the Fourth Dimension</em>, 1915. Oil on canvas, 71.1&nbsp;&times;&nbsp;44.5&nbsp;cm. The Museum of Modern Art, New&nbsp;York.</figcaption>
+<figure class="side-fig side-fig--painting">
+<img class="painting" src="/images/malevich-black-square-red-square-1915.jpg" alt="Kazimir Malevich, Black Square and Red Square, 1915. A black square and a smaller tilted red square on a white canvas.">
+<figcaption class="credit">Kazimir Malevich, <em>Painterly Realism of a Boy with a Knapsack, Color Masses in the Fourth Dimension</em>, 1915. Oil on canvas, 71.1&nbsp;&times;&nbsp;44.5&nbsp;cm. The Museum of Modern Art, New&nbsp;York.</figcaption>
 </figure>
 <p>The palette comes from one painting, Kazimir Malevich&rsquo;s <em>Painterly Realism of a Boy with a Knapsack, Color Masses in the Fourth Dimension</em>, 1915, often called <em>Black Square and Red Square</em>. Malevich founded Suprematism around 1913, the first movement of pure geometric abstraction in painting. He defined it as &ldquo;the supremacy of pure feeling in creative art.&rdquo; We tend to think of feeling as organic and of geometry as reason. Malevich carried feeling in the most geometric forms there are, a black square and a red square on a white&nbsp;field.</p>
 <p>His forms became a language of design. At Vitebsk in 1919 Malevich became a major influence on El Lissitzky, who turned Suprematist forms toward use in books, posters, and exhibitions and carried them to Berlin, the Bauhaus, and de Stijl. His 1922 book <em>About Two Squares</em> tells the story of a black and a red square. Meggs writes that Lissitzky &ldquo;profoundly influenced the course of graphic design.&rdquo; Malevich&rsquo;s own treatise was published in 1927 as Bauhaus Book No.&nbsp;11. The two squares stand near the beginning of graphic design as we know&nbsp;it.</p>
