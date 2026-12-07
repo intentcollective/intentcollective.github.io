@@ -209,7 +209,6 @@ h1, h3 { letter-spacing: -0.015em; }   /* semibold headings set a touch tighter 
    Bold is used once, for the homepage headline. */
 b, strong { font-weight: 600; }
 
-.brand { font-size: 0.9em; }     /* the name in capitals sits a little smaller */
 
 /* Drawn heading glyphs (Fellows, Foundation, Methodology): one stroke
    weight, the same size and weight in every browser. */
