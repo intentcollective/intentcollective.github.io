@@ -61,14 +61,14 @@
 
 :root {
   /* color */
-  --paper: #E4E1D6;
-  --paper-raised: #EDEAE0;
-  --ink: #211F1A;
-  --ink-soft: #55534A;
-  --mark: #B23A2E;
+  --paper: #DEDAD1;
+  --paper-raised: #EAE7E1;
+  --ink: #232323;
+  --ink-soft: #4C4B49;
+  --mark: #99413D;
   --grid-line: #8FA6A340;
-  --rule: #211f1a26;
-  --rule-strong: #211f1a80;
+  --rule: #23232326;
+  --rule-strong: #23232380;
 
   /* type */
   --font: 'DM Sans', sans-serif;

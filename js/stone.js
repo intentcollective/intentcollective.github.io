@@ -49,7 +49,7 @@
     var r = { left: p.left, top: p.top, width: sw, height: sw * 47 / 54 };
     var flying = stone.cloneNode();
     flying.className = 'thrown-stone';
-    flying.src = '/assets/stone.png';   // the stone alone, without her fingers
+    flying.src = '/assets/stone.png?v=2';   // the stone alone, without her fingers
     flying.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px';
     document.body.appendChild(flying);
     stone.style.visibility = 'hidden';   // the stone has left: her hand is open and empty
@@ -112,7 +112,7 @@
     var period = document.createElement('span');
     period.className = 'stone-period';
     period.setAttribute('aria-hidden', 'true');
-    period.innerHTML = '<img src="/assets/stone.png" alt="">';
+    period.innerHTML = '<img src="/assets/stone.png?v=2" alt="">';
     title.appendChild(period);
     var land = function () {
       var t = period.getBoundingClientRect();

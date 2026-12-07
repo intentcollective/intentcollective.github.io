@@ -164,12 +164,12 @@ var CONFIRM_RESEND_MS = 60 * 60 * 1000;
 var SUBSCRIBE_REPLY = "Almost done. Check your inbox for an email from Intent Collective and click Confirm. If you don\u2019t see it, look in your Spam folder.";
 
 // Site colors, used in emails.
-var C_PAPER = "#E4E1D6";
-var C_RAISED = "#EDEAE0";
-var C_INK = "#211F1A";
-var C_SOFT = "#55534A";
-var C_MARK = "#B23A2E";
-var C_LINE = "#CFCBBE";
+var C_PAPER = "#DEDAD1";
+var C_RAISED = "#EAE7E1";
+var C_INK = "#232323";
+var C_SOFT = "#4C4B49";
+var C_MARK = "#99413D";
+var C_LINE = "#C8C4BC";
 
 /* ================= web app entry points ================= */
 
