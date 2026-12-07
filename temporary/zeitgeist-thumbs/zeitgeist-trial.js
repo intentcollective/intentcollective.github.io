@@ -167,7 +167,6 @@ function fillCard(card, link) {
     if (!meta.image) return;
     const img = new Image();
     img.alt = "";
-    img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
     img.onload = () => card.querySelector(".thumb").appendChild(img) && card.classList.add("has-thumb");
     img.src = meta.image;
