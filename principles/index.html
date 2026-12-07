@@ -147,7 +147,9 @@
   @media (min-width: 1280px) {
     .article > section > .side-fig { float: left; clear: left; width: calc(var(--hang) - var(--gutter)); min-width: 0; margin: 6px 0 16px 0; }   /* 6px, the top of the capitals in the first line beside it */
     .side-fig .id-logo, .side-fig .id-wordmark { margin: 0; }
-    .side-fig .id-logo { width: 100%; min-width: 0; }   /* the full three-column margin, like the painting */
+    .side-fig .id-logo { width: 100%; min-width: 0; }
+    .article > section > .grid-figs.side-fig { display: block; }   /* the two grid diagrams stacked in the margin, three columns wide */
+    .grid-figs.side-fig figure + figure { margin-top: 24px; }   /* the full three-column margin, like the painting */
     .article > section > h2:has(+ h3) { margin-top: -10px; }   /* on the baseline of the label beside it */
     .side-fig .id-wordmark { width: 100%; }
     .article > section > .side-fig--wordmark { margin-top: calc(6px - 0.0477 * (var(--hang) - var(--gutter))); }   /* its capitals, not the hanging ™, on the hangline */   /* the whole wordmark stays in the margin, clear of the text */
@@ -330,7 +332,7 @@
   </section>
   <section>
 <h2>Grid and space</h2>
-    <div class="grid-figs">
+    <div class="grid-figs side-fig side-fig--grid">
       <figure><svg class="grid-diagram" viewBox="0 0 1204 800" role="img" aria-label="12 columns"><g class="gd-cols"><line x1="0" y1="120" x2="1204" y2="120"/><line x1="0" y1="680" x2="1204" y2="680"/><line x1="120.0" y1="120" x2="120.0" y2="680"/><line x1="189.3" y1="120" x2="189.3" y2="680"/><line x1="201.3" y1="120" x2="201.3" y2="680"/><line x1="270.7" y1="120" x2="270.7" y2="680"/><line x1="282.7" y1="120" x2="282.7" y2="680"/><line x1="352.0" y1="120" x2="352.0" y2="680"/><line x1="364.0" y1="120" x2="364.0" y2="680"/><line x1="433.3" y1="120" x2="433.3" y2="680"/><line x1="445.3" y1="120" x2="445.3" y2="680"/><line x1="514.7" y1="120" x2="514.7" y2="680"/><line x1="526.7" y1="120" x2="526.7" y2="680"/><line x1="596.0" y1="120" x2="596.0" y2="680"/><line x1="608.0" y1="120" x2="608.0" y2="680"/><line x1="677.3" y1="120" x2="677.3" y2="680"/><line x1="689.3" y1="120" x2="689.3" y2="680"/><line x1="758.7" y1="120" x2="758.7" y2="680"/><line x1="770.7" y1="120" x2="770.7" y2="680"/><line x1="840.0" y1="120" x2="840.0" y2="680"/><line x1="852.0" y1="120" x2="852.0" y2="680"/><line x1="921.3" y1="120" x2="921.3" y2="680"/><line x1="933.3" y1="120" x2="933.3" y2="680"/><line x1="1002.7" y1="120" x2="1002.7" y2="680"/><line x1="1014.7" y1="120" x2="1014.7" y2="680"/><line x1="1084.0" y1="120" x2="1084.0" y2="680"/></g><rect class="gd-page" x="0" y="0" width="1204" height="800"/></svg><figcaption>12 columns, wide screens</figcaption></figure>
       <figure><svg class="grid-diagram" viewBox="0 0 1204 800" role="img" aria-label="6 columns"><g class="gd-cols"><line x1="0" y1="120" x2="1204" y2="120"/><line x1="0" y1="680" x2="1204" y2="680"/><line x1="120.0" y1="120" x2="120.0" y2="680"/><line x1="260.7" y1="120" x2="260.7" y2="680"/><line x1="284.7" y1="120" x2="284.7" y2="680"/><line x1="425.3" y1="120" x2="425.3" y2="680"/><line x1="449.3" y1="120" x2="449.3" y2="680"/><line x1="590.0" y1="120" x2="590.0" y2="680"/><line x1="614.0" y1="120" x2="614.0" y2="680"/><line x1="754.7" y1="120" x2="754.7" y2="680"/><line x1="778.7" y1="120" x2="778.7" y2="680"/><line x1="919.3" y1="120" x2="919.3" y2="680"/><line x1="943.3" y1="120" x2="943.3" y2="680"/><line x1="1084.0" y1="120" x2="1084.0" y2="680"/></g><rect class="gd-page" x="0" y="0" width="1204" height="800"/></svg><figcaption>6 columns, tablets</figcaption></figure>
     </div>
