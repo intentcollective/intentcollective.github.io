@@ -182,8 +182,12 @@ function renderEntries(entries) {
 
   gridEl.innerHTML = "";
   currentEntries.forEach(e => {
-    const card = document.createElement("button");
-    card.type = "button";
+    // Each entry is a plain link to the article, opened in a new tab so
+    // Zeitgeist stays open behind it.
+    const card = document.createElement("a");
+    card.href = e.link;
+    card.target = "_blank";
+    card.rel = "noopener";
     card.className = "entry-card entry-card--zg";
     card.innerHTML = `
       <div class="thumb" aria-hidden="true"></div>
@@ -192,7 +196,6 @@ function renderEntries(entries) {
       <p class="excerpt">${escapeHTML(excerpt(e.preview, 220))}</p>
       <div class="byline">${[e.date ? `<span class="by-date">${escapeHTML(formatDate(e.date))}</span>` : "", e.name ? `<span class="by-name">${escapeHTML(e.name)}</span>` : ""].filter(Boolean).join('<span class="by-sep"> \u00b7 </span>')}</div>
     `;
-    card.addEventListener("click", () => { location.hash = "link-" + e.slug; });
     gridEl.appendChild(card);
     const src = imageFor(e);
     if (src) {
@@ -211,7 +214,7 @@ function renderEntries(entries) {
   typeset(gridEl);
 }
 
-/* ---------------- detail view + hash routing ---------------- */
+/* ---------------- hash routing ---------------- */
 
 function showList() {
   detailEl.hidden = true;
@@ -220,35 +223,12 @@ function showList() {
   stateEl.hidden = currentEntries.length !== 0;
 }
 
-function showDetail(entry) {
-  if (composerRegionEl) composerRegionEl.hidden = true;
-  gridEl.hidden = true;
-  stateEl.hidden = true;
-
-  detailEl.hidden = false;
-  detailEl.innerHTML = `
-    <a href="#" class="back-link" id="back-link">← All links</a>
-    <div class="mark-label">${escapeHTML(sourceFor(entry) || "Link")}</div>
-    <h1>${escapeHTML(entry.title)}</h1>
-    <div class="post-meta">${escapeHTML([entry.date ? formatDate(entry.date) : "", entry.name].filter(Boolean).join(" \u00b7 "))}</div>
-    <div class="post-body"><p>${escapeHTML(entry.preview)}</p></div>
-    <a class="btn-primary" href="${escapeHTML(entry.link)}" target="_blank" rel="noopener">Visit link<span class="go" aria-hidden="true"></span></a>
-  `;
-  typeset(detailEl);
-  document.getElementById("back-link").addEventListener("click", (ev) => {
-    ev.preventDefault();
-    history.pushState("", document.title, window.location.pathname + window.location.search);
-    showList();
-  });
-  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-}
-
 function handleHash() {
   const hash = decodeURIComponent(location.hash || "");
   if (hash.startsWith("#link-")) {
     const slug = hash.slice(6);
     const entry = currentEntries.find(e => e.slug === slug);
-    if (entry) { showDetail(entry); return; }
+    if (entry) { location.replace(entry.link); return; }   // links shared before entries opened directly
   }
   showList();
 }
