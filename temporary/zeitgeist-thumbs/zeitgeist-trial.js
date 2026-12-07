@@ -155,8 +155,9 @@ async function lookUp(link) {
       if (j.status === "success") meta = { image: (j.data.image && j.data.image.url) || "", source: j.data.publisher || "" };
     } catch {}
   }
+  const found = !!meta.image;
   if (!meta.source) meta.source = hostFromURL(link);
-  cache[link] = meta; writeCache(cache);
+  if (found) { cache[link] = meta; writeCache(cache); }   // a failed lookup is tried again next visit
   return meta;
 }
 function fillCard(card, link) {
