@@ -193,7 +193,7 @@ function renderEntries(entries) {
       <div class="thumb" aria-hidden="true"></div>
       <div class="source">${escapeHTML(sourceFor(e))}</div>
       <h3>${escapeHTML(e.title)}</h3>
-      <p class="excerpt">${escapeHTML(excerpt(e.preview, 220))}</p>
+      <p class="excerpt">${escapeHTML(excerpt(e.preview, 500))}</p>
       <div class="byline">${[e.date ? `<span class="by-date">${escapeHTML(formatDate(e.date))}</span>` : "", e.name ? `<span class="by-name">${escapeHTML(e.name)}</span>` : ""].filter(Boolean).join('<span class="by-sep"> \u00b7 </span>')}</div>
     `;
     gridEl.appendChild(card);
