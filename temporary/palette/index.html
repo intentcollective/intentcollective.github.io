@@ -41,12 +41,14 @@ const PALETTES = {
        paper: "#D9DBD7", raised: "#E6E8E4", ink: "#1C1E1C", soft: "#4E524E", mark: "#B3192E" },
   d: { name: "D Kruger", note: "Kruger inspired. Halftone gray paper #EDEDED, white cards, true black, hot red #C8201A (4.9:1). Her brighter red fails 4.5:1 on gray, so it is pulled back slightly.",
        paper: "#EDEDED", raised: "#FFFFFF", ink: "#111111", soft: "#555555", mark: "#C8201A" },
-  e: { name: "E Malevich, MoMA", note: "Sampled from MoMA's own photograph of the painting: canvas #D3CFC6, black #242323, red #99403E. That red is 4.3:1 on this canvas, so it is darkened a touch to #923C3A (4.6:1).",
+  e: { name: "E Malevich, Commons", note: "Sampled from the Wikimedia Commons copy of MoMA's photograph: canvas #D3CFC6, black #242323, red #99403E. That red is 4.3:1 on this canvas, so it is darkened a touch to #923C3A (4.6:1).",
        paper: "#D3CFC6", raised: "#DEDBD3", ink: "#242323", soft: "#55524C", mark: "#923C3A" },
   f: { name: "F Rothko", note: "Rothko inspired. Warm wall white #EFEAE3, ink and soft ink pulled toward deep oxblood, cadmium red #C4120C (5.1:1).",
        paper: "#EFEAE3", raised: "#F7F3ED", ink: "#2A0F0D", soft: "#6B3A35", mark: "#C4120C" },
   g: { name: "G Malevich, your photo", note: "Sampled from the photo you sent: canvas #E5DCC6, black #0B0505, red #AD1702 (5.3:1). Warmer and far more saturated than MoMA's photograph.",
-       paper: "#E5DCC6", raised: "#EEE7D6", ink: "#0B0505", soft: "#524B40", mark: "#AD1702" }
+       paper: "#E5DCC6", raised: "#EEE7D6", ink: "#0B0505", soft: "#524B40", mark: "#AD1702" },
+  h: { name: "H Malevich, MoMA file", note: "Sampled from the MoMA-credited file you sent: canvas #E5E4DD, black #131212, red #A13635 (5.3:1), all used as measured. Same image size as the Commons copy, but brighter and less warm.",
+       paper: "#E5E4DD", raised: "#EFEFEA", ink: "#131212", soft: "#55544F", mark: "#A13635" }
 };
 const bar = document.getElementById("bar"), view = document.getElementById("view"),
       pageSel = document.getElementById("page"), note = document.getElementById("note");
