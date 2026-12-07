@@ -212,7 +212,24 @@ function renderEntries(entries) {
   stateEl.hidden = true;
   gridEl.hidden = false;
   typeset(gridEl);
+  fitExcerpts();
 }
+
+// On wide screens the image sits beside the text. Give the excerpt as many
+// lines as the title leaves, so the text ends level with the image: four
+// lines under a one-line title, three under two, two under three.
+function fitExcerpts() {
+  if (!gridEl) return;
+  gridEl.querySelectorAll(".entry-card--zg").forEach(card => {
+    const h3 = card.querySelector("h3");
+    const lh = parseFloat(getComputedStyle(h3).lineHeight) || 1;
+    const titleLines = Math.max(1, Math.round(h3.getBoundingClientRect().height / lh));
+    card.style.setProperty("--excerpt-lines", Math.max(2, 5 - titleLines));
+  });
+}
+let fitTimer;
+window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitExcerpts, 100); });
+if (document.fonts) document.fonts.ready.then(fitExcerpts);
 
 /* ---------------- hash routing ---------------- */
 

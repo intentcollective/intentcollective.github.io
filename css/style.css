@@ -1324,4 +1324,5 @@ details[open] > summary::after { transform: rotate(180deg); }
   #entry-grid .entry-card--zg.has-thumb .thumb { grid-column: 2; grid-row: 1 / span 4; margin: 6px 0 0; align-self: start; }
   #entry-grid .entry-card--zg .source { order: 0; }
   #entry-grid .entry-card--zg .byline { padding-top: 0; }   /* beside the publisher's name */
+  #entry-grid .entry-card--zg .excerpt { -webkit-line-clamp: var(--excerpt-lines, 3); line-clamp: var(--excerpt-lines, 3); }   /* set by zeitgeist.js to end level with the image */
 }
