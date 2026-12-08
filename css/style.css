@@ -778,7 +778,7 @@ details[open] > summary::after { transform: rotate(180deg); }
 .field select:focus { outline: 2px solid var(--mark); outline-offset: 1px; }
 
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
-.field-hint { color: var(--ink-soft); margin: var(--s0) 0 0; min-height: 1em; }
+.field-hint { color: var(--ink-soft); margin: var(--s0) 0 0; }
 #d-when-preview { white-space: pre-line; }
 
 .composer-actions { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
@@ -787,7 +787,9 @@ details[open] > summary::after { transform: rotate(180deg); }
 .composer-status { font-weight: 500; }
 .composer-status.is-error,
 .field-hint.is-error { color: var(--mark); }
-.field-hint.is-error:empty { display: none; }
+/* An empty hint takes no space, so every field sits the same distance
+   from the next. */
+.field-hint:empty { display: none; }
 .composer-status.is-ok { color: var(--ink-soft); }
 
 .notice-signup { margin-top: var(--s4); }
