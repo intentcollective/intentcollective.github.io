@@ -835,6 +835,17 @@ details[open] > summary::after { transform: rotate(180deg); }
 
 /* Discourse post picker */
 .post-picker { position: relative; }
+/* A default answer shown in the empty field: "No." in ink, as if chosen,
+   and the instruction in the placeholder's soft ink. It goes as soon as
+   anything is typed. A real placeholder cannot mix two colors. */
+.picker-default {
+  position: absolute; left: calc(var(--s2) + 1px); top: 50%; transform: translateY(-50%);
+  font-size: var(--fs-body); color: var(--ink-soft); pointer-events: none; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 2 * var(--s2));
+}
+.picker-default .is-answer { color: var(--ink); }
+.post-picker input:not(:placeholder-shown) + .picker-default { display: none; }
+@media (max-width: 479px) { .picker-default .if-room { display: none; } }   /* "type to" drops where the field is too narrow */
 
 .post-results {
   position: absolute;

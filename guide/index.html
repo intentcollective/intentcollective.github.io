@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Poppins:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261208c">
+<link rel="stylesheet" href="/css/style.css?v=20261208d">
 <style>
   :root {
     --paper: #DEDAD1; --raised: #EAE7E1; --ink: #232323; --ink-soft: #4C4B49;
@@ -309,7 +309,8 @@ Zoom or another platform is fine if it runs a full hour with a waiting room. Zoo
       <div class="field">
         <label for="dc-follows">Follow-up to an earlier post?</label>
         <div class="post-picker">
-          <input type="text" id="dc-follows" autocomplete="off" placeholder="No. If yes, type to search posts.">
+          <input type="text" id="dc-follows" autocomplete="off" placeholder=" " aria-describedby="dc-follows-default">
+          <span class="picker-default" id="dc-follows-default"><span class="is-answer">No.</span> If yes, <span class="if-room">type to </span>search&nbsp;posts.</span>
           <div id="dc-follows-results" class="post-results" role="listbox" hidden></div>
         </div>
         <p class="field-hint" id="dc-follows-chosen"></p>
