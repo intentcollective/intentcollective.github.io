@@ -777,7 +777,7 @@ details[open] > summary::after { transform: rotate(180deg); }
 .field textarea:focus,
 .field select:focus { outline: 2px solid var(--mark); outline-offset: 1px; }
 
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--s2); }   /* stacked on phones, the fields keep the 24px between fields */
 .field-hint { color: var(--ink-soft); margin: var(--s0) 0 0; }
 #d-when-preview { white-space: pre-line; }
 
