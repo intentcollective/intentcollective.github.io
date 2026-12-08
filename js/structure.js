@@ -271,6 +271,7 @@ function rowsToDebates(rows) {
   const idx = (name) => header.indexOf(name);
   const iHost = idx("host"), iDate = idx("date"), iSubject = idx("subject");
   const iDiscourse = idx("discourse"), iMeeting = idx("meeting");
+  const iLanguage = idx("language");
   const iStatus = idx("status"), iEventId = idx("event id"), iDebateId = idx("debate id");
   const cell = (r, i) => (i > -1 ? (r[i] || "").trim() : "");
 
@@ -281,6 +282,7 @@ function rowsToDebates(rows) {
       subject: cell(r, iSubject),
       discourse: safeUrl(cell(r, iDiscourse)),
       meeting: safeUrl(cell(r, iMeeting)),
+      language: cell(r, iLanguage) || "English",
       eventId: cell(r, iEventId),
       debateId: cell(r, iDebateId),
       cancelled: /^cancel+ed$/i.test(cell(r, iStatus)),
@@ -332,7 +334,7 @@ function debateRowHTML(d, isPast, isNext) {
       <div class="entry-meta"${d.cancelled || isPast || isNext ? "" : " hidden"}><span>${d.cancelled ? "Cancelled" : isPast ? "Debate" : isNext ? "Next debate" : ""}</span></div>
       <div class="debate-head">
         <h3>${escapeHTML(d.subject)}</h3>
-        ${d.host ? `<div class="debate-host">Hosted by ${escapeHTML(d.host)}</div>` : ""}
+        ${d.host ? `<div class="debate-host">Hosted by ${escapeHTML(d.host)}${d.language && d.language !== "English" ? ` \u00b7 In ${escapeHTML(d.language)}` : ""}</div>` : ""}
         ${debateWhenHTML(d, live)}
       </div>
       ${d.meeting && live ? joinSlotHTML(d) : ""}
@@ -607,6 +609,7 @@ function initForms() {
     const subject = smartQuotes($("d-subject").value.trim());
     const discourse = safeUrl(chosenPostUrl || $("d-post").value);
     const meeting = safeUrl($("d-meeting").value);
+    const language = $("d-language").value || "English";
     const password = $("d-password").value;
 
     if (!host || !parts || !subject) {
@@ -634,14 +637,15 @@ function initForms() {
     try {
       const data = await postJSON({
         type: "debate", host, date, startUtc: start.toISOString(),
-        subject, discourse, meeting, password,
+        subject, discourse, meeting, language, password,
       });
       if (data.status !== "ok") {
         setStatus(status, data.message || "Something went wrong. Try again.", "error");
       } else {
-        debates.push({ host, subject, discourse, meeting, start });
+        debates.push({ host, subject, discourse, meeting, language, start });
         renderDebates();
         ["d-subject", "d-post", "d-meeting", "d-password", "d-when"].forEach(id => { $(id).value = ""; });
+        $("d-language").value = "English";
         chosenPostUrl = "";
         $("d-post-chosen").textContent = "";
         $("d-when-preview").textContent = "";

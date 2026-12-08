@@ -29,7 +29,7 @@ One posting password covers every form. It lives in the `PASSWORD` Script Proper
 
 **Debate Schedule** (its script, `apps-script/debate-schedule.gs`, is bound to it). Shared with Principals as Editors.
 
-- Tab `Debate Schedule`: `Host | Date | Subject | Status | Discourse | Meeting | Added | Event ID | Announced | Debate ID`. Date is US Eastern as plain text, `2027-04-03 10:00`. Status is a dropdown, `scheduled` or `cancelled`. The script keeps the last four columns, which are protected. The form and the script allow one debate per US Eastern day. A cancelled row frees its day.
+- Tab `Debate Schedule`: `Host | Date | Subject | Status | Discourse | Meeting | Added | Event ID | Announced | Debate ID | Language`. Language is one of the names in `LANGUAGES` in the script, English by default, and shows on cards and in emails only when it is not English. To add a language, add it to `LANGUAGES` and to the guide form. Date is US Eastern as plain text, `2027-04-03 10:00`. Status is a dropdown, `scheduled` or `cancelled`. The script keeps Added, Event ID, Announced and Debate ID, which are protected. The form and the script allow one debate per US Eastern day. A cancelled row frees its day.
 - Tab `Password`, protected, editable by the owner only.
 - Tab `Votes`: `Date | Debate ID | Side | Voter`, made by the script on the first vote from Take a side on the Index. Anonymous, one row per browser and debate (Voter is a random token kept in that browser). Never publish it. The site only receives percentages, from five votes.
 - Publish to web covers the Debate Schedule tab only, as CSV. Never the entire document.

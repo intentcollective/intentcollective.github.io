@@ -218,6 +218,24 @@ function doGet(e) {
 // unpublished. Only percentages leave the sheet, and only from MIN_VOTES
 // votes, so a few votes never show who voted what.
 var VOTES_TAB = "Votes";
+
+// Languages a debate can be held in. English is the default and is never
+// shown on a card or in an email. Add a language here and in the guide's
+// form (guide/index.html, d-language) when a Principal can host in it.
+var LANGUAGES = ["English", "Arabic", "Chinese (Mandarin)", "French", "German",
+  "Hindi", "Italian", "Japanese", "Korean", "Russian", "Spanish"];
+
+function cleanLanguage(v) {
+  var s = String(v || "").trim();
+  return LANGUAGES.indexOf(s) > -1 ? s : "English";
+}
+
+// "Hosted by H.K." or "Hosted by H.K. \u00b7 In Japanese".
+function hostLine(d) {
+  var lang = cleanLanguage(d.language);
+  return "Hosted by " + d.host + (lang === "English" ? "" : " \u00b7 In " + lang);
+}
+
 var MIN_VOTES = 5;
 var VOTE_SIDES = ["agree", "disagree"];
 
@@ -525,6 +543,8 @@ function handleDebate(data) {
   ensureColumn(sheet, "status", "Status");
   ensureColumn(sheet, "announced", "Announced");
   ensureColumn(sheet, "debate id", "Debate ID");
+  ensureColumn(sheet, "language", "Language");
+  data.language = cleanLanguage(data.language);
   var start = debateStart(data.date);
   var taken = start ? debateOnDay(sheet, start) : null;
   if (taken) return respond({ status: "error", message: sameDayMessage(start, taken) });
@@ -535,6 +555,7 @@ function handleDebate(data) {
     "subject": data.subject,
     "discourse": data.discourse,
     "meeting": data.meeting,
+    "language": data.language,
     "status": "scheduled",
     "announced": start ? etWall(start) : data.date,
     "debate id": key,
@@ -975,6 +996,7 @@ function debateFromRow(r, c) {
     subject: subject,
     host: String(c["host"] !== undefined ? r[c["host"]] : "").trim(),
     discourse: String(c["discourse"] !== undefined ? r[c["discourse"]] : "").trim(),
+    language: cleanLanguage(c["language"] !== undefined ? r[c["language"]] : ""),
     date: etWall(start),
     startUtc: start.toISOString(),
     key: String(c["debate id"] !== undefined && r[c["debate id"]] ? r[c["debate id"]]
@@ -986,6 +1008,7 @@ function debateFromRow(r, c) {
 function debatePayload(d) {
   var p = {
     subject: d.subject, host: d.host, discourse: d.discourse,
+    language: cleanLanguage(d.language),
     date: d.date, startUtc: d.startUtc, key: d.key || ""
   };
   if (d.previous) p.previous = d.previous;
@@ -1013,7 +1036,7 @@ function dropQueued(ob, d, announced, status) {
   });
 }
 
-// Queued rows of this debate pick up a new subject, host or Discourse link.
+// Queued rows of this debate pick up a new subject, host, Discourse link or language.
 function refreshQueued(ob, d, announced) {
   var c = ob.t.col;
   ob.t.rows.forEach(function (row, i) {
@@ -1021,8 +1044,9 @@ function refreshQueued(ob, d, announced) {
     var p;
     try { p = JSON.parse(String(row[c["payload"]])); } catch (err) { return; }
     if (!payloadMatches(p, d, announced)) return;
-    if (p.subject === d.subject && p.host === d.host && p.discourse === d.discourse && (p.key || "") === d.key) return;
-    p.subject = d.subject; p.host = d.host; p.discourse = d.discourse; p.key = d.key;
+    var lang = cleanLanguage(d.language);
+    if (p.subject === d.subject && p.host === d.host && p.discourse === d.discourse && cleanLanguage(p.language) === lang && (p.key || "") === d.key) return;
+    p.subject = d.subject; p.host = d.host; p.discourse = d.discourse; p.language = lang; p.key = d.key;
     var json = JSON.stringify(p);
     ob.sheet.getRange(i + 2, c["payload"] + 1).setValue(json);
     row[c["payload"]] = json;
@@ -1518,7 +1542,7 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
       ? '<div style="' + S_LABEL + 'color:' + C_SOFT + ';margin:0 0 8px 0;">' + esc(top) + '</div>'
       : '') +
     '<div style="' + S_TITLE + 'color:' + C_INK + ';margin:0 0 8px 0;">' + esc(data.subject) + '</div>' +
-    '<div style="' + softStyle + 'margin:0 0 4px 0;">Hosted by ' + esc(data.host) + '</div>' +
+    '<div style="' + softStyle + 'margin:0 0 4px 0;">' + esc(hostLine(data)) + '</div>' +
     whenHtml +
     '<div style="border-top:1px dashed ' + C_LINE + ';margin:16px 0 0 0;padding:12px 0 0 0;' + S_LABEL + '">' +
     (data.discourse ? goLink(data.discourse, "Read the proposition") + '<br>' : '') +
@@ -1556,7 +1580,8 @@ function buildNoticeEmail(data, timeLines, recipient, hasLogo, type) {
 
   var text = EMAIL_INTRO[type] + "\n\n" +
     "Subject: " + data.subject + "\n" +
-    "Host: " + data.host + "\n\n";
+    "Host: " + data.host + "\n" +
+    (cleanLanguage(data.language) === "English" ? "" : "Language: " + cleanLanguage(data.language) + "\n") + "\n";
   if (isCancel) {
     text += "Was scheduled for: " + easternLine(data.date) + "\n\n" +
       (data.discourse ? "Read the proposition: " + data.discourse + "\n" : "") +
