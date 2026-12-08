@@ -73,6 +73,20 @@ Principals follow `/guide/`. The sheet is the master record. The site, the publi
 2. **Deploy > Manage deployments**, pencil, Version **New version**, **Deploy**. Execute as **Me**, access **Anyone**. Never **New deployment**, which changes the URL.
 3. Copy the code into `apps-script/` and commit, so the repo matches what runs.
 
+## Measurements
+
+The Principles page states the rules. These are the exact values behind them, moved here on Dec 8 2026. Keep them in step with `css/style.css`.
+
+- Grid: 12 columns on wide screens, 6 on tablets, 4 on phones. Wide screen columns 84px, gutters 12px. Spacing in 4px steps (4, 8, 12, 16, 24, 32, 48, 64, 96).
+- Cards: 1px border plus padding = 24px. Next debate 2px red outline, 6px from one hour before, padding reduced by the same amount so content stays put.
+- Leading: body 16/25.6 (1.6), pillar and company names 1.4, headings 1.12.
+- Tracking: all caps +0.04em. Semibold headings -0.015em, bold hero headline -0.005em.
+- Wordmark: header up to 32px tall, manifesto foot 28px. Logo mark matches the three-line headline from 1280px.
+- Ties: paragraphs 480px and wider tie the last three words, narrower ones two.
+- Triangle: equilateral, 0.5em sides. 12px between side-by-side action labels.
+- Menu: on the smallest phones, where a column is barely wider than a label, the labels spread evenly.
+- Contrast (WCAG AA needs 4.5:1 for small text), on paper #DEDAD1: ink 11.3:1, soft ink 6.3:1, red 4.7:1. Red on raised paper #EAE7E1: 5.4:1.
+
 ## Changing the site
 
 - Check every change at 1280, 390, and the narrow widths in between, in DM Sans, never a fallback face.
