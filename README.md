@@ -42,7 +42,7 @@ One posting password covers every form. It lives in the `PASSWORD` Script Proper
 
 Status `bounced`, `skip` or `unsubscribed` stops email. Subscribers get email only after confirming. To delete someone on request, delete their row.
 
-**Discourse**: `Name, Title, Date, Content, Link, Tag`. Content is simple HTML (`p, b, i, u, a, hr`) plus `[img:URL]` and `[video:URL]` (YouTube or Vimeo). Posts are corrected in the sheet. Changing a title changes the post's link.
+**Discourse**: `Name, Title, Date, Content, Link, Tag, Follows`. Follows holds the link to the earlier post a follow-up answers. The script adds the column the first time a follow-up is posted. The two posts link to each other on the site. Content is simple HTML (`p, b, i, u, a, hr`) plus `[img:URL]` and `[video:URL]` (YouTube or Vimeo). Posts are corrected in the sheet. Changing a title changes the post's link.
 
 **Zeitgeist**: `Name, Title, Link, Date, Preview`.
 

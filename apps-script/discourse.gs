@@ -34,14 +34,24 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
 
+    // A follow-up keeps the link to the earlier post in a Follows column,
+    // added at the end of the sheet the first time it is needed.
+    var follows = String(data.follows || "").trim();
+    if (!/^https:\/\/intentcollective\.design\/discourse\.html#post-[^\s"<>]+$/.test(follows)) follows = "";
+
     var lastCol = Math.max(sheet.getLastColumn(), 1);
     var header = sheet.getRange(1, 1, 1, lastCol).getValues()[0]
       .map(function (h) { return String(h).trim().toLowerCase(); });
+    if (follows && header.indexOf("follows") === -1) {
+      sheet.getRange(1, lastCol + 1).setValue("Follows");
+      header.push("follows");
+    }
 
     var row = header.map(function (key) {
       if (key === "name") return data.name;
       if (key === "title") return data.title;
       if (key === "content") return data.content;
+      if (key === "follows") return follows;
       if (key === "date") return new Date();
       return "";
     });

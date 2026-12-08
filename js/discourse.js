@@ -19,6 +19,7 @@
                or video. See expandMediaTags() below.
      Link    - optional URL to an external version of the piece
      Tag     - optional short tag/category
+     Follows - optional link to the earlier post this one follows up on
 
    SETUP: posting
    See README.md, "Enable posting from the site", to create the Apps Script
@@ -86,6 +87,7 @@ function rowsToEntries(rows) {
   const iContent = idx("content");
   const iLink = idx("link");
   const iTag = idx("tag");
+  const iFollows = idx("follows");
 
   return rows.slice(1).map((r, i) => {
     const title = iTitle > -1 ? (r[iTitle] || "").trim() : "Untitled";
@@ -97,6 +99,7 @@ function rowsToEntries(rows) {
       content: iContent > -1 ? (r[iContent] || "").trim() : "",
       link: iLink > -1 ? (r[iLink] || "").trim() : "",
       tag: iTag > -1 ? (r[iTag] || "").trim() : "",
+      follows: followSlug(iFollows > -1 ? r[iFollows] : ""),
       slug: slugify(title) + "-" + (date ? date.replace(/[^0-9]/g, "") : i),
       order: i,
     };
@@ -104,6 +107,13 @@ function rowsToEntries(rows) {
 }
 
 /* ---------------- helpers ---------------- */
+
+// The slug inside a post link (".../discourse.html#post-<slug>").
+function followSlug(url) {
+  const m = String(url || "").trim().match(/#post-(.+)$/);
+  if (!m) return "";
+  try { return decodeURIComponent(m[1]); } catch (err) { return m[1]; }
+}
 
 function slugify(str) {
   return (str || "post").toLowerCase().trim()
@@ -428,7 +438,9 @@ function showDetail(entry) {
     <div class="mark-label">${entry.tag ? escapeHTML(entry.tag) : "Discourse"}</div>
     <h1>${escapeHTML(entry.title)}</h1>
     <div class="post-meta">${escapeHTML([entry.date ? formatDate(entry.date) : "", entry.name || "Anonymous"].join(" \u00b7 ").replace(/^ \u00b7 /, ""))}</div>
+    ${followLineHTML(entry)}
     <div class="post-body">${expandMediaTags(sanitizeHTML(entry.content))}</div>
+    ${followUpsHTML(entry)}
   `;
   typeset(detailEl);
   document.getElementById("back-link").addEventListener("click", (ev) => {
@@ -437,6 +449,23 @@ function showDetail(entry) {
     showList();
   });
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+// "Follow-up to <earlier post>", under the post's name and date.
+function followLineHTML(entry) {
+  if (!entry.follows) return "";
+  const orig = currentEntries.find(e => e.slug === entry.follows);
+  const text = orig ? orig.title : "an earlier post";
+  return `<p class="post-follow">Follow-up to <a href="#post-${attr(encodeURIComponent(entry.follows))}">${escapeHTML(text)}</a></p>`;
+}
+
+// The posts that follow up on this one, oldest first, at the end of the post.
+function followUpsHTML(entry) {
+  const list = currentEntries.filter(e => e.follows === entry.slug).reverse();
+  if (!list.length) return "";
+  return `<div class="post-follows"><div class="post-follows-head">Follow-ups</div>` +
+    list.map(e => `<a href="#post-${attr(e.slug)}">${escapeHTML(e.title)}<span class="go" aria-hidden="true"></span></a>`).join("") +
+    `</div>`;
 }
 
 function handleHash() {
@@ -491,6 +520,7 @@ if (document.getElementById("dc-toggle")) try {
   const nameInput = document.getElementById("dc-name");
   const titleInput = document.getElementById("dc-title");
   const passwordInput = document.getElementById("dc-password");
+  const followsInput = document.getElementById("dc-follows");
 
   if (!ENDPOINT_READY) {
     composeToggle.hidden = true;
@@ -617,6 +647,12 @@ if (document.getElementById("dc-toggle")) try {
     titleInput.value = "";
     passwordInput.value = "";
     rteBody.innerHTML = "";
+    if (followsInput) {
+      followsInput.value = "";
+      followsInput.dataset.url = "";
+      const hint = document.getElementById("dc-follows-chosen");
+      if (hint) hint.textContent = "";
+    }
   }
 
   if (publishBtn) {
@@ -625,6 +661,13 @@ if (document.getElementById("dc-toggle")) try {
       const title = smartQuotes(titleInput.value.trim());
       const content = editorToContent(rteBody.innerHTML);
       const password = passwordInput.value;
+      // Only a link to a Discourse post counts. Plain typed text is ignored.
+      const followsRaw = followsInput ? (followsInput.dataset.url || "") : "";
+      const follows = followSlug(followsRaw) ? followsRaw : "";
+      if (followsInput && followsInput.value.trim() && !follows) {
+        setComposerStatus("Choose the earlier post from the list, or paste its Discourse link.", "error");
+        return;
+      }
 
       if (!name || !title || stripTags(content).trim().length === 0) {
         setComposerStatus("Name, title, and content are all required.", "error");
@@ -642,7 +685,7 @@ if (document.getElementById("dc-toggle")) try {
         const res = await fetch(POST_ENDPOINT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids CORS preflight
-          body: JSON.stringify({ name, title, content, password }),
+          body: JSON.stringify({ name, title, content, follows, password }),
         });
         const data = await res.json();
 
@@ -657,7 +700,7 @@ if (document.getElementById("dc-toggle")) try {
         const newEntry = {
           name, title, content,
           date: new Date().toISOString(),
-          link: "", tag: "",
+          link: "", tag: "", follows: followSlug(follows),
           slug: slugify(title) + "-" + Date.now(),
           order: Number.MAX_SAFE_INTEGER,
         };

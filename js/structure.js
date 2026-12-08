@@ -450,31 +450,46 @@ function postUrl(slug) {
   return new URL("/discourse.html#post-" + slug, location.href).href;
 }
 
-function refreshPostResults() {
-  const input = $("d-post");
-  const resultsEl = $("d-post-results");
-  const chosenEl = $("d-post-chosen");
+// One post picker, used by the debate form (the proposition post) and the
+// Discourse form (the post a new one follows up on). The chosen link is kept
+// in the input's data-url, so either form can read it.
+const PICKERS = {
+  proposition: { input: "d-post", results: "d-post-results", chosen: "d-post-chosen", name: "d-host" },
+  follows: { input: "dc-follows", results: "dc-follows-results", chosen: "dc-follows-chosen", name: "dc-name" },
+};
+
+function refreshPostResults(which) {
+  const cfg = PICKERS[which] || PICKERS.proposition;
+  const input = $(cfg.input);
+  const resultsEl = $(cfg.results);
+  const chosenEl = $(cfg.chosen);
   const raw = input.value.trim();
+  const choose = (url) => {
+    input.dataset.url = url;
+    if (cfg === PICKERS.proposition) chosenPostUrl = url;
+  };
 
   if (/^https?:\/\//i.test(raw)) {
-    chosenPostUrl = raw;
+    choose(raw);
     resultsEl.hidden = true;
     chosenEl.textContent = "Using the pasted link.";
     return;
   }
 
-  chosenPostUrl = "";
+  choose("");
   chosenEl.textContent = "";
 
   const q = raw.toLowerCase();
-  const host = $("d-host").value.trim().toLowerCase();
+  const host = ($(cfg.name) ? $(cfg.name).value : "").trim().toLowerCase();
   const isHosts = (p) => host && p.name.toLowerCase().includes(host);
 
   let list = discoursePosts.slice();
   if (q) list = list.filter(p => (p.title + " " + p.name).toLowerCase().includes(q));
-  else if (host && list.some(isHosts)) list = list.filter(isHosts);
+  else if (cfg === PICKERS.proposition && host && list.some(isHosts)) list = list.filter(isHosts);
 
-  list.sort((a, b) => (isHosts(b) - isHosts(a)) || (postTime(b) - postTime(a)));
+  // The proposition is usually the host's own post. A follow-up answers
+  // anyone's, so it lists the newest first.
+  list.sort((a, b) => (cfg === PICKERS.proposition ? isHosts(b) - isHosts(a) : 0) || (postTime(b) - postTime(a)));
 
   resultsEl.innerHTML = "";
   if (!list.length) {
@@ -498,7 +513,7 @@ function refreshPostResults() {
       m.textContent = p.name;
       btn.append(t, m);
       btn.addEventListener("click", () => {
-        chosenPostUrl = postUrl(p.slug);
+        choose(postUrl(p.slug));
         input.value = p.title;
         chosenEl.textContent = "Selected: " + p.title + (p.name ? " by " + p.name : "");
         resultsEl.hidden = true;
@@ -513,6 +528,20 @@ function refreshPostResults() {
     }
   }
   resultsEl.hidden = false;
+}
+
+function initPicker(which) {
+  const cfg = PICKERS[which];
+  if (!$(cfg.input)) return;
+  const run = () => refreshPostResults(which);
+  $(cfg.input).addEventListener("input", run);
+  $(cfg.input).addEventListener("focus", run);
+  if ($(cfg.name)) $(cfg.name).addEventListener("input", () => {
+    if (!$(cfg.results).hidden) run();
+  });
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest(".post-picker") || !ev.target.closest(".post-picker").contains($(cfg.input))) $(cfg.results).hidden = true;
+  });
 }
 
 /* ---------------- forms ---------------- */
@@ -588,14 +617,7 @@ function initForms() {
   // ----- debate form -----
   if ($("d-submit")) {
   $("d-when").addEventListener("input", updateWhenPreview);
-  $("d-post").addEventListener("input", refreshPostResults);
-  $("d-post").addEventListener("focus", refreshPostResults);
-  $("d-host").addEventListener("input", () => {
-    if (!$("d-post-results").hidden) refreshPostResults();
-  });
-  document.addEventListener("click", (ev) => {
-    if (!ev.target.closest(".post-picker")) $("d-post-results").hidden = true;
-  });
+  initPicker("proposition");
 
   if (endpointReady) setupToggle("debate-toggle", "debate-composer");
   $("debate-toggle").addEventListener("click", prefillWhen);
@@ -736,4 +758,5 @@ try {
 }
 
 loadDebates();
-if ($("d-post")) loadDiscoursePosts();
+if ($("d-post") || $("dc-follows")) loadDiscoursePosts();
+initPicker("follows");

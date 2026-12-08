@@ -236,6 +236,8 @@ b, strong { font-weight: 600; }
 .btn-primary,
 .jump-links,
 .back-link,
+.post-follows-head,
+.post-follows a,
 .cal-line a,
 .cal-subscribe a,
 .debate-links > a,
@@ -912,6 +914,17 @@ details[open] > summary::after { transform: rotate(180deg); }
 .post-detail h1 { max-width: 24ch; }
 .post-meta { color: var(--ink-soft); margin-bottom: var(--s4); }
 .post-body { max-width: var(--measure); }
+
+/* Follow-ups. A post that answers an earlier one says so under its name
+   and date, as a link in a sentence. The earlier post lists its follow-ups
+   at the end, as standalone actions in red label caps with the triangle. */
+.post-follow { max-width: var(--measure); margin: calc(-1 * var(--s2)) 0 var(--s4); color: var(--ink-soft); }
+.post-follow a { color: var(--mark); text-decoration: underline; }
+.post-follow a:hover { color: var(--ink); }
+.post-follows { max-width: var(--measure); margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+.post-follows-head { color: var(--ink-soft); margin-bottom: var(--s1); }
+.post-follows a { display: block; width: fit-content; line-height: var(--s3); color: var(--mark); text-decoration: none; }
+.post-follows a:hover { color: var(--ink); }
 
 .rte-body p, .rte-body div { margin: 0 0 0.8em; }
 .post-body p, .post-body div { margin: 0 0 1.1em; }
