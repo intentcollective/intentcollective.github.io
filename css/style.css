@@ -405,6 +405,7 @@ b, strong { font-weight: 600; }
 .stone-period img { display: block; width: 100%; }
 
 .page-head { padding: var(--s6) 0 var(--s4); }
+.page-head:has(+ .section-block) { padding-bottom: var(--s5); }   /* the same 48px above the first rule as above every other */
 .page-head h1 { max-width: 24ch; }
 
 /* Every page's intro paragraph is set like the homepage hero paragraph. */
@@ -450,13 +451,15 @@ b, strong { font-weight: 600; }
 .manifesto { scroll-margin-top: var(--header-h); }
 .section-block { padding: 0 0 var(--s5); }
 
-/* Section rule: 2px, drawn inside the text column. */
+/* Section rule: 2px, drawn inside the text column. The rule opens its
+   section, so it sits closer to the title below (24px) than to the end of
+   the section above (48px), as on Principles and the guide. */
 .section-block > .wrap::before {
   content: "";
   display: block;
   height: 2px;
   background: var(--rule-strong);
-  margin-bottom: var(--s5);
+  margin-bottom: var(--s3);
 }
 
 /* Mark label: the annotation that opens each section. Set in ink, because
