@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Trial: black field. Reads the live schedule; votes and subscribing are off. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intent Collective</title>
+<meta name="description" content="Intent Collective&trade; is a global collective of designers challenging ideas through live debate. Free and open to everyone.">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/css/style.css?v=20261209a">
+<link rel="stylesheet" href="/temporary/black/black.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/index.html" class="wordmark-link">
+      <img src="/assets/wordmark.svg?v=2" alt="Intent Collective">
+    </a>
+    <nav class="site-nav">
+      <a href="/index.html#manifesto" aria-label="Manifesto" aria-current="page">M<span class="glyph glyph--a" aria-hidden="true"><svg viewBox="0 0 103 100" fill="none" stroke="currentColor" stroke-width="14" focusable="false"><path d="M51.5 9 98 91H5Z"/></svg></span>NIFESTO</a>
+      <a href="/structure.html" aria-label="Structure">STRUCTUR<span class="glyph glyph--e" aria-hidden="true"><svg viewBox="0 0 86 100" fill="none" stroke="currentColor" stroke-width="14" focusable="false"><path d="M4 8H82M4 50H82M4 92H82"/></svg></span></a>
+      <a href="/discourse.html" aria-label="Discourse">DISC<span class="glyph glyph--o" aria-hidden="true"><svg viewBox="0 0 106 100" focusable="false"><circle cx="53" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="53" cy="50" r="18" fill="currentColor"/></svg></span>URSE</a>
+      <a href="/zeitgeist.html" aria-label="Zeitgeist">ZEI<span class="glyph glyph--t" aria-hidden="true"><svg viewBox="0 0 83 100" fill="none" stroke="currentColor" stroke-width="14" focusable="false"><path d="M41.5 96V8M8 40 41.5 6 75 40"/></svg></span>GEIST</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <a class="quiet-link logo-link" href="/principles/" aria-label="Visual Identity Principles"><img class="logo-mark" src="/assets/logo-base.png?v=5" alt="Intent Collective mark"><img class="logo-stone" src="/assets/stone-in-hand.png?v=5" alt=""></a>
+      <h1>A global collective of designers challenging ideas through live debate.</h1>
+      <p>Intent Collective&trade; brings designers together to exchange ideas, question assumptions, and learn from opposing perspectives. Our debates are free and open to everyone.</p>
+      <a id="hero-join" class="btn-primary hero-join" target="_blank" rel="noopener" hidden>Join the live debate</a>
+      <div class="notice-signup">
+        <button type="button" id="sub-toggle" class="btn-primary" hidden>Get debate notices by email</button>
+        <div id="sub-composer" class="composer hidden">
+          <p class="section-note">Get an email when a live debate is scheduled. You confirm by email first, and every notice has an unsubscribe link.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="sub-first">First name</label>
+              <input type="text" id="sub-first" autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="sub-last">Last name</label>
+              <input type="text" id="sub-last" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="field">
+            <label for="sub-email">Email address</label>
+            <input type="email" id="sub-email" autocomplete="email" placeholder="name@example.com">
+          </div>
+          <div class="field hp" aria-hidden="true">
+            <label for="sub-website">Leave this empty</label>
+            <input type="text" id="sub-website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="composer-actions">
+            <button type="button" id="sub-submit" class="btn-primary">Get notices</button>
+            <span id="sub-status" class="composer-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEXT LIVE DEBATE ===================== -->
+  <section class="section-block" id="debate">
+    <div class="wrap">
+      <h2 class="mark-label">Upcoming Debates</h2>
+      <p class="section-note">No registration, Fellowship, or invitation required.</p>
+      <ul class="bullets">
+        <li>One-hour online debates centered on a defined question, for&nbsp;up to 100&nbsp;participants.</li>
+        <li>Everyone is free to speak, or simply listen. Plain language, no&nbsp;lectures.</li>
+        <li>The Join link appears on each card one hour before the&nbsp;start.</li>
+      </ul>
+      <div id="next-debate-state" class="state-msg">Loading the next debate&hellip;</div>
+      <div id="next-debate" class="debate-list" hidden></div>
+      <p class="cal-subscribe">Subscribe to the <span class="ink">full debate calendar</span><br><span class="link-set"><a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0?cid=MzcyOWU4ZmJlYTViYjlkM2UzZmI1MzQ3MjQxMWNhNWM0YzhiNTAxZGVmZjNiNTY5NDViYzE1OGRiZDVjMTUwYUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t">Google<span class="go" aria-hidden="true"></span></a><a href="webcal://calendar.google.com/calendar/ical/3729e8fbea5bb9d3e3fb53472411ca5c4c8b501deff3b56945bc158dbd5c150a%40group.calendar.google.com/public/basic.ics">Apple<span class="go" aria-hidden="true"></span></a><a href="webcal://calendar.google.com/calendar/ical/3729e8fbea5bb9d3e3fb53472411ca5c4c8b501deff3b56945bc158dbd5c150a%40group.calendar.google.com/public/basic.ics">Outlook<span class="go" aria-hidden="true"></span></a></span></p>
+    </div>
+  </section>
+
+  <!-- ===================== WHY PARTICIPATE ===================== -->
+  <section class="section-block" id="why">
+    <div class="wrap">
+      <h2 class="mark-label">Why Participate</h2>
+      <div class="triad">
+        <div class="triad-item">
+          <h3>Sharpen your thinking</h3>
+          <p>Argue a position, hear the strongest case against it, and learn why you hold your view.</p>
+        </div>
+        <div class="triad-item">
+          <h3>Learn from experience</h3>
+          <p>Debate alongside designers from leading organizations and hear how they decide.</p>
+        </div>
+        <div class="triad-item">
+          <h3>Build collective knowledge</h3>
+          <p>Each debate starts from a Discourse post anyone can read, so the ideas outlast the hour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROFESSIONAL EXPERIENCE ===================== -->
+  <section class="section-block" id="experience">
+    <div class="wrap">
+      <h2 class="mark-label">Where Fellows Have Worked</h2>
+      <ul class="credential-list" aria-label="Organizations where Fellows have worked, in alphabetical order">
+        <li>AIGA</li>
+        <li>AKQA</li>
+        <li>Apple</li>
+        <li>Atlassian</li>
+        <li>Autodesk</li>
+        <li>Blizzard</li>
+        <li>Coca-Cola</li>
+        <li>Deloitte</li>
+        <li>Google</li>
+        <li>Hallmark</li>
+        <li>Interbrand</li>
+        <li>Meta</li>
+        <li>Nickelodeon</li>
+        <li>Nike</li>
+        <li>Pixar</li>
+        <li>PlayStation</li>
+        <li>Riot Games</li>
+        <li>Samsung</li>
+        <li>SAP</li>
+        <li>Wieden+Kennedy</li>
+        <li>Wilson</li>
+        <li>and more</li>
+      </ul>
+      <p class="footnote">Individual professional experience of Fellows, listed A&ndash;Z.<br>Not an endorsement, sponsorship, or affiliation.</p>
+    </div>
+  </section>
+
+  <!-- ===================== MANIFESTO ===================== -->
+  <section class="section-block manifesto" id="manifesto">
+    <div class="wrap">
+      <h2 class="mark-label"><span aria-hidden="true">M<span class="glyph glyph--a" aria-hidden="true"><svg viewBox="0 0 103 100" fill="none" stroke="currentColor" stroke-width="14" focusable="false"><path d="M51.5 9 98 91H5Z"/></svg></span>NIFESTO</span><span class="visually-hidden">Manifesto</span></h2>
+
+      <blockquote>
+        Design is the manifestation of human intent.
+      </blockquote>
+
+      <p>Intent Collective is an independent design collective founded on deliberate discourse and critical debate. Every expression, structure, and experience begins with defined intent. Its approach to design is grounded in intellectual inquiry, purposeful thinking, and the examination of ideas. Purpose precedes expression.</p>
+
+      <details class="manifesto-more" id="manifesto-full">
+        <summary><span class="when-closed">Read the full manifesto</span><span class="when-open">Close the manifesto</span></summary>
+
+        <p>Designers come together to exchange knowledge, challenge perspectives, and advance collective intelligence. Every participant contributes to a shared understanding of design, learning from others while continually questioning and developing their own perspectives. Design is understood as a consequential practice with the capacity to shape human experience and sociocultural&nbsp;understanding.</p>
+
+        <p>Process is systematic. Methodology is disciplined. Strategy informs structure. Structure shapes experience. Intent provides direction, while critical inquiry and discernment guide the translation of ideas into meaningful expression.</p>
+
+        <p>Three interconnected disciplines define the intellectual foundation of the collective. Strategy establishes intent, direction, and meaning. Literacy develops the structural and communicative fluency through which intent becomes legible. Synthesis integrates critical inquiry, discernment, and resolution to bring meaning and expression into coherence. Together, they establish a foundation for understanding and advancing design.</p>
+
+        <p>Intent Collective advances design education for designers and for everyone, since everyone designs. Design is understood not only as a professional practice but also as a way of questioning, thinking, learning, and living. It brings designers together through shared inquiry and collective inspiration. Intellectual rigor, critical thinking, and principled execution are cultivated through continuous exchange and mutual learning.</p>
+
+        <p>The educational philosophy is advanced through three complementary methods of inquiry and practice. Discourse opens the exchange of ideas. Debate challenges assumptions and examines competing perspectives. Praxis puts inquiry into practice. Together, they cultivate collective intelligence, continuous learning, and the advancement of design.</p>
+
+        <p class="signoff">Design is intentional. Structured. Consequential.</p>
+
+        <p>Everything is design.<br>We design everything.<br>Design is everything.</p>
+
+        <img class="wordmark-bottom" src="/assets/wordmark.svg?v=2" alt="Intent Collective">
+      </details>
+
+      <p class="footnote"><span class="fn-mark">&dagger;</span>Deucalion and Pyrrha. Engraving by Virgil Solis for Ovid&rsquo;s <em>Metamorphoses</em> Book&nbsp;I, 347&ndash;415.<br>Fol.&nbsp;7v, image 11. 1563. Click Pyrrha above.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span id="year"></span> intent collective&trade;<span class="sep"> &middot; </span><a class="footer-link" href="/principles/">Visual Identity Principles<span class="go" aria-hidden="true"></span></a></span>
+    <span><a href="mailto:intentcollectivedesign@gmail.com">intentcollectivedesign@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>window.IC_CONFIG = { DEBATE_CSV_URL: "", DEBATE_SCHEDULE_ENDPOINT: "" };</script>
+<script src="/js/anchors.js"></script>
+<script src="/js/calendar.js?v=20261205i"></script>
+<script src="/js/index.js?v=20261205g"></script>
+<script>document.getElementById("sub-toggle").hidden = false; document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => e.preventDefault()));</script>
+<script src="/js/typography.js?v=20261206a"></script>
+<script src="/js/stone.js?v=9"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
