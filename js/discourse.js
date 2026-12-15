@@ -257,9 +257,12 @@ function cleanNode(node) {
           if (!ALLOWED_TAGS[tag].includes(a.name)) child.removeAttribute(a.name);
         });
         if (tag === "A") {
-          const href = child.getAttribute("href") || "";
+          // A link typed in the sheet with curly quotes (href=”…”) keeps
+          // them as part of its address, which then reads as no link at all.
+          const href = (child.getAttribute("href") || "").trim()
+            .replace(/^[\u201C\u201D\u2018\u2019]+|[\u201C\u201D\u2018\u2019]+$/g, "");
           if (!/^https?:\/\//i.test(href)) child.removeAttribute("href");
-          else { child.setAttribute("target", "_blank"); child.setAttribute("rel", "noopener"); }
+          else { child.setAttribute("href", href); child.setAttribute("target", "_blank"); child.setAttribute("rel", "noopener"); }
         }
       } else {
         while (child.firstChild) node.insertBefore(child.firstChild, child);
